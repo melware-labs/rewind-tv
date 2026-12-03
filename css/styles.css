@@ -5,8 +5,8 @@
    Built with dbv-specs-ops · https://github.com/davidbuenov/dbv-specs-ops
    ============================================================================= */
 
-/* Estética: tele de tubo plateada de los 90 (bocinas de rejilla, base negra rugosa y panel de control
-   con botones de píldora) sobre fondo negro, con cartel de neón. Todo con degradados, sin imágenes. */
+/* Estética: tele de los 70 de metal gastado con marco cromado, rejilla de madera y perillas de dial,
+   sobre fondo Vice City con cartel de neón. Todo con degradados, sin imágenes. */
 :root {
   /* Paletas de Pinterest "paleta de colores MTV": Vice City + tonos de MTV EMA, Klein/Citric y el arcoíris de rotulación */
   --neon-rosa: #ff5ca8;
@@ -79,45 +79,72 @@ body::before {
   text-shadow: 0 0 6px var(--neon-rosa), 0 0 16px var(--neon-rosa);
 }
 
+/* Hero: el logo y la tele completa caben en la primera pantalla */
+.hero { display: flex; flex-direction: column; justify-content: center; padding: 10px 0 34px; box-sizing: border-box; }
+.hero .cabecera { margin-bottom: 14px; }
+.hero .logo { font-size: clamp(1.8rem, 5vh, 3rem); }
+/* En pantallas anchas el hero ocupa justo la altura de la ventana; en las angostas la tele manda */
+@media (min-width: 900px) { .hero { min-height: 100svh; } }
+
 /* Aparato: tele de los 70 inspirada en el componente "Retro TV" de Framer, hecha solo con CSS:
-   gabinete de metal gris gastado, pantalla de tubo abombada en un marco cromado y, a la derecha,
-   rejilla de listones de madera y placa con pulsadores y dos perillas de dial que funcionan. */
-.aparato { position: relative; display: flex; flex-direction: column; gap: 22px; align-items: center; }
-@media (min-width: 900px) { .aparato { flex-direction: row; align-items: center; justify-content: center; } }
-.mueble { position: relative; flex: 1 1 auto; width: 100%; max-width: 1040px; }
+   gabinete de metal gris pardo gastado, tubo abombado en un marco cromado y, a la derecha,
+   rejilla de madera y placa de aluminio con pulsadores y dos perillas de dial que funcionan. */
+.aparato { position: relative; display: flex; justify-content: center; }
+/* Sombra de la tele sobre el piso */
+.aparato::after {
+  content: ''; position: absolute; left: 50%; bottom: -30px; width: min(96%, 1000px); height: 46px; transform: translateX(-50%); z-index: -1;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.85), transparent 70%); filter: blur(6px);
+}
+/* El ancho sale de la altura de la ventana para que la tele entera se vea sin desplazarse */
+.mueble { position: relative; width: min(100%, 1040px, calc((100svh - 140px) * 1.3)); }
 
 .tele {
-  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 21%; gap: 2.4%; padding: 3% 3% 3.4%; border-radius: 14px 14px 8px 8px;
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 21%; gap: 2.4%; padding: 3% 3% 3.4%; border-radius: 10px 10px 6px 6px;
   background:
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, rgba(0, 0, 0, 0.04) 1px 3px),
-    radial-gradient(ellipse 70% 50% at 30% 0%, rgba(255, 255, 255, 0.22), transparent 70%),
-    linear-gradient(180deg, #8f8e8a 0%, #6c6b67 30%, #5a5955 75%, #484743 100%);
+    repeating-radial-gradient(circle at 17% 23%, rgba(255, 255, 255, 0.07) 0 0.6px, transparent 0.6px 3.1px),
+    repeating-radial-gradient(circle at 73% 61%, rgba(0, 0, 0, 0.16) 0 0.7px, transparent 0.7px 4.3px),
+    repeating-linear-gradient(103deg, transparent 0 46px, rgba(255, 255, 255, 0.05) 46px 47px, transparent 47px 131px),
+    repeating-linear-gradient(-12deg, transparent 0 88px, rgba(0, 0, 0, 0.08) 88px 89px, transparent 89px 203px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0 1px, rgba(0, 0, 0, 0.03) 1px 3px),
+    linear-gradient(180deg, #8b867d 0%, #6d685f 22%, #5b564e 64%, #45413b 100%);
   box-shadow:
-    inset 0 2px 0 rgba(255, 255, 255, 0.45), inset 0 -4px 0 rgba(0, 0, 0, 0.35), inset 3px 0 0 rgba(255, 255, 255, 0.12), inset -3px 0 0 rgba(0, 0, 0, 0.25),
-    0 0 0 2px #2e2d2a, 0 26px 40px rgba(0, 0, 0, 0.75);
+    inset 0 2px 0 rgba(255, 255, 255, 0.4), inset 0 -5px 0 rgba(0, 0, 0, 0.4), inset 4px 0 6px -2px rgba(255, 255, 255, 0.15), inset -4px 0 6px -2px rgba(0, 0, 0, 0.35),
+    0 0 0 1px #24221f, 0 3px 0 #1f1d1a, 0 30px 40px -10px rgba(0, 0, 0, 0.8);
   transition: box-shadow 0.6s;
+}
+/* Luz ambiente desde arriba a la izquierda y desgaste en las esquinas */
+.tele::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 1;
+  background:
+    radial-gradient(ellipse 45% 35% at 12% 4%, rgba(255, 255, 255, 0.18), transparent 70%),
+    radial-gradient(ellipse 20% 30% at 0% 100%, rgba(30, 20, 10, 0.35), transparent 70%),
+    radial-gradient(ellipse 20% 30% at 100% 100%, rgba(30, 20, 10, 0.35), transparent 70%);
 }
 .tele:has(.luz-encendido.on) {
   box-shadow:
-    inset 0 2px 0 rgba(255, 255, 255, 0.45), inset 0 -4px 0 rgba(0, 0, 0, 0.35), inset 3px 0 0 rgba(255, 255, 255, 0.12), inset -3px 0 0 rgba(0, 0, 0, 0.25),
-    0 0 0 2px #2e2d2a, 0 26px 40px rgba(0, 0, 0, 0.75), 0 0 70px rgba(0, 240, 255, 0.22), 0 0 150px rgba(255, 92, 168, 0.18);
+    inset 0 2px 0 rgba(255, 255, 255, 0.4), inset 0 -5px 0 rgba(0, 0, 0, 0.4), inset 4px 0 6px -2px rgba(255, 255, 255, 0.15), inset -4px 0 6px -2px rgba(0, 0, 0, 0.35),
+    0 0 0 1px #24221f, 0 3px 0 #1f1d1a, 0 30px 40px -10px rgba(0, 0, 0, 0.8), 0 0 80px rgba(120, 200, 255, 0.18);
 }
 
-/* Marco cromado alrededor del tubo */
+/* Marco cromado con reflejos marcados, hundido en el gabinete */
 .marco {
-  position: relative; align-self: center; padding: 3.2%; border-radius: 26px / 30px;
-  background: linear-gradient(160deg, #f1f1ef 0%, #b9b9b5 22%, #8d8d89 48%, #d3d3cf 70%, #8a8a86 100%);
-  box-shadow: inset 0 2px 1px rgba(255, 255, 255, 0.9), inset 0 -2px 2px rgba(0, 0, 0, 0.45), 0 0 0 2px #3a3936, 0 4px 10px rgba(0, 0, 0, 0.45);
+  position: relative; align-self: center; padding: 3%; border-radius: 30px / 34px;
+  background:
+    linear-gradient(115deg, transparent 0 18%, rgba(255, 255, 255, 0.75) 21%, transparent 26% 58%, rgba(255, 255, 255, 0.5) 61%, transparent 66%),
+    linear-gradient(180deg, #fbfbf9 0%, #c9c8c3 9%, #7d7c77 26%, #e4e3de 45%, #9a9994 62%, #5f5e5a 84%, #b9b8b3 100%);
+  box-shadow:
+    0 0 0 3px #2a2825, 0 0 0 5px rgba(255, 255, 255, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.85),
+    inset 0 3px 2px rgba(255, 255, 255, 0.9), inset 0 -3px 3px rgba(0, 0, 0, 0.5), 0 6px 12px rgba(0, 0, 0, 0.55);
 }
 .marco::before {
-  content: ''; position: absolute; inset: 1.6%; border-radius: 22px / 26px; pointer-events: none;
-  box-shadow: inset 0 0 0 2px rgba(60, 60, 58, 0.55), inset 0 3px 6px rgba(0, 0, 0, 0.5);
+  content: ''; position: absolute; inset: 2%; border-radius: 26px / 30px; pointer-events: none;
+  background: linear-gradient(180deg, #4b4a46, #1c1b19); box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.5);
 }
 
-/* Pantalla de tubo 4:3 con las esquinas muy redondeadas y el cristal abombado */
+/* Tubo 4:3 con las esquinas muy redondeadas y el cristal abombado */
 .pantalla {
-  position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #000; border-radius: 14% / 16%;
-  box-shadow: 0 0 0 4px #121211, inset 0 0 60px rgba(0, 0, 0, 0.85), inset 0 0 8px rgba(255, 255, 255, 0.12);
+  position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #0b0d0c; border-radius: 13% / 16%;
+  box-shadow: 0 0 0 3px #0a0a09, 0 0 0 4px rgba(255, 255, 255, 0.08), inset 0 0 70px rgba(0, 0, 0, 0.9), inset 0 0 14px rgba(0, 0, 0, 0.9);
 }
 .reproductor-host, .reproductor-host iframe, .reproductor-host > div { width: 100%; height: 100%; border: 0; }
 /* La tele en directo no se pausa ni se adelanta: el video no recibe clics (REQ-14). */
@@ -127,91 +154,113 @@ body::before {
    queda 80 px por encima, fuera del área visible. */
 .pantalla > .reproductor-host { position: absolute; left: -16.667%; width: 133.333%; top: -80px; height: calc(100% + 160px); }
 .banda-titulo { display: none; }
-/* Cristal abombado: brillo arriba a la izquierda y bordes oscuros */
+/* Cristal abombado: reflejo de ventana arriba a la izquierda, brillo curvo y bordes que oscurecen */
 .pantalla::after {
   content: ''; position: absolute; inset: 0; z-index: 8; pointer-events: none; border-radius: inherit;
   background:
-    radial-gradient(ellipse 60% 35% at 30% 12%, rgba(255, 255, 255, 0.16), transparent 70%),
-    radial-gradient(ellipse at center, transparent 58%, rgba(0, 0, 0, 0.55) 100%);
+    linear-gradient(160deg, rgba(255, 255, 255, 0.13) 0 16%, transparent 16.5% 100%),
+    radial-gradient(ellipse 75% 45% at 35% 8%, rgba(255, 255, 255, 0.12), transparent 70%),
+    radial-gradient(ellipse 110% 100% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.65) 100%);
 }
 
-/* Panel derecho: rejilla de madera arriba y placa de controles abajo */
-.panel-tele { display: grid; grid-template-rows: 1fr auto; gap: 4%; padding: 6% 6% 5%; border-radius: 6px; background: linear-gradient(180deg, #3e2a1d, #2a1b12); box-shadow: inset 0 0 0 2px #1a110b, inset 0 2px 4px rgba(0, 0, 0, 0.7), 0 1px 0 rgba(255, 255, 255, 0.2); }
+/* Panel derecho: rejilla de madera arriba y placa de controles abajo, con moldura cromada */
+.panel-tele {
+  position: relative; z-index: 2; display: grid; grid-template-rows: 1fr auto; gap: 4%; padding: 7% 7% 6%; border-radius: 4px;
+  background: linear-gradient(180deg, #3a2618, #24170e);
+  box-shadow: 0 0 0 2px #aaa9a3, 0 0 0 3px #3a3834, inset 0 0 0 2px #140c06, inset 0 3px 6px rgba(0, 0, 0, 0.7);
+}
 .rejilla-madera {
-  min-height: 120px; border-radius: 3px;
+  min-height: 40px; border-radius: 2px;
   background:
-    repeating-linear-gradient(180deg, #5a3b27 0 5px, #24170f 5px 8px),
-    linear-gradient(90deg, rgba(0, 0, 0, 0.3), transparent 20%, transparent 80%, rgba(0, 0, 0, 0.3));
-  background-blend-mode: multiply;
-  box-shadow: inset 0 0 0 2px #1a110b, inset 0 6px 10px rgba(0, 0, 0, 0.6);
+    repeating-linear-gradient(180deg, transparent 0 4px, rgba(0, 0, 0, 0.75) 4px 7px),
+    repeating-linear-gradient(91deg, rgba(255, 220, 170, 0.08) 0 2px, transparent 2px 9px, rgba(0, 0, 0, 0.12) 9px 11px, transparent 11px 23px),
+    linear-gradient(90deg, #4a2f1d, #6b4529 30%, #573822 60%, #6e472b 85%, #4a2f1d);
+  box-shadow: inset 0 0 0 2px #140c06, inset 0 8px 12px rgba(0, 0, 0, 0.65), inset 0 -4px 8px rgba(0, 0, 0, 0.5);
 }
 .placa {
-  display: grid; grid-template-columns: 34% 1fr; gap: 6%; padding: 9% 7%; border-radius: 4px;
-  background: linear-gradient(160deg, #f0efe9, #cfcdc4 55%, #b4b2a8);
-  box-shadow: inset 0 1px 0 #fff, inset 0 -2px 3px rgba(0, 0, 0, 0.25), 0 0 0 2px #1a110b;
+  display: grid; grid-template-columns: 34% 1fr; gap: 6%; padding: 9% 7%; border-radius: 3px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.18) 0 1px, rgba(0, 0, 0, 0.05) 1px 2px, transparent 2px 3px),
+    linear-gradient(165deg, #f2f1ec 0%, #d4d2ca 40%, #b9b7ae 75%, #cfcdc5 100%);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -2px 3px rgba(0, 0, 0, 0.3), 0 0 0 2px #140c06, 0 0 0 3px #8d8b84;
 }
 .pulsadores { display: flex; flex-direction: column; justify-content: space-between; gap: 2px; }
 .pulsador {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer;
-  font: 700 0.5rem var(--font-body); letter-spacing: 0.04em; text-transform: uppercase; color: #3a3a36;
+  font: 700 0.5rem var(--font-body); letter-spacing: 0.04em; text-transform: uppercase; color: #2e2d29;
 }
 .pulsador b {
   width: 20px; height: 20px; border-radius: 50%;
-  background: radial-gradient(circle at 40% 35%, #4a4a48, #0d0d0c 70%); box-shadow: 0 0 0 2px #d9d8d0, 0 0 0 3px #77766f, 0 2px 3px rgba(0, 0, 0, 0.6);
+  background: radial-gradient(circle at 38% 32%, #6a6a66 0, #2a2a28 35%, #070707 75%);
+  box-shadow: 0 0 0 2px #f4f3ee, 0 0 0 3px #8a8982, 0 0 0 4px #d8d7d0, 0 3px 4px rgba(0, 0, 0, 0.6), inset 0 -2px 2px rgba(255, 255, 255, 0.1);
 }
-.pulsador:hover b { background: radial-gradient(circle at 40% 35%, #6a6a66, #1b1b19 70%); }
-.pulsador:active b { transform: translateY(1px) scale(0.94); }
-.pulsador[aria-pressed='true'] b { box-shadow: 0 0 0 2px #d9d8d0, 0 0 0 3px #77766f, 0 0 10px var(--neon-cian); }
+.pulsador:hover b { background: radial-gradient(circle at 38% 32%, #8a8a86 0, #3a3a37 35%, #111 75%); }
+.pulsador:active b { transform: translateY(1px) scale(0.92); box-shadow: 0 0 0 2px #f4f3ee, 0 0 0 3px #8a8982, 0 0 0 4px #d8d7d0, inset 0 2px 3px rgba(0, 0, 0, 0.8); }
+.pulsador[aria-pressed='true'] b { box-shadow: 0 0 0 2px #f4f3ee, 0 0 0 3px #8a8982, 0 0 0 4px #d8d7d0, 0 0 10px var(--neon-cian); }
 
 .perillas { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 4px; }
-.perilla-nombre { font: 900 0.55rem var(--font-neon); letter-spacing: 0.2em; color: #4a4a44; }
-.perilla { position: relative; width: 100%; max-width: 92px; aspect-ratio: 1; }
-/* Cara de la perilla: aro con números del dial y mando negro con aguja */
+.perilla-nombre { font: 900 0.55rem var(--font-body); letter-spacing: 0.25em; color: #3e3d38; }
+.perilla { --giro: 0deg; position: relative; width: 100%; max-width: 96px; aspect-ratio: 1; container-type: inline-size; }
+/* Aro del dial con los números de canal impresos */
+.dial {
+  position: absolute; inset: 0; border-radius: 50%;
+  background:
+    repeating-conic-gradient(from -1deg, #222 0 2deg, transparent 2deg 30deg),
+    radial-gradient(circle, transparent 0 58%, #f5f4ef 59% 69%, #d9d8d1 70% 72%, transparent 73%);
+  -webkit-mask: radial-gradient(circle, transparent 0 57%, #000 58%); mask: radial-gradient(circle, transparent 0 57%, #000 58%);
+}
+.dial-volumen { background: repeating-conic-gradient(from -135deg, #222 0 1.5deg, transparent 1.5deg 18deg) , radial-gradient(circle, transparent 0 58%, #f5f4ef 59% 69%, transparent 73%); }
+.perilla-canal .dial { -webkit-mask: none; mask: none; background: radial-gradient(circle, transparent 0 58%, #f5f4ef 59% 71%, #cfcdc5 72% 73%, transparent 74%); }
+.dial i {
+  position: absolute; left: 50%; top: 50%; width: 1.4em; margin: -0.6em 0 0 -0.7em; text-align: center; font: 700 0.5rem / 1.2 var(--font-body); font-style: normal; color: #1c1c1a;
+  font-size: clamp(6px, 13cqw, 9px);
+  transform: rotate(calc(var(--n) * 30deg)) translateY(-40cqw) rotate(calc(var(--n) * -30deg));
+}
+.dial-volumen i { font-size: clamp(8px, 16cqw, 12px); font-weight: 900; width: 2.4em; margin-left: -1.2em; }
+.dial-volumen .min { transform: rotate(-135deg) translateY(-40cqw) rotate(135deg); }
+.dial-volumen .max { transform: rotate(135deg) translateY(-40cqw) rotate(-135deg); }
+/* Mando negro con estrías, tapa cromada y aguja blanca; gira con --giro */
 .perilla-cara {
-  position: absolute; inset: 0; border-radius: 50%; transition: transform 0.25s;
+  position: absolute; inset: 27%; border-radius: 50%; transform: rotate(var(--giro)); transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
   background:
-    linear-gradient(90deg, transparent 47%, #e9e7df 47% 53%, transparent 53%) center / 100% 70% no-repeat,
-    radial-gradient(circle, #232321 0 34%, #0b0b0a 35% 52%, transparent 53%),
-    repeating-conic-gradient(from -4deg, #1c1c1a 0 3deg, transparent 3deg 30deg),
-    radial-gradient(circle, #e9e7df 0 70%, #c9c7be 71%, #6d6b65 74%, transparent 75%);
-  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.45);
+    linear-gradient(90deg, transparent 44%, #f4f3ee 44% 56%, transparent 56%) top / 100% 46% no-repeat,
+    radial-gradient(circle, #9a9994 0 18%, #3a3936 19% 24%, transparent 25%),
+    repeating-conic-gradient(#1a1a18 0 6deg, #050505 6deg 12deg),
+    #0c0c0b;
+  box-shadow: 0 0 0 2px #2c2b28, 0 4px 6px rgba(0, 0, 0, 0.6), inset 0 2px 2px rgba(255, 255, 255, 0.25);
 }
-.perilla-volumen .perilla-cara {
-  background:
-    linear-gradient(90deg, transparent 46%, #e9e7df 46% 54%, transparent 54%) center / 100% 60% no-repeat,
-    radial-gradient(circle, #3a3a37 0 30%, #121211 31% 54%, transparent 55%),
-    repeating-radial-gradient(circle, #8e8c84 0 1px, #cfcdc4 1px 3px),
-    radial-gradient(circle, #e9e7df 0 70%, #6d6b65 74%, transparent 75%);
-}
-.perilla:has(.mitad-mas:active) .perilla-cara { transform: rotate(30deg); }
-.perilla:has(.mitad-menos:active) .perilla-cara { transform: rotate(-30deg); }
+.perilla-volumen .perilla-cara { inset: 28%; }
+.perilla:has(.mitad-mas:active) .perilla-cara { transform: rotate(calc(var(--giro) + 12deg)); }
+.perilla:has(.mitad-menos:active) .perilla-cara { transform: rotate(calc(var(--giro) - 12deg)); }
 /* Cada perilla son dos botones: la mitad izquierda baja y la derecha sube */
-.mitad { position: absolute; top: 0; bottom: 0; width: 50%; padding: 0; border: 0; background: none; cursor: pointer; }
+.mitad { position: absolute; top: 0; bottom: 0; width: 50%; padding: 0; border: 0; background: none; cursor: pointer; z-index: 1; }
 .mitad-menos { left: 0; border-radius: 100% 0 0 100% / 50% 0 0 50%; cursor: w-resize; }
 .mitad-mas { right: 0; border-radius: 0 100% 100% 0 / 0 50% 50% 0; cursor: e-resize; }
 .luz-encendido { width: 12px; height: 12px; border-radius: 3px; background: radial-gradient(circle at 35% 30%, #5a1a1a, #1a0505); box-shadow: inset 0 0 2px #000, 0 0 0 1px #77766f; }
-.luz-encendido.on { background: radial-gradient(circle at 35% 30%, #f0ffd0, var(--success)); box-shadow: 0 0 10px var(--success), 0 0 0 1px #77766f; }
+.luz-encendido.on { background: radial-gradient(circle at 35% 30%, #ffd9d0, #ff3b2f); box-shadow: 0 0 10px #ff3b2f, 0 0 0 1px #77766f; }
 
 /* Zócalo de madera con patas y la barra de texto verde */
 .base {
-  position: relative; margin: 0 1.5%; padding: 10px 14px; border-radius: 0 0 6px 6px;
-  background: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.12) 0 2px, transparent 2px 7px), linear-gradient(180deg, #4b3021, #2b1a10);
-  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.12), 0 18px 26px rgba(0, 0, 0, 0.85);
+  position: relative; margin: 0 1.5%; padding: 8px 14px; border-radius: 0 0 6px 6px;
+  background:
+    repeating-linear-gradient(91deg, rgba(255, 220, 170, 0.06) 0 2px, transparent 2px 9px, rgba(0, 0, 0, 0.12) 9px 11px, transparent 11px 23px),
+    linear-gradient(180deg, #4b3021, #2b1a10);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.12), inset 0 -2px 4px rgba(0, 0, 0, 0.6);
 }
-.base::before, .base::after { content: ''; position: absolute; bottom: -14px; width: 7%; height: 14px; border-radius: 0 0 4px 4px; background: linear-gradient(180deg, #2b1a10, #120a05); }
+.base::before, .base::after { content: ''; position: absolute; bottom: -12px; width: 7%; height: 12px; border-radius: 0 0 4px 4px; background: linear-gradient(180deg, #2b1a10, #0d0703); }
 .base::before { left: 6%; }
 .base::after { right: 6%; }
 .barra-lcd {
-  margin: 0; height: 30px; padding: 0 14px; display: flex; align-items: center; justify-content: center; border-radius: 3px;
-  font: 15px/1 'Consolas', 'Courier New', monospace; letter-spacing: 0.14em; color: var(--citrico); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  margin: 0; height: 28px; padding: 0 14px; display: flex; align-items: center; justify-content: center; border-radius: 3px;
+  font: 14px/1 'Consolas', 'Courier New', monospace; letter-spacing: 0.14em; color: var(--citrico); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   background: #050605; box-shadow: inset 0 3px 8px rgba(0, 0, 0, 1), 0 1px 0 rgba(255, 255, 255, 0.1); text-shadow: 0 0 7px rgba(200, 240, 40, 0.8);
 }
 
 .estatica, .apagada, .sin-programa, .aviso { position: absolute; inset: 0; }
 .estatica { width: 100%; height: 100%; image-rendering: pixelated; z-index: 4; }
 .apagada, .sin-programa {
-  display: grid; place-items: center; text-align: center; padding: 16px; font-family: var(--font-osd); letter-spacing: 0.08em; color: #8f86a8; z-index: 3;
-  background: radial-gradient(ellipse at 50% 45%, #141a4a, #04061a 75%);
+  display: grid; place-items: center; text-align: center; padding: 16px; font-family: var(--font-osd); letter-spacing: 0.08em; color: #8e9a91; z-index: 3;
+  background: radial-gradient(ellipse 80% 70% at 45% 40%, #3a413c, #1b201d 55%, #0a0c0b 100%);
 }
 /* Sin señal: barras de colores de carta de ajuste con el aviso encima */
 .sin-programa {

@@ -12,8 +12,10 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 ### Añadido
 - REQ-19: botón MENU y tecla H con la guía de controles.
 - REQ-21: discoteca con casetes, CDs y VHS con la portada original (Apple Music) y animaciones al pasar el cursor.
+- REQ-19: la perilla de canales tiene impresos los números del 1 al 12 y su aguja apunta al canal actual; la de volumen gira según el volumen.
 
 ### Cambiado
+- La tele ocupa el hero: logo compacto y tele completa en la primera pantalla. Gabinete de metal gastado, marco cromado, rejilla de madera, placa de aluminio, tubo apagado gris verdoso y sombra en el piso.
 - La app se llama ahora Rewind TV (antes RetroZap). La clave del almacenamiento local no cambia, así que los favoritos guardados se conservan.
 - Se quitó el control remoto: los controles están en la propia tele (se agregó el pulsador FAV). Los números de canal se escriben con el teclado.
 - Se quitaron los paneles de Buscar y Mi parrilla: con la discoteca ya se elige cualquier video. La estrella del control sigue guardando favoritos en el canal 12.

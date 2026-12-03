@@ -86,8 +86,15 @@ function iniciar() {
     if (estado.encendida && video) tele.mostrarRotulo(textoRotulo(video, siguienteVideo()));
   }
 
+  /** La aguja de la perilla de canales apunta al canal y la de volumen gira con el volumen. @spec REQ-19 */
+  function actualizarPerillas() {
+    $('perilla-canal').style.setProperty('--giro', `${(estado.canal - 1) * 30}deg`);
+    $('perilla-volumen').style.setProperty('--giro', `${-135 + estado.volumen * 2.7}deg`);
+  }
+
   /** @spec REQ-01, REQ-04, REQ-07, REQ-14, REQ-15 */
   function reproducirActual(conEstatica) {
+    actualizarPerillas();
     clearTimeout(temporizadorAviso);
     tele.ocultarAviso();
     const video = lista()[estado.indice];
@@ -237,6 +244,7 @@ function iniciar() {
   function cambiarVolumen(delta) {
     if (!estado.encendida) return;
     estado.volumen = ajustarVolumen(estado.volumen, delta);
+    actualizarPerillas();
     estado.silencio = false;
     for (const b of document.querySelectorAll('[data-accion="silencio"]')) b.setAttribute('aria-pressed', 'false');
     if (reproductor) {
@@ -305,6 +313,7 @@ function iniciar() {
   });
 
   tele.encender(false);
+  actualizarPerillas();
 }
 
 iniciar();
