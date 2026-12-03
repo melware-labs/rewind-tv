@@ -17,3 +17,4 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 - Canales y zapping, errores del reproductor, búsqueda y favoritos con parrilla (REQ-02, REQ-03, REQ-06, REQ-10, REQ-11, REQ-13).
 - Catálogo con 8 canales y 28 videos verificados con oEmbed (REQ-02, REQ-08). Pendiente de revisión de Melany.
 - Interfaz completa: tele con OSD, estática y líneas de barrido, control remoto con teclado, reproductor de YouTube con aviso de video no disponible, buscador, favoritos y parrilla (REQ-01, REQ-03, REQ-04, REQ-05, REQ-07, REQ-10, REQ-11, REQ-13).
+- Funciones puras para OSD, volumen, estática y estado inicial, y tests de los requisitos no funcionales (60 tests en total). Tabla de validación del catálogo en docs/CATALOGO.md.

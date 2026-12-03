@@ -9,6 +9,8 @@ import { CATALOGO } from './data/catalog.js';
 import { validarCatalogo } from './domain/catalog.js';
 import { canalAnterior, canalDesdeTexto, canalSiguiente, indiceSiguiente, videosDelCanal } from './domain/channels.js';
 import { clasificarErrorReproductor, SEGUNDOS_AVISO, urlDeYouTube } from './domain/playback.js';
+import { estadoInicial } from './domain/estado.js';
+import { ajustarVolumen, cabeceraCanal, lineaVideo, textoVolumen } from './domain/osd.js';
 import { alternarFavorito, esFavorito, moverFavorito } from './domain/playlist.js';
 import { buscarVideos } from './domain/search.js';
 import { cargarPreferencias, guardarPreferencias, preferenciasPorDefecto } from './domain/storage.js';
@@ -19,7 +21,6 @@ import { crearPanelBusqueda } from './ui/search-panel.js';
 import { crearTele } from './ui/tv.js';
 
 const $ = (id) => document.getElementById(id);
-const dosDigitos = (n) => String(n).padStart(2, '0');
 
 /** El acceso a localStorage puede lanzar SecurityError (REQ-12). */
 function obtenerAlmacen() {
@@ -50,14 +51,7 @@ function iniciar() {
   const prefs = cargadas.ok ? cargadas.value : preferenciasPorDefecto();
   const total = canales.length;
   const canalParrilla = canales.find((c) => c.tipo === 'parrilla')?.numero ?? total;
-  const estado = {
-    encendida: false,
-    canal: prefs.canal <= total ? prefs.canal : 1,
-    indice: 0,
-    volumen: prefs.volumen,
-    silencio: false,
-    favoritos: prefs.favoritos,
-  };
+  const estado = estadoInicial(prefs, total);
   let reproductor = null;
   let temporizadorAviso = null;
   let fallos = 0;
@@ -80,12 +74,12 @@ function iniciar() {
     clearTimeout(temporizadorAviso);
     tele.ocultarAviso();
     const video = lista()[estado.indice];
-    const cabecera = `CH ${dosDigitos(estado.canal)}  ${nombreCanal(estado.canal).toUpperCase()}`;
+    const cabecera = cabeceraCanal(estado.canal, nombreCanal(estado.canal));
     if (conEstatica) tele.pasarEstatica();
     if (video) {
       tele.mostrarSinPrograma(null);
       if (reproductor) reproductor.cargar(video.id);
-      tele.mostrarOsd([cabecera, `${video.title} · ${video.artist}`]);
+      tele.mostrarOsd([cabecera, lineaVideo(video)]);
     } else {
       tele.mostrarSinPrograma('SIN PROGRAMACIÓN');
       if (reproductor) reproductor.detener();
@@ -164,13 +158,12 @@ function iniciar() {
 
   /** @spec REQ-05 */
   function mostrarVolumen() {
-    const bloques = Math.round(estado.volumen / 10);
-    tele.mostrarOsd(estado.silencio ? ['SILENCIO'] : [`VOL ${'█'.repeat(bloques)}${'░'.repeat(10 - bloques)} ${estado.volumen}`]);
+    tele.mostrarOsd([textoVolumen(estado.volumen, estado.silencio)]);
   }
 
   function cambiarVolumen(delta) {
     if (!estado.encendida) return;
-    estado.volumen = Math.min(100, Math.max(0, estado.volumen + delta));
+    estado.volumen = ajustarVolumen(estado.volumen, delta);
     estado.silencio = false;
     $('mando').querySelector('[data-accion="silencio"]').setAttribute('aria-pressed', 'false');
     if (reproductor) {

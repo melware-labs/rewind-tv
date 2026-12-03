@@ -5,6 +5,8 @@
 // Built with dbv-specs-ops · https://github.com/davidbuenov/dbv-specs-ops
 // =============================================================================
 
+import { duracionEstatica, MS_OSD } from '../domain/osd.js';
+
 /**
  * Pantalla de la tele: OSD, estática entre canales, avisos y estado apagado.
  * @spec REQ-04, REQ-07, REQ-13
@@ -12,7 +14,6 @@
  */
 export function crearTele(refs) {
   const { osd, estatica, apagada, aviso, avisoTexto, avisoEnlace, sinPrograma, luz } = refs;
-  const SEGUNDOS_OSD = 3000;
   let temporizadorOsd = null;
 
   const reducirMovimiento = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -21,7 +22,7 @@ export function crearTele(refs) {
     osd.textContent = lineas.join('\n');
     osd.hidden = false;
     clearTimeout(temporizadorOsd);
-    temporizadorOsd = setTimeout(() => { osd.hidden = true; }, SEGUNDOS_OSD);
+    temporizadorOsd = setTimeout(() => { osd.hidden = true; }, MS_OSD);
   }
 
   function ocultarOsd() {
@@ -30,8 +31,9 @@ export function crearTele(refs) {
   }
 
   /** Estática de 0,5 s; con "reducir movimiento" el cambio es inmediato (REQ-07). */
-  function pasarEstatica(ms = 500) {
-    if (reducirMovimiento()) return Promise.resolve();
+  function pasarEstatica() {
+    const ms = duracionEstatica(reducirMovimiento());
+    if (ms === 0) return Promise.resolve();
     return new Promise((resolver) => {
       const ancho = 160;
       const alto = 90;

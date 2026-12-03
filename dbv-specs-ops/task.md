@@ -21,7 +21,7 @@
 - [x] **T8** — Reproductor YouTube y errores (REQ-01, REQ-06, REQ-13)
 - [~] **T9** — Catálogo generado con 28 videos verificados con oEmbed; falta la revisión de Melany (RNF-06)
 - [x] **T10** — Paneles de buscador, favoritos y parrilla (REQ-10, REQ-11)
-- [ ] **T11** — /test, /code-simplify, /ship, video y entrega en OneDrive
+- [~] **T11** — /test hecho (60 tests, todos los REQ y RNF verificables con test); faltan /code-simplify, /ship, video y entrega
 
 ## Deuda Técnica
 *Mejoras detectadas fuera del foco de la tarea actual, para abordarlas después.*
