@@ -15,3 +15,4 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 - Estructura del proyecto, `package.json`, servidor estático local (`scripts/serve.mjs`) con `start`/`stop` para Windows y Unix (RNF-01, RNF-07).
 - Almacenamiento seguro de preferencias (REQ-12) y validación del catálogo (REQ-08, REQ-09), con tests.
 - Canales y zapping, errores del reproductor, búsqueda y favoritos con parrilla (REQ-02, REQ-03, REQ-06, REQ-10, REQ-11, REQ-13).
+- Catálogo con 8 canales y 28 videos verificados con oEmbed (REQ-02, REQ-08). Pendiente de revisión de Melany.

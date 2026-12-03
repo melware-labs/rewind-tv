@@ -19,7 +19,7 @@
 - [x] **T6** — Favoritos y Mi parrilla (REQ-11)
 - [ ] **T7** — Tele, OSD, estática y control remoto (REQ-01, REQ-04, REQ-05, REQ-07, RNF-02, RNF-03)
 - [ ] **T8** — Reproductor YouTube y errores (REQ-01, REQ-06, REQ-13)
-- [ ] **T9** — Catálogo de datos validado por Melany (REQ-08, RNF-06)
+- [~] **T9** — Catálogo generado con 28 videos verificados con oEmbed; falta la revisión de Melany (RNF-06)
 - [ ] **T10** — Paneles de buscador, favoritos y parrilla (REQ-10, REQ-11)
 - [ ] **T11** — /test, /code-simplify, /ship, video y entrega en OneDrive
 
