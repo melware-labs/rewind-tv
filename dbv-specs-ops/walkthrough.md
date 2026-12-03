@@ -27,7 +27,8 @@ Melany autorizó todas las entradas actuales. Las 337 filas de `docs/CATALOGO.md
 
 - No se ejecutó `npm test` en este cierre.
 - No se ejecutó el linter de SDD.
-- No se creó tag, release ni push.
+- Los cambios se publicaron en `origin/main` con el commit `b36dbdd`.
+- No se creó tag ni release.
 
 ## Pendiente antes de presentar
 

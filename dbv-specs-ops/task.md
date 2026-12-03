@@ -5,7 +5,7 @@
 - **Objetivo:** una televisión web retro con canales de música y entretenimiento, reproducción en directo según el reloj, selección a la carta y favoritos locales.
 - **Estado del producto:** implementado y publicado en GitHub Pages.
 - **Estado del ciclo SDD:** Spec, Plan, Build y Test están documentados. Melany aprobó las 337 entradas del catálogo; `/code-simplify` aún necesita el linter de Python; la documentación de `/ship` está preparada, pero el video de entrega y el versionado siguen pendientes.
-- **Estado de este checkout:** documentación actualizada localmente, todavía sin commit ni push.
+- **Estado de este checkout:** documentación y aprobación del catálogo registradas en `b36dbdd` y sincronizadas con `origin/main`.
 - **Fecha de revisión:** 2026-12-03.
 
 ## Progreso
@@ -34,10 +34,10 @@
 1. Ejecutar `npm test` y registrar el resultado actualizado.
 2. Ejecutar `python dbv-specs-ops/scripts/dbv-lint.py --changed` cuando haya Python disponible.
 3. Completar el video y el archivo de identificación/enlace solicitados por la asignatura.
-4. Definir si esta entrega documental necesita versión/tag. El push no está incluido.
+4. Definir si esta entrega documental necesita versión/tag.
 
 ## Snapshot de contexto
 
 > **Última actualización:** 2026-12-03
-> **Punto actual:** README y artefactos SDD locales actualizados; sin ejecución de tests, linter, commit ni push en este cierre.
+> **Punto actual:** README, artefactos SDD y catálogo sincronizados con GitHub en `b36dbdd`; tests y linter no se ejecutaron.
 > **Siguiente paso:** ejecutar tests y linter, completar los materiales de entrega y cerrar `/ship`.

@@ -23,7 +23,7 @@ Este plan registra el trabajo realizado y los cierres pendientes. Las tareas ant
 | 3. Build | Aplicación estática, catálogo, tele, secciones y preferencias | Implementada | `src/`, `css/`, `index.html`; Melany aprobó las 337 entradas del catálogo. |
 | 4. Test | Pruebas deterministas de módulos de dominio y servidor | Registrada como hecha | `tests/`; la última ejecución no se repitió durante este cierre. Ejecutar `npm test` antes de una entrega final. |
 | 5. Code simplify | Revisión de bugs, seguridad y cumplimiento; simplificar con evidencia | Pendiente de cierre formal | La regla `dbv-lint.py --changed` no se pudo ejecutar porque Python no está disponible en este entorno. No se hicieron refactors sin poder comprobarlos con la suite. |
-| 6. Ship | README, changelog, walkthrough, etiqueta y publicación | Documentación preparada; release pendiente | README y walkthrough actualizados; el versionado/tag y el push quedan fuera de este plan hasta definir el tipo de entrega. |
+| 6. Ship | README, changelog, walkthrough, etiqueta y publicación | Documentación sincronizada; versión/tag pendiente | README y walkthrough están en `main`; no se creó tag ni release. |
 
 ## Componentes implementados
 
