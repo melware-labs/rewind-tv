@@ -54,37 +54,86 @@
           <div class="luz-encendido" id="luz"></div>
           <span class="interruptor"></span>
         </div>
+        <div class="stickers" aria-hidden="true">
+          <span class="sticker sticker-estrella">90s</span>
+          <span class="sticker sticker-play">&#9654; PLAY</span>
+          <span class="sticker sticker-cara">&#9786;</span>
+          <span class="sticker sticker-casete"><i></i><i></i></span>
+          <span class="sticker sticker-rad">RAD!</span>
+          <span class="sticker sticker-rayo">ZAP</span>
+          <span class="sticker sticker-marca">RETROZAP<small>TV</small></span>
+        </div>
       </section>
-      <div class="base" aria-hidden="true"><p class="barra-lcd" id="barra-lcd"></p></div>
+      <div class="base">
+        <div class="anios" id="anios" role="group" aria-label="Ver la programación de un año"></div>
+        <p class="barra-lcd" id="barra-lcd" aria-hidden="true"></p>
+      </div>
     </div>
-    <section class="mando" id="mando" aria-label="Controles de la tele">
-      <button type="button" class="btn btn-power" data-accion="energia" aria-label="Encender o apagar">&#9211;</button>
-      <div class="grupo">
-        <button type="button" class="btn" data-accion="canal-mas" aria-label="Canal siguiente">CH &#9650;</button>
-        <button type="button" class="btn" data-accion="canal-menos" aria-label="Canal anterior">CH &#9660;</button>
+    <div class="columna">
+      <fieldset class="categorias">
+        <legend>Categorías</legend>
+        <div id="categorias"></div>
+      </fieldset>
+      <section class="mando" id="mando" aria-label="Control remoto">
+        <div class="mando-fila">
+          <button type="button" class="btn btn-power" data-accion="energia" aria-label="Encender o apagar">&#9211;</button>
+          <button type="button" class="btn btn-mute" data-accion="silencio" aria-label="Silenciar" aria-pressed="false">MUTE</button>
+        </div>
+        <div class="cruceta" role="group" aria-label="Canal, volumen y menú">
+          <button type="button" class="btn cruz-arriba" data-accion="canal-mas" aria-label="Canal siguiente">CH &#9650;</button>
+          <button type="button" class="btn cruz-izq" data-accion="vol-menos" aria-label="Bajar volumen">VOL &minus;</button>
+          <button type="button" class="btn cruz-centro" data-accion="menu" aria-label="Abrir el menú de controles">MENU</button>
+          <button type="button" class="btn cruz-der" data-accion="vol-mas" aria-label="Subir volumen">VOL +</button>
+          <button type="button" class="btn cruz-abajo" data-accion="canal-menos" aria-label="Canal anterior">CH &#9660;</button>
+        </div>
+        <div class="teclado" role="group" aria-label="Teclado numérico">
+          <button type="button" class="btn" data-accion="digito" data-valor="1">1</button>
+          <button type="button" class="btn" data-accion="digito" data-valor="2">2</button>
+          <button type="button" class="btn" data-accion="digito" data-valor="3">3</button>
+          <button type="button" class="btn" data-accion="digito" data-valor="4">4</button>
+          <button type="button" class="btn" data-accion="digito" data-valor="5">5</button>
+          <button type="button" class="btn" data-accion="digito" data-valor="6">6</button>
+          <button type="button" class="btn" data-accion="digito" data-valor="7">7</button>
+          <button type="button" class="btn" data-accion="digito" data-valor="8">8</button>
+          <button type="button" class="btn" data-accion="digito" data-valor="9">9</button>
+          <button type="button" class="btn btn-fav" id="btn-fav" data-accion="favorito" aria-pressed="false" aria-label="Marcar como favorito">&#9733;</button>
+          <button type="button" class="btn" data-accion="digito" data-valor="0">0</button>
+          <button type="button" class="btn btn-info" data-accion="rotulo" aria-label="Mostrar el rótulo de este video">i</button>
+        </div>
+        <button type="button" class="btn btn-vivo" data-accion="directo" aria-label="Volver a la emisión en directo">&#9679; EN VIVO</button>
+        <p class="mando-marca" aria-hidden="true">RETROZAP</p>
+      </section>
+    </div>
+    </div>
+
+    <div class="guia" id="guia" hidden role="dialog" aria-modal="true" aria-labelledby="t-guia">
+      <div class="guia-caja">
+        <button type="button" class="guia-cerrar" id="guia-cerrar" aria-label="Cerrar la guía">&#10005;</button>
+        <h2 id="t-guia">Controles</h2>
+        <p class="guia-intro">Una guía rápida para disfrutar de tu tele retro.</p>
+        <dl class="teclas">
+          <div><dt><kbd>H</kbd></dt><dd>Abrir o cerrar esta guía (botón MENU)</dd></div>
+          <div><dt><kbd>P</kbd></dt><dd>Encender y apagar la tele</dd></div>
+          <div><dt><kbd>&#8593;</kbd> <kbd>&#8595;</kbd></dt><dd>Cambiar de canal, o de video si estás viendo un año</dd></div>
+          <div><dt><kbd>&#8592;</kbd> <kbd>&#8594;</kbd> <kbd>+</kbd> <kbd>&minus;</kbd></dt><dd>Bajar y subir el volumen</dd></div>
+          <div><dt><kbd>M</kbd></dt><dd>Silenciar</dd></div>
+          <div><dt><kbd>0</kbd>&ndash;<kbd>9</kbd></dt><dd>Ir a un canal (de 1 a 12)</dd></div>
+          <div><dt><kbd>L</kbd></dt><dd>Volver al directo del canal</dd></div>
+          <div><dt><kbd>I</kbd></dt><dd>Ver el rótulo del video</dd></div>
+          <div><dt><kbd>F</kbd></dt><dd>Guardar el video en Mi parrilla (canal 12)</dd></div>
+          <div><dt>Años</dt><dd>Los botones de la base ponen todo lo de ese año; pulsa el mismo año para volver a los canales</dd></div>
+          <div><dt>Categorías</dt><dd>Elige si un año muestra música, series o películas</dd></div>
+          <div><dt><kbd>Esc</kbd></dt><dd>Cerrar esta guía</dd></div>
+        </dl>
       </div>
-      <div class="grupo">
-        <button type="button" class="btn" data-accion="vol-mas" aria-label="Subir volumen">VOL +</button>
-        <button type="button" class="btn" data-accion="vol-menos" aria-label="Bajar volumen">VOL &minus;</button>
-        <button type="button" class="btn" data-accion="silencio" aria-label="Silenciar" aria-pressed="false">MUTE</button>
-      </div>
-      <div class="teclado" role="group" aria-label="Teclado numérico">
-        <button type="button" class="btn" data-accion="digito" data-valor="1">1</button>
-        <button type="button" class="btn" data-accion="digito" data-valor="2">2</button>
-        <button type="button" class="btn" data-accion="digito" data-valor="3">3</button>
-        <button type="button" class="btn" data-accion="digito" data-valor="4">4</button>
-        <button type="button" class="btn" data-accion="digito" data-valor="5">5</button>
-        <button type="button" class="btn" data-accion="digito" data-valor="6">6</button>
-        <button type="button" class="btn" data-accion="digito" data-valor="7">7</button>
-        <button type="button" class="btn" data-accion="digito" data-valor="8">8</button>
-        <button type="button" class="btn" data-accion="digito" data-valor="9">9</button>
-        <button type="button" class="btn" data-accion="digito" data-valor="0">0</button>
-      </div>
-      <button type="button" class="btn btn-vivo" data-accion="directo" aria-label="Volver a la emisión en directo">&#9679; EN VIVO</button>
-      <button type="button" class="btn" data-accion="rotulo" aria-label="Mostrar el rótulo de este video">INFO</button>
-      <button type="button" class="btn btn-fav" id="btn-fav" data-accion="favorito" aria-pressed="false" aria-label="Marcar como favorito">&#9733; FAV</button>
+    </div>
+
+    <section class="discoteca" aria-labelledby="t-discoteca">
+      <h2 id="t-discoteca">Discoteca</h2>
+      <p class="discoteca-intro">Elige un casete, un CD o un VHS y se pone en la tele.</p>
+      <div class="pestanas" id="pestanas" role="tablist" aria-label="Estantes"></div>
+      <ul class="estante" id="estante"></ul>
     </section>
-    </div>
 
     <div class="paneles">
       <section class="panel" aria-labelledby="t-buscar">
@@ -105,8 +154,8 @@
     </div>
 
     <footer class="pie">
-      <p class="ayuda-pie">Teclado: flechas arriba y abajo cambian de canal, izquierda y derecha el volumen, M silencio, F favorito, L volver al directo, I ver el rótulo, P encender.</p>
-      <p>Los videos se reproducen desde YouTube; no se copian ni se descargan.</p>
+      <p class="ayuda-pie">Pulsa MENU o la tecla H para ver todos los controles.</p>
+      <p>Los videos se reproducen desde YouTube y las portadas vienen de Apple Music; no se copian ni se descargan.</p>
     </footer>
   </main>
 

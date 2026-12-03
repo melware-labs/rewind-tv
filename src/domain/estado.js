@@ -7,7 +7,7 @@
 
 /**
  * Estado inicial de la tele: siempre apagada (REQ-01); el canal guardado se usa solo si existe.
- * @spec REQ-01, REQ-12, REQ-14
+ * @spec REQ-01, REQ-12, REQ-14, REQ-20
  * @param {{ canal: number, volumen: number, favoritos: string[] }} prefs
  * @param {number} totalCanales
  */
@@ -18,6 +18,8 @@ export function estadoInicial(prefs, totalCanales) {
     canal: canalValido ? prefs.canal : 1,
     indice: 0,
     directo: false,
+    anio: null,
+    categorias: ['musica', 'series', 'peliculas'],
     volumen: prefs.volumen,
     silencio: false,
     favoritos: [...prefs.favoritos],

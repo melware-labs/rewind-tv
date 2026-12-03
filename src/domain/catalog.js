@@ -14,11 +14,13 @@ export const KINDS = ['videoclip', 'cancion', 'anuncio', 'clip', 'episodio', 'pe
 const DURACION_MIN = 10;
 const DURACION_MAX = 7200;
 const NOTA_MAX = 120;
+/** Las portadas solo pueden venir del servidor de imágenes de Apple Music (REQ-21, RNF-05). */
+export const PORTADA = /^https:\/\/is[1-5]-ssl\.mzstatic\.com\/image\/thumb\/[A-Za-z0-9/._%-]+\.(?:jpg|png|webp)$/;
 
 /**
  * @typedef {{ numero: number, nombre: string, tipo: 'musica' | 'fandom' | 'parrilla', desde?: number, hasta?: number }} Canal
  * @typedef {'videoclip' | 'cancion' | 'anuncio' | 'clip' | 'episodio' | 'pelicula'} Kind
- * @typedef {{ id: string, title: string, artist: string, year: number, channel: number, kind: Kind, duration: number, nota?: string }} Video
+ * @typedef {{ id: string, title: string, artist: string, year: number, channel: number, kind: Kind, duration: number, nota?: string, album?: string, portada?: string }} Video
  */
 
 function esTextoNoVacio(valor) {
@@ -42,6 +44,8 @@ function motivoDescarte(v, canales, idsVistos) {
   if (!KINDS.includes(v.kind)) return 'tipo no válido';
   if (!Number.isInteger(v.duration) || v.duration < DURACION_MIN || v.duration > DURACION_MAX) return 'duración no válida';
   if (v.nota !== undefined && (!esTextoNoVacio(v.nota) || v.nota.trim().length > NOTA_MAX)) return 'nota no válida';
+  if (v.album !== undefined && (!esTextoNoVacio(v.album) || v.album.trim().length > NOTA_MAX)) return 'álbum no válido';
+  if (v.portada !== undefined && (typeof v.portada !== 'string' || !PORTADA.test(v.portada))) return 'portada no válida';
   const canal = canales.get(v.channel);
   if (!canal) return 'canal inexistente';
   if (canal.tipo === 'parrilla') return 'el canal de la parrilla no admite videos fijos';

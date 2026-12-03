@@ -221,46 +221,171 @@ body::before {
 }
 @keyframes parpadeo { 0%, 100% { opacity: 1; } 50% { opacity: 0.93; } }
 
-/* Panel de control plateado con botones en forma de píldora, aparte de la tele */
-.mando {
-  flex: 0 0 190px; width: 190px; display: flex; flex-direction: column; gap: 9px; padding: 14px 18px 16px; border-radius: 18px;
-  background: linear-gradient(180deg, #1b1f55, var(--noche) 65%, #07091c);
-  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.25), inset 0 -3px 8px rgba(0, 0, 0, 0.6), 0 0 0 2px var(--neon-violeta), 0 0 24px rgba(188, 108, 255, 0.55), 0 12px 24px rgba(0, 0, 0, 0.8);
+/* Columna derecha: categorías y control remoto pequeño de plástico azul noche */
+.columna { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.categorias {
+  margin: 0; padding: 8px 14px 10px; border: 1px solid rgba(0, 240, 255, 0.45); border-radius: 12px; min-width: 170px;
+  background: rgba(11, 15, 43, 0.75); box-shadow: 0 0 14px rgba(0, 240, 255, 0.2);
 }
-@media (max-width: 899px) { .mando { width: 100%; max-width: 420px; flex-basis: auto; } }
-.grupo { display: flex; flex-direction: column; gap: 9px; }
-.teclado { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.categorias legend { padding: 0 6px; font: 900 0.72rem var(--font-neon); letter-spacing: 0.14em; text-transform: uppercase; color: var(--neon-cian); }
+.categoria { display: flex; align-items: center; gap: 8px; min-height: 30px; cursor: pointer; font-size: 0.85rem; color: var(--citrico); }
+.categoria input { width: 18px; height: 18px; accent-color: var(--neon-rosa); }
+
+.mando {
+  position: relative; width: 176px; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 18px 14px 14px;
+  border-radius: 40px 40px 56px 56px / 30px 30px 70px 70px;
+  background:
+    radial-gradient(ellipse 80% 25% at 40% 0%, rgba(255, 255, 255, 0.22), transparent 70%),
+    linear-gradient(90deg, #11153d, #232a6b 45%, #141846 100%);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3), inset 0 -6px 12px rgba(0, 0, 0, 0.55), 0 0 0 2px #070920, 0 0 22px rgba(188, 108, 255, 0.45), 0 16px 24px rgba(0, 0, 0, 0.8);
+}
+/* Ventana del infrarrojo */
+.mando::before { content: ''; width: 46px; height: 8px; border-radius: 4px; margin-top: -6px; background: linear-gradient(180deg, #3a0a14, #8a1a2a); box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.8); }
+.mando-fila { display: flex; gap: 10px; }
+.mando-marca { margin: 2px 0 0; font: 900 0.62rem var(--font-neon); letter-spacing: 0.3em; color: var(--neon-rosa); text-shadow: 0 0 6px var(--neon-rosa); }
 
 .btn {
   --bg: #e0e0e0; --fg: var(--noche);
-  min-height: 44px; min-width: 44px; padding: 6px 10px; cursor: pointer;
-  font: 900 0.8rem var(--font-neon); letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 62%, white), var(--bg) 55%, color-mix(in srgb, var(--bg) 70%, black));
+  min-height: 44px; min-width: 44px; padding: 4px 8px; cursor: pointer;
+  font: 900 0.72rem var(--font-neon); letter-spacing: 0.04em; text-transform: uppercase; color: var(--fg);
+  background: radial-gradient(circle at 35% 28%, color-mix(in srgb, var(--bg) 55%, white), var(--bg) 55%, color-mix(in srgb, var(--bg) 70%, black));
   border: 1px solid color-mix(in srgb, var(--bg) 40%, black); border-radius: 22px;
-  box-shadow: 0 2px 0 color-mix(in srgb, var(--bg) 35%, black), 0 4px 8px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--bg) 35%, black), 0 5px 8px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.7);
 }
 .btn:hover { filter: brightness(1.12) saturate(1.1); }
 .btn:active { transform: translateY(2px); box-shadow: 0 0 0 transparent, inset 0 2px 5px rgba(0, 0, 0, 0.45); }
 .btn[aria-pressed='true'] { --bg: var(--neon-cian); --fg: var(--noche); box-shadow: 0 0 14px var(--neon-cian), inset 0 1px 0 rgba(255, 255, 255, 0.7); }
-.btn-power { --bg: var(--rojo); --fg: #fff; font-size: 1.15rem; }
-.btn-vivo { --bg: var(--rosa-intenso); --fg: #fff; }
-.btn-fav { --bg: var(--amarillo); }
-.btn-fav[aria-pressed='true'] { --bg: var(--naranja); }
-[data-accion='canal-mas'], [data-accion='canal-menos'] { --bg: var(--verdeagua); }
-[data-accion='vol-mas'], [data-accion='vol-menos'] { --bg: var(--azul-marcador); --fg: #fff; }
-[data-accion='silencio'] { --bg: var(--naranja); }
-[data-accion='rotulo'] { --bg: var(--neon-violeta); }
-.teclado .btn:nth-child(10n+1) { --bg: var(--verdeagua); }
-.teclado .btn:nth-child(10n+2) { --bg: var(--azul-marcador); --fg: #fff; }
-.teclado .btn:nth-child(10n+3) { --bg: var(--rosa-intenso); --fg: #fff; }
-.teclado .btn:nth-child(10n+4) { --bg: var(--rojo); --fg: #fff; }
-.teclado .btn:nth-child(10n+5) { --bg: var(--naranja); }
-.teclado .btn:nth-child(10n+6) { --bg: var(--amarillo); }
-.teclado .btn:nth-child(10n+7) { --bg: var(--neon-violeta); }
-.teclado .btn:nth-child(10n+8) { --bg: var(--neon-cian); }
-.teclado .btn:nth-child(10n+9) { --bg: var(--neon-rosa); }
-.teclado .btn:nth-child(10n+10) { --bg: var(--durazno); }
+.btn-power { --bg: var(--rojo); --fg: #fff; width: 48px; border-radius: 50%; font-size: 1.1rem; }
+.btn-mute { --bg: var(--naranja); width: 70px; }
+
+/* Cruceta: canal arriba y abajo, volumen a los lados y MENU en el centro */
+.cruceta {
+  display: grid; grid-template-columns: repeat(3, 46px); grid-template-rows: repeat(3, 46px); gap: 2px; padding: 6px; border-radius: 50%;
+  background: radial-gradient(circle, #0b0e2c 0 60%, #1c2260 100%); box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.cruceta .btn { padding: 0; font-size: 0.6rem; border-radius: 10px; }
+.cruz-arriba { grid-area: 1 / 2; --bg: var(--verdeagua); }
+.cruz-abajo { grid-area: 3 / 2; --bg: var(--verdeagua); }
+.cruz-izq { grid-area: 2 / 1; --bg: var(--azul-marcador); --fg: #fff; }
+.cruz-der { grid-area: 2 / 3; --bg: var(--azul-marcador); --fg: #fff; }
+.cruceta .cruz-centro { grid-area: 2 / 2; --bg: var(--neon-violeta); border-radius: 50%; font-size: 0.56rem; }
+
+.teclado { display: grid; grid-template-columns: repeat(3, 44px); gap: 6px; }
+.teclado .btn { border-radius: 50%; padding: 0; font-size: 0.85rem; }
+.teclado .btn:nth-child(1) { --bg: var(--verdeagua); }
+.teclado .btn:nth-child(2) { --bg: var(--azul-marcador); --fg: #fff; }
+.teclado .btn:nth-child(3) { --bg: var(--rosa-intenso); --fg: #fff; }
+.teclado .btn:nth-child(4) { --bg: var(--rojo); --fg: #fff; }
+.teclado .btn:nth-child(5) { --bg: var(--naranja); }
+.teclado .btn:nth-child(6) { --bg: var(--amarillo); }
+.teclado .btn:nth-child(7) { --bg: var(--neon-violeta); }
+.teclado .btn:nth-child(8) { --bg: var(--neon-cian); }
+.teclado .btn:nth-child(9) { --bg: var(--neon-rosa); }
+.teclado .btn:nth-child(11) { --bg: var(--durazno); }
+.teclado .btn-fav { --bg: var(--amarillo); font-size: 1rem; }
+.teclado .btn-fav[aria-pressed='true'] { --bg: var(--naranja); box-shadow: 0 0 14px var(--amarillo); }
+.teclado .btn-info { --bg: #e0e0e0; font-family: Georgia, serif; font-style: italic; font-size: 1rem; }
+.btn-vivo { --bg: var(--rosa-intenso); --fg: #fff; width: 100%; }
 .ayuda-pie { margin: 0 0 6px; font-size: 0.8rem; opacity: 0.8; }
+
+/* Fila de años en la base, como en las teles de MyRetroTVs (REQ-20) */
+.anios { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 4px; margin-bottom: 10px; }
+.anio {
+  min-height: 44px; min-width: 44px; padding: 0 4px; border: 0; background: none; cursor: pointer;
+  font: 900 clamp(0.85rem, 1.6vw, 1.15rem) var(--font-neon); color: #f2f2f2; text-shadow: 0 2px 0 #000, 0 0 6px rgba(255, 255, 255, 0.25);
+}
+.anio:hover:not(:disabled) { color: var(--neon-cian); text-shadow: 0 0 8px var(--neon-cian); }
+.anio[aria-pressed='true'] { color: var(--citrico); text-shadow: 0 0 10px var(--citrico), 0 0 22px rgba(200, 240, 40, 0.6); }
+.anio:disabled { color: #4a4a50; cursor: default; text-shadow: none; }
+
+/* Stickers retro pegados a la tele: papel brillante con borde blanco y sombra, un poco torcidos */
+.stickers { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.sticker {
+  position: absolute; display: grid; place-items: center; font: 900 0.8rem var(--font-neon); text-transform: uppercase; color: var(--noche);
+  border: 3px solid #fff; box-shadow: 0 3px 6px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+.sticker::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(135deg, rgba(255, 255, 255, 0.45), transparent 45%); }
+.sticker-estrella {
+  left: 1.5%; top: 6%; width: 64px; height: 64px; font-size: 1rem; color: #fff; border: 0; transform: rotate(-14deg);
+  background: var(--neon-rosa); clip-path: polygon(50% 0, 61% 33%, 98% 35%, 68% 56%, 79% 91%, 50% 70%, 21% 91%, 32% 56%, 2% 35%, 39% 33%);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.3);
+}
+.sticker-play { right: 1%; top: 10%; padding: 4px 8px; border-radius: 6px; background: var(--amarillo); transform: rotate(9deg); }
+.sticker-cara { left: 2%; bottom: 16%; width: 44px; height: 44px; border-radius: 50%; font-size: 1.9rem; line-height: 1; background: var(--amarillo); transform: rotate(-8deg); }
+.sticker-casete {
+  right: 1.5%; bottom: 30%; width: 58px; height: 36px; border-radius: 5px; background: linear-gradient(180deg, var(--verdeagua) 0 45%, var(--noche) 45%);
+  display: flex; gap: 10px; justify-content: center; align-items: center; transform: rotate(-10deg);
+}
+.sticker-casete i { width: 12px; height: 12px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 3px var(--noche); margin-top: 10px; }
+.sticker-rad { right: 2.5%; bottom: 13%; padding: 3px 7px; border-radius: 50%; background: var(--neon-cian); transform: rotate(14deg); }
+.sticker-rayo {
+  left: 1%; top: 38%; width: 52px; height: 62px; border: 0; color: #fff; font-size: 0.7rem; transform: rotate(8deg);
+  background: var(--naranja); clip-path: polygon(55% 0, 20% 55%, 45% 55%, 30% 100%, 85% 38%, 58% 38%, 75% 0);
+}
+.sticker-marca {
+  right: 13%; bottom: 3px; padding: 3px 10px 3px 12px; border-radius: 14px 4px 14px 4px; border-width: 2px; font-size: 0.85rem; color: #fff;
+  background: linear-gradient(90deg, var(--neon-violeta), var(--neon-rosa)); transform: rotate(-4deg); display: flex; gap: 4px; align-items: baseline;
+}
+.sticker-marca small { font-size: 0.6rem; color: var(--amarillo); }
+@media (max-width: 640px) { .sticker-rayo, .sticker-casete, .sticker-cara { display: none; } }
+
+/* Guía del MENU (REQ-19): pantalla de ayuda con letra de terminal */
+.guia { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 16px; background: rgba(3, 4, 15, 0.78); backdrop-filter: blur(3px); }
+.guia[hidden] { display: none; }
+.guia-caja {
+  position: relative; width: min(640px, 100%); max-height: 88vh; overflow-y: auto; padding: 26px 30px; border-radius: 14px; font-family: var(--font-osd);
+  background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 4px), var(--noche);
+  border: 2px solid var(--neon-cian); box-shadow: 0 0 30px rgba(0, 240, 255, 0.4);
+}
+.guia-caja h2 { margin: 0 0 6px; font: 900 1.7rem var(--font-neon); letter-spacing: 0.08em; text-transform: uppercase; color: var(--neon-cian); text-shadow: 0 0 10px var(--neon-cian); }
+.guia-intro { margin: 0 0 18px; color: var(--amarillo); }
+.guia-cerrar { position: absolute; top: 12px; right: 12px; min-width: 44px; min-height: 44px; border-radius: 8px; border: 2px solid var(--neon-cian); background: transparent; color: var(--neon-cian); font-size: 1.1rem; cursor: pointer; }
+.teclas { margin: 0; display: grid; gap: 10px; }
+.teclas div { display: grid; grid-template-columns: 150px 1fr; gap: 12px; align-items: center; }
+.teclas dt { color: var(--amarillo); font-weight: 700; }
+.teclas dd { margin: 0; color: #fff; }
+kbd { display: inline-block; min-width: 28px; padding: 2px 6px; text-align: center; border: 2px solid var(--amarillo); border-radius: 5px; color: var(--amarillo); font: 700 0.9rem var(--font-osd); }
+
+/* Discoteca (REQ-21): estante con casetes, CDs y VHS con su portada original */
+.discoteca {
+  margin-top: 56px; padding: 22px; border-radius: 16px;
+  background: linear-gradient(180deg, rgba(27, 31, 85, 0.75), rgba(11, 15, 43, 0.9)); border: 1px solid rgba(255, 184, 107, 0.5);
+  box-shadow: 0 0 26px rgba(255, 184, 107, 0.22), 0 20px 40px rgba(0, 0, 0, 0.6);
+}
+.discoteca h2 { margin: 0; font: 900 1.6rem var(--font-neon); text-transform: uppercase; color: #fff; text-shadow: 0 0 3px #fff, 0 0 12px var(--naranja), 0 0 24px var(--naranja); }
+.discoteca-intro { margin: 4px 0 14px; color: var(--texto-suave); }
+.pestanas { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.pestana {
+  min-height: 44px; padding: 6px 16px; border-radius: 22px; cursor: pointer; font: 900 0.78rem var(--font-neon); text-transform: uppercase; letter-spacing: 0.05em;
+  color: #fff; background: rgba(255, 255, 255, 0.06); border: 2px solid rgba(255, 255, 255, 0.25);
+}
+.pestana[aria-selected='true'] { color: var(--noche); background: var(--durazno); border-color: var(--durazno); box-shadow: 0 0 14px rgba(255, 184, 107, 0.6); }
+.estante {
+  list-style: none; margin: 0; padding: 4px 4px 18px; display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 26px 18px;
+  max-height: 640px; overflow-y: auto;
+  background: repeating-linear-gradient(180deg, transparent 0 224px, rgba(120, 70, 30, 0.85) 224px 236px, transparent 236px 250px);
+}
+.disco { width: 100%; padding: 0; border: 0; background: none; cursor: pointer; color: #fff; text-align: left; display: flex; flex-direction: column; gap: 6px; }
+.disco:hover .estuche { transform: translateY(-6px) rotate(-1deg); }
+.estuche { position: relative; display: block; aspect-ratio: 1; border-radius: 3px; overflow: hidden; transition: transform 0.2s; box-shadow: 0 8px 14px rgba(0, 0, 0, 0.6); }
+.portada { display: block; width: 100%; height: 100%; object-fit: cover; }
+.portada-texto { display: grid; place-items: center; padding: 10px; text-align: center; font: 900 0.9rem var(--font-neon); text-transform: uppercase; color: var(--noche); background: linear-gradient(135deg, var(--neon-rosa), var(--durazno)); }
+/* CD: estuche de plástico transparente con bisagra a la izquierda */
+.disco-cd .estuche { border: 2px solid rgba(255, 255, 255, 0.6); }
+.disco-cd .estuche::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 9%; z-index: 1; background: linear-gradient(90deg, rgba(30, 30, 40, 0.85), rgba(120, 120, 140, 0.6)); }
+.disco-cd .estuche::after { content: ''; position: absolute; inset: 0; z-index: 2; background: linear-gradient(125deg, rgba(255, 255, 255, 0.4) 0%, transparent 35%, transparent 70%, rgba(255, 255, 255, 0.15)); }
+/* Casete: portada recortada como la tarjeta del estuche y la cinta asomando abajo */
+.disco-casete .estuche { aspect-ratio: 1.55; border: 3px solid #1d1d22; border-radius: 6px; }
+.disco-casete .portada { height: 62%; }
+.disco-casete .estuche::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 38%;
+  background: radial-gradient(circle at 30% 50%, #fff 0 9%, #222 10% 17%, transparent 18%), radial-gradient(circle at 70% 50%, #fff 0 9%, #222 10% 17%, transparent 18%), linear-gradient(180deg, #2e2e35, #15151a);
+}
+/* VHS: caja negra alta con la portada en el frente */
+.disco-vhs .estuche { aspect-ratio: 0.62; border: 4px solid #0d0d10; border-radius: 4px; background: #0d0d10; }
+.disco-vhs .estuche::after { content: 'VHS'; position: absolute; left: 6px; top: 6px; padding: 1px 5px; border-radius: 3px; font: 900 0.6rem var(--font-neon); color: #fff; background: rgba(0, 0, 0, 0.7); }
+.disco-titulo { font: 900 0.8rem / 1.2 var(--font-neon); text-transform: uppercase; }
+.disco-artista { font-size: 0.75rem; color: var(--texto-suave); }
 
 /* Paneles: cristal ahumado con borde de neón */
 .paneles { display: grid; grid-template-columns: 1fr; gap: 26px; margin-top: 50px; }

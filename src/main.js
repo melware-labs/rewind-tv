@@ -6,6 +6,7 @@
 // =============================================================================
 
 import { CATALOGO } from './data/catalog.js';
+import { aniosConContenido, contarPorCategoria, videosDelAnio } from './domain/anios.js';
 import { validarCatalogo } from './domain/catalog.js';
 import { canalAnterior, canalDesdeTexto, canalSiguiente, indiceSiguiente, puedeSeguirDigito, videosDelCanal } from './domain/channels.js';
 import { clasificarErrorReproductor, SEGUNDOS_AVISO, urlDeYouTube } from './domain/playback.js';
@@ -15,6 +16,9 @@ import { ajustarVolumen, MS_CENTRO, cabeceraCanal, lineaVideo, textoModo, textoR
 import { alternarFavorito, esFavorito, moverFavorito } from './domain/playlist.js';
 import { buscarVideos } from './domain/search.js';
 import { cargarPreferencias, guardarPreferencias, preferenciasPorDefecto } from './domain/storage.js';
+import { crearSelectorAnios } from './ui/anios-panel.js';
+import { crearDiscoteca } from './ui/discoteca.js';
+import { crearGuia } from './ui/guia.js';
 import { crearReproductor } from './ui/player.js';
 import { crearPanelParrilla } from './ui/playlist-panel.js';
 import { conectarMando } from './ui/remote.js';
@@ -61,7 +65,11 @@ function iniciar() {
   let digitos = '';
   let temporizadorDigitos = null;
 
-  const lista = () => videosDelCanal(canales, videos, estado.canal, estado.favoritos);
+  const lista = () => (estado.anio === null
+    ? videosDelCanal(canales, videos, estado.canal, estado.favoritos)
+    : videosDelAnio(videos, estado.anio, estado.categorias));
+  const enParrilla = () => estado.anio === null && estado.canal === canalParrilla;
+  const textoCentro = () => (estado.anio === null ? String(estado.canal).padStart(2, '0') : String(estado.anio));
   const nombreCanal = (n) => canales.find((c) => c.numero === n)?.nombre ?? '';
   const guardar = () => guardarPreferencias(almacen, { canal: estado.canal, volumen: estado.volumen, favoritos: estado.favoritos });
 
@@ -75,7 +83,7 @@ function iniciar() {
   /** El video que viene después del actual, o null si no hay (último de la parrilla). */
   function siguienteVideo() {
     const videosCanal = lista();
-    if (estado.canal === canalParrilla) return videosCanal[estado.indice + 1] ?? null;
+    if (enParrilla()) return videosCanal[estado.indice + 1] ?? null;
     return videosCanal.length > 1 ? videosCanal[(estado.indice + 1) % videosCanal.length] : null;
   }
 
@@ -90,12 +98,12 @@ function iniciar() {
     clearTimeout(temporizadorAviso);
     tele.ocultarAviso();
     const video = lista()[estado.indice];
-    const cabecera = cabeceraCanal(estado.canal, nombreCanal(estado.canal));
+    const cabecera = estado.anio === null ? cabeceraCanal(estado.canal, nombreCanal(estado.canal)) : `AÑO ${estado.anio}`;
     if (conEstatica) tele.pasarEstatica();
     if (video) {
       tele.mostrarSinPrograma(null);
       if (reproductor) reproductor.cargar(video.id, segundos);
-      tele.mostrarCentro(String(estado.canal).padStart(2, '0'), MS_CENTRO + 3000);
+      tele.mostrarCentro(textoCentro(), MS_CENTRO + 3000);
       tele.mostrarOsd([cabecera, lineaVideo(video), textoModo(estado.directo)]);
       barraLcd.textContent = `${video.artist} - ${video.title} (${video.year})`.toUpperCase();
       mostrarRotuloActual();
@@ -140,7 +148,7 @@ function iniciar() {
   /** Vuelve a la emisión en directo del canal actual. @spec REQ-14 */
   function volverAlDirecto() {
     if (!estado.encendida) return;
-    if (estado.canal === canalParrilla) {
+    if (enParrilla()) {
       tele.mostrarOsd(['Mi parrilla no tiene directo', 'Cambia a otro canal']);
       return;
     }
@@ -179,7 +187,7 @@ function iniciar() {
             volumen: estado.volumen,
             onFin: alFinDeVideo,
             onError: alErrorDeVideo,
-            onReproduciendo: () => { fallos = 0; tele.ocultarAviso(); tele.mostrarCentro(String(estado.canal).padStart(2, '0')); },
+            onReproduciendo: () => { fallos = 0; tele.ocultarAviso(); tele.mostrarCentro(textoCentro()); },
           });
         } catch (e) {
           if (!(e instanceof Error)) throw e;
@@ -190,7 +198,7 @@ function iniciar() {
         if (!conservar) {
           estado.directo = false;
           segundos = 0;
-          if (estado.canal !== canalParrilla) sintonizarDirecto();
+          if (!enParrilla()) sintonizarDirecto();
         }
         reproducirActual(true);
       }
@@ -200,6 +208,8 @@ function iniciar() {
   /** @spec REQ-03 */
   function irACanal(numero) {
     if (!estado.encendida) return;
+    estado.anio = null;
+    pintarAnios();
     estado.canal = numero;
     estado.indice = 0;
     segundos = 0;
@@ -258,7 +268,7 @@ function iniciar() {
   function actualizarFavoritos(nuevos, idActual) {
     estado.favoritos = nuevos;
     guardar();
-    if (estado.canal === canalParrilla && estado.encendida) {
+    if (enParrilla() && estado.encendida) {
       const posicion = lista().findIndex((v) => v.id === idActual);
       estado.indice = posicion === -1 ? Math.min(estado.indice, Math.max(0, lista().length - 1)) : posicion;
       if (posicion === -1) reproducirActual(false);
@@ -277,6 +287,8 @@ function iniciar() {
   }
 
   function verVideo(canal, indice) {
+    estado.anio = null;
+    pintarAnios();
     estado.canal = canal;
     estado.indice = indice;
     estado.directo = false;
@@ -287,13 +299,69 @@ function iniciar() {
     else alternarEnergia(true);
   }
 
+  /** Con un año elegido, CH ▲ y CH ▼ pasan de video dentro de ese año (REQ-20). */
+  function zapEnAnio(delta) {
+    const total = lista().length;
+    if (!estado.encendida || total === 0) return;
+    estado.indice = (estado.indice + delta + total) % total;
+    segundos = 0;
+    estado.directo = false;
+    fallos = 0;
+    reproducirActual(true);
+  }
+
+  function cambiarCanal(delta) {
+    if (estado.anio !== null) zapEnAnio(delta);
+    else irACanal(delta > 0 ? canalSiguiente(estado.canal, total) : canalAnterior(estado.canal, total));
+  }
+
+  /** Pulsar un año pone todo lo de ese año; pulsar el mismo otra vez vuelve a los canales. @spec REQ-20 */
+  function elegirAnio(anio) {
+    estado.anio = estado.anio === anio ? null : anio;
+    pintarAnios();
+    estado.indice = 0;
+    segundos = 0;
+    estado.directo = false;
+    fallos = 0;
+    if (!estado.encendida) {
+      alternarEnergia(false);
+    } else {
+      if (!enParrilla()) sintonizarDirecto();
+      reproducirActual(true);
+    }
+  }
+
+  /** @spec REQ-20 */
+  function cambiarCategorias(activas) {
+    estado.categorias = activas;
+    pintarAnios();
+    if (estado.anio !== null && estado.encendida) {
+      estado.indice = 0;
+      segundos = 0;
+      sintonizarDirecto();
+      reproducirActual(true);
+    }
+  }
+
+  const selectorAnios = crearSelectorAnios(
+    { anios: $('anios'), categorias: $('categorias') },
+    { conteo: contarPorCategoria(videos), activas: estado.categorias, elegirAnio, cambiarCategorias },
+  );
+  function pintarAnios() {
+    selectorAnios.pintar(estado.anio, aniosConContenido(videos, estado.categorias));
+  }
+
+  const guia = crearGuia({ guia: $('guia'), cerrar: $('guia-cerrar') });
+  const reproducirDesdeLista = (video) => verVideo(video.channel, videosDelCanal(canales, videos, video.channel, estado.favoritos).findIndex((v) => v.id === video.id));
+  crearDiscoteca({ pestanas: $('pestanas'), estante: $('estante') }, { videos, reproducir: reproducirDesdeLista });
+
   const panelBusqueda = crearPanelBusqueda(
     { entrada: $('entrada-busqueda'), formulario: $('form-busqueda'), lista: $('resultados'), vacio: $('busqueda-vacia') },
     {
       buscar: (texto) => buscarVideos(videos, texto),
       nombreCanal,
       esFavorito: (id) => esFavorito(estado.favoritos, id),
-      reproducir: (video) => verVideo(video.channel, videosDelCanal(canales, videos, video.channel, estado.favoritos).findIndex((v) => v.id === video.id)),
+      reproducir: reproducirDesdeLista,
       alternarFavorito: (id) => actualizarFavoritos(alternarFavorito(estado.favoritos, id), lista()[estado.indice]?.id),
     },
   );
@@ -310,8 +378,9 @@ function iniciar() {
 
   conectarMando($('mando'), {
     energia: () => alternarEnergia(false),
-    'canal-mas': () => irACanal(canalSiguiente(estado.canal, total)),
-    'canal-menos': () => irACanal(canalAnterior(estado.canal, total)),
+    'canal-mas': () => cambiarCanal(1),
+    'canal-menos': () => cambiarCanal(-1),
+    menu: () => guia.alternar(),
     'vol-mas': () => cambiarVolumen(10),
     'vol-menos': () => cambiarVolumen(-10),
     silencio: alternarSilencio,
@@ -322,6 +391,7 @@ function iniciar() {
   });
 
   tele.encender(false);
+  pintarAnios();
   panelBusqueda.refrescar();
   panelParrilla.refrescar();
 }
