@@ -21,8 +21,9 @@
     </header>
 
     <div class="aparato">
-      <div class="antena" aria-hidden="true"><i></i><i></i></div>
+      <div class="mueble">
       <section class="tele" aria-label="Televisor">
+        <i class="bocina" aria-hidden="true"></i>
         <div class="pantalla" id="pantalla">
           <div class="reproductor-host"><div id="reproductor"></div></div>
           <div class="banda-titulo" aria-hidden="true"></div>
@@ -47,42 +48,42 @@
           <p class="osd" id="osd" hidden role="status" aria-live="polite"></p>
           <div class="crt" aria-hidden="true"></div>
         </div>
-        <section class="mando" id="mando" aria-label="Controles de la tele">
-          <button type="button" class="btn btn-power" data-accion="energia" aria-label="Encender o apagar">&#9211;</button>
-          <div class="grupo">
-            <button type="button" class="btn" data-accion="canal-mas" aria-label="Canal siguiente">CH &#9650;</button>
-            <button type="button" class="btn" data-accion="canal-menos" aria-label="Canal anterior">CH &#9660;</button>
-          </div>
-          <div class="grupo">
-            <button type="button" class="btn" data-accion="vol-mas" aria-label="Subir volumen">VOL +</button>
-            <button type="button" class="btn" data-accion="vol-menos" aria-label="Bajar volumen">VOL &minus;</button>
-            <button type="button" class="btn" data-accion="silencio" aria-label="Silenciar" aria-pressed="false">MUTE</button>
-          </div>
-          <div class="teclado" role="group" aria-label="Teclado numérico">
-            <button type="button" class="btn" data-accion="digito" data-valor="1">1</button>
-            <button type="button" class="btn" data-accion="digito" data-valor="2">2</button>
-            <button type="button" class="btn" data-accion="digito" data-valor="3">3</button>
-            <button type="button" class="btn" data-accion="digito" data-valor="4">4</button>
-            <button type="button" class="btn" data-accion="digito" data-valor="5">5</button>
-            <button type="button" class="btn" data-accion="digito" data-valor="6">6</button>
-            <button type="button" class="btn" data-accion="digito" data-valor="7">7</button>
-            <button type="button" class="btn" data-accion="digito" data-valor="8">8</button>
-            <button type="button" class="btn" data-accion="digito" data-valor="9">9</button>
-            <button type="button" class="btn" data-accion="digito" data-valor="0">0</button>
-          </div>
-          <button type="button" class="btn btn-vivo" data-accion="directo" aria-label="Volver a la emisión en directo">&#9679; EN VIVO</button>
-          <button type="button" class="btn" data-accion="rotulo" aria-label="Mostrar el rótulo de este video">INFO</button>
-          <button type="button" class="btn btn-fav" id="btn-fav" data-accion="favorito" aria-pressed="false" aria-label="Marcar como favorito">&#9733; FAV</button>
-          <div class="rejilla" aria-hidden="true"></div>
-        </section>
-        <div class="frente" aria-hidden="true">
+        <i class="bocina" aria-hidden="true"></i>
+        <div class="botonera" aria-hidden="true">
+          <b></b><b></b><b></b><b></b><b></b>
           <div class="luz-encendido" id="luz"></div>
-          <div class="ranura"><i></i></div>
-          <p class="barra-lcd" id="barra-lcd"></p>
-          <div class="entradas"><b></b><b></b></div>
+          <span class="interruptor"></span>
         </div>
       </section>
-
+      <div class="base" aria-hidden="true"><p class="barra-lcd" id="barra-lcd"></p></div>
+    </div>
+    <section class="mando" id="mando" aria-label="Controles de la tele">
+      <button type="button" class="btn btn-power" data-accion="energia" aria-label="Encender o apagar">&#9211;</button>
+      <div class="grupo">
+        <button type="button" class="btn" data-accion="canal-mas" aria-label="Canal siguiente">CH &#9650;</button>
+        <button type="button" class="btn" data-accion="canal-menos" aria-label="Canal anterior">CH &#9660;</button>
+      </div>
+      <div class="grupo">
+        <button type="button" class="btn" data-accion="vol-mas" aria-label="Subir volumen">VOL +</button>
+        <button type="button" class="btn" data-accion="vol-menos" aria-label="Bajar volumen">VOL &minus;</button>
+        <button type="button" class="btn" data-accion="silencio" aria-label="Silenciar" aria-pressed="false">MUTE</button>
+      </div>
+      <div class="teclado" role="group" aria-label="Teclado numérico">
+        <button type="button" class="btn" data-accion="digito" data-valor="1">1</button>
+        <button type="button" class="btn" data-accion="digito" data-valor="2">2</button>
+        <button type="button" class="btn" data-accion="digito" data-valor="3">3</button>
+        <button type="button" class="btn" data-accion="digito" data-valor="4">4</button>
+        <button type="button" class="btn" data-accion="digito" data-valor="5">5</button>
+        <button type="button" class="btn" data-accion="digito" data-valor="6">6</button>
+        <button type="button" class="btn" data-accion="digito" data-valor="7">7</button>
+        <button type="button" class="btn" data-accion="digito" data-valor="8">8</button>
+        <button type="button" class="btn" data-accion="digito" data-valor="9">9</button>
+        <button type="button" class="btn" data-accion="digito" data-valor="0">0</button>
+      </div>
+      <button type="button" class="btn btn-vivo" data-accion="directo" aria-label="Volver a la emisión en directo">&#9679; EN VIVO</button>
+      <button type="button" class="btn" data-accion="rotulo" aria-label="Mostrar el rótulo de este video">INFO</button>
+      <button type="button" class="btn btn-fav" id="btn-fav" data-accion="favorito" aria-pressed="false" aria-label="Marcar como favorito">&#9733; FAV</button>
+    </section>
     </div>
 
     <div class="paneles">
