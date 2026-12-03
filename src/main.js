@@ -90,14 +90,13 @@ function iniciar() {
     tele.ocultarAviso();
     const video = lista()[estado.indice];
     const cabecera = cabeceraCanal(estado.canal, nombreCanal(estado.canal));
+    if (conEstatica) tele.pasarEstatica();
     if (video) {
-      tele.velar();
       tele.mostrarSinPrograma(null);
       if (reproductor) reproductor.cargar(video.id, segundos);
       tele.mostrarOsd([cabecera, lineaVideo(video), textoModo(estado.directo)]);
       mostrarRotuloActual();
     } else {
-      tele.revelar();
       tele.mostrarSinPrograma('SIN PROGRAMACIÓN');
       tele.ocultarRotulo();
       if (reproductor) reproductor.detener();
@@ -174,7 +173,7 @@ function iniciar() {
             volumen: estado.volumen,
             onFin: alFinDeVideo,
             onError: alErrorDeVideo,
-            onReproduciendo: () => { fallos = 0; tele.ocultarAviso(); tele.revelarTras(); },
+            onReproduciendo: () => { fallos = 0; tele.ocultarAviso(); },
           });
         } catch (e) {
           if (!(e instanceof Error)) throw e;

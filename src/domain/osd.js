@@ -7,10 +7,6 @@
 
 /** Milisegundos que se muestra el OSD (REQ-04). */
 export const MS_OSD = 3000;
-/** Milisegundos que la estática sigue tapando la pantalla cuando el video ya empezó a sonar (REQ-07). */
-export const MS_VELO_EXTRA = 2200;
-/** Tope de seguridad: la estática nunca tapa la pantalla más de esto (REQ-07). */
-export const MS_VELO_MAX = 8000;
 /** Milisegundos de estática entre canales (REQ-07). */
 export const MS_ESTATICA = 500;
 

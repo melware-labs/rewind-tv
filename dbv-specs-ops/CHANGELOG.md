@@ -11,7 +11,7 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
 ### Cambiado
 - Catálogo solo con contenido completo: se quitaron todas las escenas. 11 canales con nombre propio y 40 videoclips oficiales de la época MTV repartidos por género (REQ-17).
-- El reproductor se recorta para que no se vea el título de YouTube, y la estática tapa el botón de pausa que YouTube muestra al empezar cada video.
+- El reproductor se recorta para que no se vea el título de YouTube,.
 - Canales de dos cifras: un 1 espera un momento por si sigue otro dígito.
 
 ### Agregado
