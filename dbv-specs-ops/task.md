@@ -2,9 +2,10 @@
 
 ## Contexto del Proyecto (Context Snapshot)
 * **Objetivo**: Una tele retro interactiva en el navegador donde se hace zapping entre videoclips pre-2010 y canales de fandoms (Marvel, Stranger Things, Los Juegos del Hambre, Invincible, Harry Potter), con buscador y programación propia.
-* **Estado actual**: /build terminado (T1 a T10). Verificado en Chrome: encendido, zapping, teclado numérico, búsqueda, favoritos y aviso de video no disponible. Pendiente: /test final, /code-simplify, /ship y entrega.
-* **Última decisión técnica**: JavaScript ESM sin dependencias; lógica pura en `src/domain/` probada con node:test; servidor estático local porque YouTube rechaza `file://`.
-* **Próximo paso**: Melany revisa el catálogo (T9); luego /test, /code-simplify y /ship.
+* **Estado actual**: Rewind TV está implementado y publicado en GitHub Pages. El branch local `main` está sincronizado con `origin/main`; el README rediseñado está preparado localmente.
+* **Último hito**: Revisión del historial y del uso de SDD, y actualización visual de README.md (2026-12-03).
+* **Observación de SDD**: Hay especificaciones, arquitectura, diseño, plan, memoria, backlog y comandos de fases. El snapshot anterior estaba obsoleto; ARCHITECTURE.md e implementation_plan.md aún necesitan reflejar el producto actual.
+* **Próximo paso**: Revisar y sincronizar la arquitectura, el plan, la memoria y el estado del backlog con el código actual.
 
 ## Checklist de Tareas
 
@@ -30,6 +31,7 @@
 - [x] **T16** — Tests de trazabilidad y tabla del catálogo
 - [x] **T17** — Paleta Friends y efecto de tubo realista en la pantalla (REQ-19, RNF-05)
 - [x] **T18** — Rediseño de identidad: tele, cabecera, Discoteca, Videoteca, Programación y Canales (REQ-19, REQ-21, REQ-22)
+- [x] **T19** — README de Rewind TV con cabecera visual, insignias, enlaces destacados y secciones breves
 
 ## Deuda Técnica
 *Mejoras detectadas fuera del foco de la tarea actual, para abordarlas después.*
@@ -42,6 +44,6 @@
 ## 🔄 Context Snapshot / Snapshot de Contexto
 
 > **Last update / Última actualización:** 2026-12-03
-> **Exact point / Punto exacto:** Plan terminado y guardado; sin código todavía.
-> **Pending / Pendiente:** Aprobación del plan; T1 a T11.
-> **Next step / Próximo paso:** Aprobado el plan, ejecutar /build empezando por T1.
+> **Exact point / Punto exacto:** README rediseñado en el checkout local; auditoría de SDD completada.
+> **Pending / Pendiente:** Sincronizar ARCHITECTURE.md, implementation_plan.md, memory.md y el resto del backlog con la implementación actual.
+> **Next step / Próximo paso:** Actualizar los artefactos SDD obsoletos en una tarea aparte, después de revisar este snapshot.

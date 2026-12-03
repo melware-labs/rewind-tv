@@ -1,75 +1,95 @@
+<div align="center">
+
+<img src="css/img/tele.webp" alt="El televisor retro de Rewind TV" width="460" />
+
 # Rewind TV
 
-> Una tele retro interactiva: haces zapping entre videoclips de antes de 2010 y canales de tus fandoms favoritos.
+**Una tele retro para descubrir videoclips, series y películas.**
 
-**Pruébala aquí:** https://melware-labs.github.io/rewind-tv/
+[![HTML](https://img.shields.io/badge/HTML-5-E34F26?logo=html5&logoColor=white)](https://developer.mozilla.org/docs/Web/HTML)
+[![CSS](https://img.shields.io/badge/CSS-3-1572B6?logo=css3&logoColor=white)](https://developer.mozilla.org/docs/Web/CSS)
+[![JavaScript](https://img.shields.io/badge/JavaScript-ES_modules-F7DF1E?logo=javascript&logoColor=black)](https://developer.mozilla.org/docs/Web/JavaScript)
+[![Licencia MIT](https://img.shields.io/badge/licencia-MIT-7E61A8.svg)](LICENSE)
 
-## Sobre el proyecto
+[**Abrir Rewind TV ↗**](https://melware-labs.github.io/rewind-tv/) · [Catálogo](docs/CATALOGO.md) · [Especificaciones](dbv-specs-ops/docs/SPECIFICATIONS.md)
 
-Rewind TV es una página web que simula una tele de tubo de los 70, con sus pulsadores y perillas. Cada canal reproduce un tipo de contenido (videoclips por época o género, o canales dedicados a series y películas) en directo según la hora, y debajo hay una discoteca de casetes, CDs y VHS con sus portadas originales para poner lo que quieras. Los favoritos se guardan en el canal 12, Mi parrilla.
-
-Al encenderla suena una pequeña intro y, cuando eliges algo de la discoteca, la tele cambia a la entrada AV, como si metieras la cinta o el disco en el aparato.
-
-**Hecho con:** HTML, CSS y JavaScript sin dependencias. Los videos se enlazan desde YouTube mediante su reproductor oficial, no se copian.
-
-## Requisitos
-
-- Un navegador moderno (Chrome, Edge, Firefox o Safari).
-- Conexión a internet para reproducir los videos.
-- Node.js 20 o superior, solo si quieres ejecutar los tests.
-
-## Cómo ejecutar
-
-En Windows basta con hacer doble clic en `start.cmd`, que levanta el servidor local y abre `http://localhost:5173` en el navegador. En macOS y Linux es `./start.sh`. Para pararlo están `stop.cmd` y `./stop.sh`.
-
-Si prefieres la terminal:
-
-```
-npm start
-```
-
-Ojo, abrir `index.html` con doble clic no funciona: YouTube no deja incrustar videos desde `file://`, por eso hace falta el servidor (no tiene dependencias, es solo Node).
-
-## Tests
-
-```
-npm test
-```
-
-Usan `node:test`, así que no hay nada que instalar. Cada test lleva en su nombre el requisito que comprueba (REQ-xx o RNF-xx), y los requisitos están en [SPECIFICATIONS.md](./dbv-specs-ops/docs/SPECIFICATIONS.md).
-
-## Estructura del proyecto
-
-```
-/
-├── index.html          # La página: cabecera, tele y secciones
-├── css/
-│   ├── styles.css      # Todos los estilos
-│   ├── img/tele.webp   # Foto de la tele (original, sin marcas)
-│   └── fonts/          # Tipografías con su licencia OFL
-├── src/
-│   ├── main.js         # Arranque y conexión entre partes
-│   ├── data/           # Catálogo de videos
-│   ├── domain/         # Lógica pura (canales, directo, parrilla, favoritos...)
-│   └── ui/             # Tele, perillas, discoteca, programación, intro...
-├── scripts/serve.mjs   # Servidor estático local
-├── tests/              # Tests con node:test
-├── docs/CATALOGO.md    # Tabla de validación del catálogo
-├── dbv-specs-ops/      # Especificaciones, diseño, plan, memoria y changelog
-├── LICENSE
-└── README.md
-```
-
-## Changelog
-
-Consulta [CHANGELOG.md](./dbv-specs-ops/CHANGELOG.md) para el historial de versiones.
-
-## Licencia
-
-MIT, consulta [LICENSE](./LICENSE).
-
-Copyright (c) 2026 Melany Martínez Pineda
+</div>
 
 ---
 
-Construido con [dbv-specs-ops](https://github.com/davidbuenov/dbv-specs-ops), el framework SDD de David Bueno Vallejo.
+## Una tele con algo que ver
+
+Rewind TV convierte el zapping en una forma sencilla de volver a la música y las historias de otras épocas. Enciende la tele, cambia de canal y deja que empiece el siguiente videoclip; o recorre la discoteca y elige una cinta, un CD o un VHS.
+
+Los canales emiten según la hora. Si algo te gusta, guárdalo en **Mi parrilla**, el canal 12.
+
+## Qué puedes hacer
+
+| | |
+|---|---|
+| 📺 **Hacer zapping** | Recorre canales de videoclips y fandoms con las perillas, los botones o el teclado. |
+| 📼 **Elegir de la discoteca** | Pon directamente un videoclip, una canción o un título de la videoteca. |
+| 🕒 **Ver la emisión en directo** | Cada canal sigue una programación continua que cambia con el reloj. |
+| ⭐ **Guardar favoritos** | Tus favoritos aparecen en Mi parrilla y se conservan en este navegador. |
+| 🎛️ **Disfrutar el ambiente retro** | La intro, los rótulos y los efectos de pantalla completan la experiencia de la tele. |
+
+Los videos se reproducen con el reproductor oficial de YouTube. Rewind TV enlaza el contenido, no lo copia.
+
+## Cómo probarla
+
+**[Abrir la versión publicada](https://melware-labs.github.io/rewind-tv/)**. Se necesita conexión a internet para reproducir los videos.
+
+## Ejecutarla en tu equipo
+
+Necesitas Node.js 20 o una versión posterior. No hace falta instalar paquetes.
+
+- En Windows, abre `start.cmd`. Se iniciará el servidor local y se abrirá la página en el navegador.
+- En macOS o Linux, ejecuta `./start.sh`.
+- Para cerrar el servidor, usa `stop.cmd` o `./stop.sh`, según tu sistema.
+
+También puedes iniciar la página desde una terminal:
+
+```bash
+npm start
+```
+
+No abras `index.html` con doble clic. YouTube no permite incrustar videos desde `file://`, así que la página necesita el servidor local o la versión publicada.
+
+## Tests
+
+El proyecto usa el ejecutor de pruebas que viene con Node.js:
+
+```bash
+npm test
+```
+
+Los tests de la lógica están en `tests/`. Cada caso se vincula con los requisitos correspondientes.
+
+## Tecnologías
+
+HTML, CSS y JavaScript con módulos nativos. La lógica de canales, programación y favoritos está separada de la interfaz, y el servidor local usa `node:http`. No hay dependencias de npm.
+
+## Estructura
+
+```text
+/
+├── index.html
+├── css/
+│   ├── img/tele.webp
+│   └── styles.css
+├── src/
+│   ├── data/
+│   ├── domain/
+│   ├── ui/
+│   └── main.js
+├── scripts/serve.mjs
+├── tests/
+├── docs/CATALOGO.md
+└── dbv-specs-ops/
+```
+
+## Licencia
+
+MIT. Consulta [LICENSE](LICENSE).
+
+Copyright (c) 2026 Melany Martínez Pineda.
