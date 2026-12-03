@@ -1,0 +1,14 @@
+{
+  "name": "retrozap",
+  "version": "0.1.0",
+  "description": "Tele retro interactiva: zapping entre videoclips pre-2010 y fandoms",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Melany Martínez Pineda",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test \"tests/*.test.js\""
+  }
+}

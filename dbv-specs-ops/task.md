@@ -11,7 +11,7 @@
 - [x] **Bootstrap del framework** — configuración, activadores, git, licencia y README
 - [x] **/spec** — REQ-01..REQ-13 y RNF-01..RNF-07; DESIGN.md
 - [x] **/plan** — ARCHITECTURE.md e implementation_plan.md
-- [ ] **T1** — Estructura, `package.json`, `serve.mjs`, `index.html`, `styles.css` (RNF-01, RNF-07)
+- [x] **T1** — Estructura, `package.json`, `serve.mjs`, `index.html`, `styles.css` (RNF-01, RNF-07)
 - [ ] **T2** — `result.js` y `storage.js` (REQ-12)
 - [ ] **T3** — Validación del catálogo (REQ-08, REQ-09)
 - [ ] **T4** — Canales y zapping (REQ-02, REQ-03, REQ-06)
