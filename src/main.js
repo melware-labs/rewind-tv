@@ -12,15 +12,12 @@ import { clasificarErrorReproductor, SEGUNDOS_AVISO, urlDeYouTube } from './doma
 import { posicionEnDirecto, siguienteEnDirecto } from './domain/directo.js';
 import { estadoInicial } from './domain/estado.js';
 import { ajustarVolumen, MS_CENTRO, cabeceraCanal, lineaVideo, textoModo, textoRotulo, textoVolumen } from './domain/osd.js';
-import { alternarFavorito, esFavorito, moverFavorito } from './domain/playlist.js';
-import { buscarVideos } from './domain/search.js';
+import { alternarFavorito, esFavorito } from './domain/playlist.js';
 import { cargarPreferencias, guardarPreferencias, preferenciasPorDefecto } from './domain/storage.js';
 import { crearDiscoteca } from './ui/discoteca.js';
 import { crearGuia } from './ui/guia.js';
 import { crearReproductor } from './ui/player.js';
-import { crearPanelParrilla } from './ui/playlist-panel.js';
 import { conectarMando } from './ui/remote.js';
-import { crearPanelBusqueda } from './ui/search-panel.js';
 import { crearTele } from './ui/tv.js';
 
 const $ = (id) => document.getElementById(id);
@@ -241,7 +238,7 @@ function iniciar() {
     if (!estado.encendida) return;
     estado.volumen = ajustarVolumen(estado.volumen, delta);
     estado.silencio = false;
-    $('mando').querySelector('[data-accion="silencio"]').setAttribute('aria-pressed', 'false');
+    for (const b of document.querySelectorAll('[data-accion="silencio"]')) b.setAttribute('aria-pressed', 'false');
     if (reproductor) {
       reproductor.volumen(estado.volumen);
       reproductor.silenciar(false);
@@ -253,7 +250,7 @@ function iniciar() {
   function alternarSilencio() {
     if (!estado.encendida) return;
     estado.silencio = !estado.silencio;
-    $('mando').querySelector('[data-accion="silencio"]').setAttribute('aria-pressed', String(estado.silencio));
+    for (const b of document.querySelectorAll('[data-accion="silencio"]')) b.setAttribute('aria-pressed', String(estado.silencio));
     if (reproductor) reproductor.silenciar(estado.silencio);
     mostrarVolumen();
   }
@@ -267,8 +264,6 @@ function iniciar() {
       estado.indice = posicion === -1 ? Math.min(estado.indice, Math.max(0, lista().length - 1)) : posicion;
       if (posicion === -1) reproducirActual(false);
     }
-    panelBusqueda.refrescar();
-    panelParrilla.refrescar();
     actualizarBotonFavorito();
   }
 
@@ -295,28 +290,7 @@ function iniciar() {
   const reproducirDesdeLista = (video) => verVideo(video.channel, videosDelCanal(canales, videos, video.channel, estado.favoritos).findIndex((v) => v.id === video.id));
   crearDiscoteca({ pestanas: $('pestanas'), estante: $('estante') }, { videos, reproducir: reproducirDesdeLista });
 
-  const panelBusqueda = crearPanelBusqueda(
-    { entrada: $('entrada-busqueda'), formulario: $('form-busqueda'), lista: $('resultados'), vacio: $('busqueda-vacia') },
-    {
-      buscar: (texto) => buscarVideos(videos, texto),
-      nombreCanal,
-      esFavorito: (id) => esFavorito(estado.favoritos, id),
-      reproducir: reproducirDesdeLista,
-      alternarFavorito: (id) => actualizarFavoritos(alternarFavorito(estado.favoritos, id), lista()[estado.indice]?.id),
-    },
-  );
-
-  const panelParrilla = crearPanelParrilla(
-    { lista: $('parrilla'), vacio: $('parrilla-vacia') },
-    {
-      obtener: () => videosDelCanal(canales, videos, canalParrilla, estado.favoritos),
-      reproducir: (indice) => verVideo(canalParrilla, indice),
-      mover: (id, delta) => actualizarFavoritos(moverFavorito(estado.favoritos, id, delta), lista()[estado.indice]?.id),
-      quitar: (id) => actualizarFavoritos(alternarFavorito(estado.favoritos, id), lista()[estado.indice]?.id),
-    },
-  );
-
-  conectarMando($('mando'), {
+  conectarMando([$('panel-tele')], {
     energia: () => alternarEnergia(false),
     'canal-mas': () => irACanal(canalSiguiente(estado.canal, total)),
     'canal-menos': () => irACanal(canalAnterior(estado.canal, total)),
@@ -331,8 +305,6 @@ function iniciar() {
   });
 
   tele.encender(false);
-  panelBusqueda.refrescar();
-  panelParrilla.refrescar();
 }
 
 iniciar();

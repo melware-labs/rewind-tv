@@ -23,7 +23,7 @@
     <div class="aparato">
       <div class="mueble">
       <section class="tele" aria-label="Televisor">
-        <i class="bocina" aria-hidden="true"></i>
+        <div class="marco">
         <div class="pantalla" id="pantalla">
           <div class="reproductor-host"><div id="reproductor"></div></div>
           <div class="banda-titulo" aria-hidden="true"></div>
@@ -48,11 +48,34 @@
           <p class="osd" id="osd" hidden role="status" aria-live="polite"></p>
           <div class="crt" aria-hidden="true"></div>
         </div>
-        <i class="bocina" aria-hidden="true"></i>
-        <div class="botonera" aria-hidden="true">
-          <b></b><b></b><b></b><b></b><b></b>
-          <div class="luz-encendido" id="luz"></div>
-          <span class="interruptor"></span>
+        </div>
+        <div class="panel-tele" id="panel-tele">
+          <div class="rejilla-madera" aria-hidden="true"></div>
+          <div class="placa">
+            <div class="pulsadores" role="group" aria-label="Botones de la tele">
+              <button type="button" class="pulsador" data-accion="energia" aria-label="Encender o apagar"><span>Power</span><b></b></button>
+              <button type="button" class="pulsador" data-accion="silencio" aria-label="Silenciar"><span>Mute</span><b></b></button>
+              <button type="button" class="pulsador" data-accion="menu" aria-label="Abrir la guía de controles"><span>Menu</span><b></b></button>
+              <button type="button" class="pulsador" data-accion="rotulo" aria-label="Mostrar el rótulo de este video"><span>Info</span><b></b></button>
+              <button type="button" class="pulsador" data-accion="directo" aria-label="Volver a la emisión en directo"><span>Live</span><b></b></button>
+              <button type="button" class="pulsador" id="btn-fav" data-accion="favorito" aria-pressed="false" aria-label="Marcar como favorito"><span>Fav</span><b></b></button>
+            </div>
+            <div class="perillas">
+              <span class="perilla-nombre" aria-hidden="true">CH</span>
+              <div class="perilla perilla-canal" role="group" aria-label="Perilla de canales">
+                <span class="perilla-cara" aria-hidden="true"></span>
+                <button type="button" class="mitad mitad-menos" data-accion="canal-menos" aria-label="Canal anterior"></button>
+                <button type="button" class="mitad mitad-mas" data-accion="canal-mas" aria-label="Canal siguiente"></button>
+              </div>
+              <div class="luz-encendido" id="luz" aria-hidden="true"></div>
+              <div class="perilla perilla-volumen" role="group" aria-label="Perilla de volumen">
+                <span class="perilla-cara" aria-hidden="true"></span>
+                <button type="button" class="mitad mitad-menos" data-accion="vol-menos" aria-label="Bajar volumen"></button>
+                <button type="button" class="mitad mitad-mas" data-accion="vol-mas" aria-label="Subir volumen"></button>
+              </div>
+              <span class="perilla-nombre" aria-hidden="true">VOL</span>
+            </div>
+          </div>
         </div>
         <div class="stickers" aria-hidden="true">
           <span class="sticker sticker-estrella">90s</span>
@@ -64,40 +87,9 @@
           <span class="sticker sticker-marca">RETROZAP<small>TV</small></span>
         </div>
       </section>
-      <div class="base">
+      <div class="base" aria-hidden="true">
         <p class="barra-lcd" id="barra-lcd" aria-hidden="true"></p>
       </div>
-    </div>
-    <div class="columna">
-      <section class="mando" id="mando" aria-label="Control remoto">
-        <div class="mando-fila">
-          <button type="button" class="btn btn-power" data-accion="energia" aria-label="Encender o apagar">&#9211;</button>
-          <button type="button" class="btn btn-mute" data-accion="silencio" aria-label="Silenciar" aria-pressed="false">MUTE</button>
-        </div>
-        <div class="cruceta" role="group" aria-label="Canal, volumen y menú">
-          <button type="button" class="btn cruz-arriba" data-accion="canal-mas" aria-label="Canal siguiente">CH &#9650;</button>
-          <button type="button" class="btn cruz-izq" data-accion="vol-menos" aria-label="Bajar volumen">VOL &minus;</button>
-          <button type="button" class="btn cruz-centro" data-accion="menu" aria-label="Abrir el menú de controles">MENU</button>
-          <button type="button" class="btn cruz-der" data-accion="vol-mas" aria-label="Subir volumen">VOL +</button>
-          <button type="button" class="btn cruz-abajo" data-accion="canal-menos" aria-label="Canal anterior">CH &#9660;</button>
-        </div>
-        <div class="teclado" role="group" aria-label="Teclado numérico">
-          <button type="button" class="btn" data-accion="digito" data-valor="1">1</button>
-          <button type="button" class="btn" data-accion="digito" data-valor="2">2</button>
-          <button type="button" class="btn" data-accion="digito" data-valor="3">3</button>
-          <button type="button" class="btn" data-accion="digito" data-valor="4">4</button>
-          <button type="button" class="btn" data-accion="digito" data-valor="5">5</button>
-          <button type="button" class="btn" data-accion="digito" data-valor="6">6</button>
-          <button type="button" class="btn" data-accion="digito" data-valor="7">7</button>
-          <button type="button" class="btn" data-accion="digito" data-valor="8">8</button>
-          <button type="button" class="btn" data-accion="digito" data-valor="9">9</button>
-          <button type="button" class="btn btn-fav" id="btn-fav" data-accion="favorito" aria-pressed="false" aria-label="Marcar como favorito">&#9733;</button>
-          <button type="button" class="btn" data-accion="digito" data-valor="0">0</button>
-          <button type="button" class="btn btn-info" data-accion="rotulo" aria-label="Mostrar el rótulo de este video">i</button>
-        </div>
-        <button type="button" class="btn btn-vivo" data-accion="directo" aria-label="Volver a la emisión en directo">&#9679; EN VIVO</button>
-        <p class="mando-marca" aria-hidden="true">RETROZAP</p>
-      </section>
     </div>
     </div>
 
@@ -128,26 +120,9 @@
       <ul class="estante" id="estante"></ul>
     </section>
 
-    <div class="paneles">
-      <section class="panel" aria-labelledby="t-buscar">
-        <h2 id="t-buscar">Buscar</h2>
-        <form id="form-busqueda" role="search">
-          <label for="entrada-busqueda">Artista, canción, serie o año</label>
-          <input id="entrada-busqueda" type="search" autocomplete="off" placeholder="Por ejemplo: Linkin Park o 2003">
-        </form>
-        <p class="vacio" id="busqueda-vacia" hidden>No encontré nada con esa búsqueda.</p>
-        <ul class="lista" id="resultados"></ul>
-      </section>
-
-      <section class="panel" aria-labelledby="t-parrilla">
-        <h2 id="t-parrilla">Mi parrilla (canal 12)</h2>
-        <p class="vacio" id="parrilla-vacia">Todavía no tienes favoritos. Marca videos con la estrella y aparecerán aquí.</p>
-        <ol class="lista" id="parrilla"></ol>
-      </section>
-    </div>
 
     <footer class="pie">
-      <p class="ayuda-pie">Pulsa MENU o la tecla H para ver todos los controles.</p>
+      <p class="ayuda-pie">Pulsa MENU en la tele o la tecla H para ver todos los controles. Con los números del teclado cambias de canal.</p>
       <p>Los videos se reproducen desde YouTube y las portadas vienen de Apple Music; no se copian ni se descargan.</p>
     </footer>
   </main>

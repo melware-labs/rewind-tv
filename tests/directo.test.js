@@ -9,7 +9,6 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { duracionCiclo, posicionEnDirecto, siguienteEnDirecto } from '../src/domain/directo.js';
 import { etiquetaTipo, textoModo, textoRotulo, MS_ROTULO } from '../src/domain/osd.js';
-import { buscarVideos } from '../src/domain/search.js';
 import { intercalarAnuncios, videosDelCanal } from '../src/domain/channels.js';
 
 const lista = [{ duration: 100 }, { duration: 200 }, { duration: 50 }];
@@ -60,11 +59,9 @@ test('REQ-15: el rótulo muestra artista, título, año, tipo y lo que viene des
   assert.equal(MS_ROTULO, 8000);
 });
 
-test('REQ-16: la nota se ve en el rótulo y la búsqueda por la serie encuentra la canción', () => {
+test('REQ-16: la nota se ve en el rótulo', () => {
   assert.equal(textoRotulo(clip, null).nota, 'Suena en la temporada 4 de Stranger Things.');
   assert.equal(textoRotulo({ ...clip, nota: undefined }, null).nota, '');
-  assert.equal(buscarVideos([clip], 'stranger things').length, 1);
-  assert.equal(buscarVideos([clip], 'kate bush').length, 1);
 });
 
 test('REQ-14, REQ-15: etiquetas de tipo y de modo', () => {
@@ -95,11 +92,9 @@ test('REQ-18: la programación del canal usa los anuncios y la parrilla no', () 
   assert.deepEqual(videosDelCanal(canales, videos, 9, ['a']).map((v) => v.id), ['a']);
 });
 
-test('REQ-18: el rótulo de un anuncio dice EN BREVE y el buscador no lo encuentra', () => {
+test('REQ-18: el rótulo de un anuncio dice EN BREVE', () => {
   const anuncio = prog('t1', 'anuncio');
   assert.equal(textoRotulo(anuncio, null).etiqueta, 'EN BREVE');
   assert.equal(textoRotulo(anuncio, null).detalle, '2000 · TRÁILER');
   assert.equal(textoRotulo(prog('a'), null).etiqueta, 'AHORA EN PANTALLA');
-  assert.equal(buscarVideos([anuncio], 't1').length, 0);
-  assert.equal(buscarVideos([prog('a')], 'a').length, 1);
 });

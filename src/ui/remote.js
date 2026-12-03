@@ -24,15 +24,17 @@ const TECLAS = {
  * Conecta el control remoto en pantalla y el teclado con las acciones de la tele.
  * Las teclas se ignoran mientras se escribe en un campo de texto.
  * @spec REQ-03, REQ-05, REQ-14, REQ-15, REQ-19, RNF-02
- * @param {HTMLElement} mando
+ * @param {HTMLElement[]} mandos Control remoto y botones de la propia tele.
  * @param {Record<string, (valor?: string) => void>} acciones
  */
-export function conectarMando(mando, acciones) {
-  mando.addEventListener('click', (evento) => {
-    const boton = evento.target.closest('[data-accion]');
-    const accion = boton ? acciones[boton.dataset.accion] : undefined;
-    if (accion) accion(boton.dataset.valor);
-  });
+export function conectarMando(mandos, acciones) {
+  for (const mando of mandos) {
+    mando.addEventListener('click', (evento) => {
+      const boton = evento.target.closest('[data-accion]');
+      const accion = boton ? acciones[boton.dataset.accion] : undefined;
+      if (accion) accion(boton.dataset.valor);
+    });
+  }
 
   document.addEventListener('keydown', (evento) => {
     const destino = evento.target;

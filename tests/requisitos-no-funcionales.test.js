@@ -34,7 +34,7 @@ test('RNF-01: la página solo carga sus propios archivos (la API de YouTube se p
 test('RNF-02: todos los botones tienen texto o nombre accesible, y la página declara idioma', () => {
   assert.match(html, /<html lang="es">/);
   const botones = [...html.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/g)];
-  assert.ok(botones.length >= 15);
+  assert.ok(botones.length >= 10);
   for (const [, atributos, contenido] of botones) {
     const tieneNombre = /aria-label="[^"]+"/.test(atributos) || contenido.replace(/<[^>]+>/g, '').trim().length > 0;
     assert.ok(tieneNombre, `botón sin nombre accesible: ${atributos}`);
@@ -47,8 +47,8 @@ test('RNF-02: el foco del teclado es visible', () => {
 
 test('RNF-03: viewport móvil, botones de al menos 44 px y diseño que se adapta', () => {
   assert.match(html, /<meta name="viewport" content="width=device-width, initial-scale=1">/);
-  assert.match(css, /\.btn\s*\{[^}]*min-height:\s*44px/);
-  assert.match(css, /\.mini\s*\{[^}]*min-height:\s*44px/);
+  assert.match(css, /\.pulsador\s*\{[^}]*min-height:\s*44px/);
+  assert.match(css, /\.pestana\s*\{[^}]*min-height:\s*44px/);
   assert.match(css, /@media \(min-width: 900px\)/);
 });
 
@@ -81,8 +81,8 @@ test('RNF-05: las únicas imágenes son portadas del servidor de Apple Music y s
   assert.match(leer('src/ui/discoteca.js'), /referrerpolicy: 'no-referrer'/);
 });
 
-test('REQ-19: el control remoto tiene POWER, CH, VOL, MUTE y MENU, y la guía es un diálogo', () => {
-  for (const accion of ['energia', 'canal-mas', 'canal-menos', 'vol-mas', 'vol-menos', 'silencio', 'menu']) {
+test('REQ-19: la tele tiene POWER, CH, VOL, MUTE, MENU y FAV, y la guía es un diálogo', () => {
+  for (const accion of ['energia', 'canal-mas', 'canal-menos', 'vol-mas', 'vol-menos', 'silencio', 'menu', 'favorito']) {
     assert.match(html, new RegExp(`data-accion="${accion}"`));
   }
   assert.match(html, /id="guia"[^>]*role="dialog"[^>]*aria-modal="true"/);

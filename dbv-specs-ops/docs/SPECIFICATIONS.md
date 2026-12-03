@@ -36,8 +36,8 @@
 ### Contenido
 - [ ] **REQ-08 · Catálogo de datos:** Los videos viven en un archivo de datos propio, separado de la lógica. Cada entrada tiene: ID de video de YouTube (11 caracteres), título, artista o serie, año, canal, tipo (`videoclip`, `cancion` o `trailer`), duración en segundos y, opcionalmente, una nota. No hay ningún video en el catálogo que Melany no haya validado (RNF-06).
 - [ ] **REQ-09 · Validación del catálogo:** Al cargar, el catálogo se valida: se descartan las entradas con ID mal formado, campos vacíos, tipo desconocido, duración que no sea un entero entre 10 y 7200 segundos, nota de más de 120 caracteres, canal inexistente o, en los canales 1 y 2, un año fuera de su rango; se avisa en consola de cuáles y la tele sigue funcionando con las válidas.
-- [ ] **REQ-10 · Buscador global:** Un campo de búsqueda filtra todo el catálogo por título, artista o serie y año, sin distinguir mayúsculas ni acentos. Elegir un resultado cambia al canal del video y lo reproduce. Sin resultados, muestra un mensaje claro.
-- [ ] **REQ-11 · Favoritos y Mi parrilla:** Cada video se puede marcar o desmarcar como favorito. Los favoritos forman el canal 8, Mi parrilla, que se puede reordenar y de la que se puede quitar videos. Si está vacía, el canal 8 muestra una pantalla de "sin programación".
+- [x] ~~**REQ-10 · Buscador global:**~~ *Retirado el 2026-12-03 a pedido de Melany: la discoteca (REQ-21) ya permite elegir cualquier video.* Un campo de búsqueda filtra todo el catálogo por título, artista o serie y año, sin distinguir mayúsculas ni acentos. Elegir un resultado cambia al canal del video y lo reproduce. Sin resultados, muestra un mensaje claro.
+- [ ] **REQ-11 · Favoritos y Mi parrilla:** Cada video se puede marcar o desmarcar como favorito. Los favoritos forman el último canal, Mi parrilla (canal 12). Se marcan y desmarcan con la estrella del control remoto; el panel para reordenarla se retiró el 2026-12-03 porque la discoteca lo hacía innecesario. Si está vacía, el canal 8 muestra una pantalla de "sin programación".
 - [ ] **REQ-12 · Persistencia local:** Favoritos, orden de la parrilla, volumen y último canal se guardan en el navegador y se recuperan al volver. Si los datos guardados están corruptos o el navegador no permite guardar, la tele arranca con los valores por defecto sin errores visibles.
 - [ ] **REQ-13 · Video no disponible:** Si YouTube informa de que un video no se puede reproducir o incrustar, la tele muestra un aviso con un enlace "Abrir en YouTube", y pasa al siguiente video tras 5 segundos sin quedarse en negro.
 
@@ -49,7 +49,7 @@
 - [ ] **REQ-18 · Sin tráilers:** El catálogo no incluye tráilers, ni como programa ni como anuncio. (La función de intercalar anuncios sigue en el código, sin uso, por si más adelante se quiere.)
 
 ### Televisor, control y discoteca
-- [ ] **REQ-19 · Botón MENU:** El control remoto tiene POWER, CH ▲/▼, VOL +/−, MUTE y MENU, como la tele de My90sTV. MENU (o la tecla H) abre una guía con todos los controles; se cierra con Esc, con la X o haciendo clic fuera, y el foco vuelve al botón.
+- [ ] **REQ-19 · Controles en la tele:** La propia tele tiene los pulsadores POWER, MUTE, MENU, INFO, LIVE y FAV, y dos perillas: canal (mitad izquierda baja, derecha sube) y volumen. No hay control remoto aparte; los números de canal se escriben con el teclado. MENU (o la tecla H) abre una guía con todos los controles; se cierra con Esc, con la X o haciendo clic fuera, y el foco vuelve al botón.
 - [ ] **REQ-21 · Discoteca:** Debajo de la tele hay estantes de casetes (música de los 90), CDs (música de los 2000) y VHS (series y películas) con la portada original del álbum o de la obra. Al pasar el cursor el CD sale del estuche y gira, y las ruedas del casete giran; no hay botón de play ni pausa. Al elegir uno se pone en la tele.
 
 ### No funcionales

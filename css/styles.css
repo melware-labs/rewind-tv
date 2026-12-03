@@ -61,7 +61,7 @@ body::before {
 
 :focus-visible { outline: 3px solid var(--neon-cian); outline-offset: 3px; box-shadow: 0 0 14px var(--neon-cian); }
 
-.sala { position: relative; max-width: 1180px; margin: 0 auto; padding: 22px 16px 60px; }
+.sala { position: relative; max-width: 1320px; margin: 0 auto; padding: 22px 16px 60px; }
 
 /* Cartel de neón */
 .cabecera { display: flex; flex-direction: column; align-items: center; margin-bottom: 26px; }
@@ -79,41 +79,45 @@ body::before {
   text-shadow: 0 0 6px var(--neon-rosa), 0 0 16px var(--neon-rosa);
 }
 
-/* Aparato: copia del televisor plateado de los 90 de My90sTV (myretrotvs.com), hecho solo con CSS:
-   bocinas de rejilla a los lados, pantalla 4:3 con bisel fino y marco gris claro, franja de botones
-   abajo y base de granito negro más ancha que la tele con la barra de texto verde. */
+/* Aparato: tele de los 70 inspirada en el componente "Retro TV" de Framer, hecha solo con CSS:
+   gabinete de metal gris gastado, pantalla de tubo abombada en un marco cromado y, a la derecha,
+   rejilla de listones de madera y placa con pulsadores y dos perillas de dial que funcionan. */
 .aparato { position: relative; display: flex; flex-direction: column; gap: 22px; align-items: center; }
-@media (min-width: 900px) { .aparato { flex-direction: row; align-items: flex-start; justify-content: center; } }
-.mueble { position: relative; flex: 1 1 auto; width: 100%; max-width: 760px; padding: 0 22px; }
+@media (min-width: 900px) { .aparato { flex-direction: row; align-items: center; justify-content: center; } }
+.mueble { position: relative; flex: 1 1 auto; width: 100%; max-width: 1040px; }
 
 .tele {
-  position: relative; display: grid; grid-template-columns: 9% minmax(0, 1fr) 9%; padding: 8px 6px 0; border-radius: 5px 5px 0 0;
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 21%; gap: 2.4%; padding: 3% 3% 3.4%; border-radius: 14px 14px 8px 8px;
   background:
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.06) 0 1px, rgba(0, 0, 0, 0.035) 1px 2px),
-    linear-gradient(180deg, #e2e2e4 0%, #c4c4c8 18%, #b2b2b6 60%, #a2a2a7 100%);
-  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.85), inset 2px 0 0 rgba(255, 255, 255, 0.4), inset -2px 0 0 rgba(0, 0, 0, 0.18), 0 0 0 1px #5a5a5f, 0 18px 30px rgba(0, 0, 0, 0.7);
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, rgba(0, 0, 0, 0.04) 1px 3px),
+    radial-gradient(ellipse 70% 50% at 30% 0%, rgba(255, 255, 255, 0.22), transparent 70%),
+    linear-gradient(180deg, #8f8e8a 0%, #6c6b67 30%, #5a5955 75%, #484743 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.45), inset 0 -4px 0 rgba(0, 0, 0, 0.35), inset 3px 0 0 rgba(255, 255, 255, 0.12), inset -3px 0 0 rgba(0, 0, 0, 0.25),
+    0 0 0 2px #2e2d2a, 0 26px 40px rgba(0, 0, 0, 0.75);
   transition: box-shadow 0.6s;
 }
 .tele:has(.luz-encendido.on) {
-  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.85), inset 2px 0 0 rgba(255, 255, 255, 0.4), inset -2px 0 0 rgba(0, 0, 0, 0.18), 0 0 0 1px #5a5a5f, 0 18px 30px rgba(0, 0, 0, 0.7),
-    0 0 60px rgba(0, 240, 255, 0.22), 0 0 130px rgba(255, 92, 168, 0.18);
-}
-/* Bocinas: panel de malla cuadrada fina con marco claro, casi de toda la altura */
-.bocina {
-  display: block; margin: 4px 3px 10px; border-radius: 2px;
-  background:
-    repeating-linear-gradient(0deg, rgba(40, 40, 46, 0.32) 0 1px, transparent 1px 3px),
-    repeating-linear-gradient(90deg, rgba(40, 40, 46, 0.32) 0 1px, transparent 1px 3px),
-    linear-gradient(90deg, #a3a3a8, #bdbdc1 50%, #9e9ea3);
-  box-shadow: inset 0 0 0 2px #d2d2d5, inset 0 0 0 3px #86868b, inset 0 4px 8px rgba(0, 0, 0, 0.3), 0 1px 0 rgba(255, 255, 255, 0.6);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.45), inset 0 -4px 0 rgba(0, 0, 0, 0.35), inset 3px 0 0 rgba(255, 255, 255, 0.12), inset -3px 0 0 rgba(0, 0, 0, 0.25),
+    0 0 0 2px #2e2d2a, 0 26px 40px rgba(0, 0, 0, 0.75), 0 0 70px rgba(0, 240, 255, 0.22), 0 0 150px rgba(255, 92, 168, 0.18);
 }
 
-/* Pantalla 4:3 con bisel negro fino y marco gris claro */
+/* Marco cromado alrededor del tubo */
+.marco {
+  position: relative; align-self: center; padding: 3.2%; border-radius: 26px / 30px;
+  background: linear-gradient(160deg, #f1f1ef 0%, #b9b9b5 22%, #8d8d89 48%, #d3d3cf 70%, #8a8a86 100%);
+  box-shadow: inset 0 2px 1px rgba(255, 255, 255, 0.9), inset 0 -2px 2px rgba(0, 0, 0, 0.45), 0 0 0 2px #3a3936, 0 4px 10px rgba(0, 0, 0, 0.45);
+}
+.marco::before {
+  content: ''; position: absolute; inset: 1.6%; border-radius: 22px / 26px; pointer-events: none;
+  box-shadow: inset 0 0 0 2px rgba(60, 60, 58, 0.55), inset 0 3px 6px rgba(0, 0, 0, 0.5);
+}
+
+/* Pantalla de tubo 4:3 con las esquinas muy redondeadas y el cristal abombado */
 .pantalla {
-  position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #000; border-radius: 7px / 6px; margin: 36px 26px 30px;
-  box-shadow:
-    0 0 0 4px #161618, 0 0 0 5px #3a3a3e, 0 0 0 13px #cdcdd0, 0 0 0 14px #8c8c91, 0 0 0 15px #ececee,
-    inset 0 0 50px rgba(0, 0, 0, 0.8), inset 0 0 6px rgba(255, 255, 255, 0.1);
+  position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #000; border-radius: 14% / 16%;
+  box-shadow: 0 0 0 4px #121211, inset 0 0 60px rgba(0, 0, 0, 0.85), inset 0 0 8px rgba(255, 255, 255, 0.12);
 }
 .reproductor-host, .reproductor-host iframe, .reproductor-host > div { width: 100%; height: 100%; border: 0; }
 /* La tele en directo no se pausa ni se adelanta: el video no recibe clics (REQ-14). */
@@ -123,48 +127,84 @@ body::before {
    queda 80 px por encima, fuera del área visible. */
 .pantalla > .reproductor-host { position: absolute; left: -16.667%; width: 133.333%; top: -80px; height: calc(100% + 160px); }
 .banda-titulo { display: none; }
-/* Reflejo del cristal */
+/* Cristal abombado: brillo arriba a la izquierda y bordes oscuros */
 .pantalla::after {
   content: ''; position: absolute; inset: 0; z-index: 8; pointer-events: none; border-radius: inherit;
   background:
-    linear-gradient(118deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 30%),
-    radial-gradient(ellipse at center, transparent 66%, rgba(0, 0, 0, 0.42) 100%);
+    radial-gradient(ellipse 60% 35% at 30% 12%, rgba(255, 255, 255, 0.16), transparent 70%),
+    radial-gradient(ellipse at center, transparent 58%, rgba(0, 0, 0, 0.55) 100%);
 }
 
-/* Franja inferior: botoncitos redondos, botón negro y el interruptor de encendido */
-.botonera {
-  grid-column: 1 / -1; display: flex; align-items: center; gap: 9px; margin: 0 -6px; padding: 9px 0 10px 44%;
-  background: linear-gradient(180deg, #9d9da2 0, #d0d0d3 3px, #bdbdc1 55%, #a5a5aa 100%); border-top: 1px solid #77777c;
-  box-shadow: inset 0 -2px 3px rgba(0, 0, 0, 0.2);
-}
-.botonera b {
-  width: 13px; height: 13px; border-radius: 50%;
-  background: radial-gradient(circle at 40% 35%, #f4f4f6 0 22%, #9a9aa0 58%, #4a4a50 100%); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.6), 0 0 0 1px #6c6c71;
-}
-.interruptor {
-  position: relative; width: 52px; height: 12px; border-radius: 7px; margin-left: 4px; background: linear-gradient(180deg, #55555a, #18181b);
-  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 255, 255, 0.7);
-}
-.interruptor::after {
-  content: ''; position: absolute; right: -4px; top: -7px; width: 26px; height: 26px; border-radius: 50%;
-  background: radial-gradient(circle at 40% 30%, #ffffff, #c7c7cb 45%, #8a8a90 100%); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.55), 0 0 0 1px #6a6a70;
-}
-.luz-encendido { width: 17px; height: 17px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #4a4a4e, #050505); box-shadow: inset 0 0 3px #000, 0 0 0 1px #6c6c71; }
-.luz-encendido.on { background: radial-gradient(circle at 35% 30%, #f0ffd0, var(--success)); box-shadow: 0 0 10px var(--success), 0 0 0 1px #6c6c71; }
-
-/* Base de granito negro, más ancha que la tele, con la barra de texto verde */
-.base {
-  margin: 0 -22px; padding: 30px 12px 12px; border-radius: 3px 3px 8px 8px;
+/* Panel derecho: rejilla de madera arriba y placa de controles abajo */
+.panel-tele { display: grid; grid-template-rows: 1fr auto; gap: 4%; padding: 6% 6% 5%; border-radius: 6px; background: linear-gradient(180deg, #3e2a1d, #2a1b12); box-shadow: inset 0 0 0 2px #1a110b, inset 0 2px 4px rgba(0, 0, 0, 0.7), 0 1px 0 rgba(255, 255, 255, 0.2); }
+.rejilla-madera {
+  min-height: 120px; border-radius: 3px;
   background:
-    repeating-radial-gradient(circle at 23% 41%, rgba(255, 255, 255, 0.13) 0 0.6px, transparent 0.6px 2.6px),
-    repeating-radial-gradient(circle at 71% 63%, rgba(0, 0, 0, 0.5) 0 0.8px, transparent 0.8px 3.4px),
-    linear-gradient(180deg, #3a3a3d 0, #232325 18%, #121213 100%);
-  box-shadow: 0 18px 26px rgba(0, 0, 0, 0.9), inset 0 2px 0 rgba(255, 255, 255, 0.12), inset 0 -3px 6px rgba(0, 0, 0, 0.8);
+    repeating-linear-gradient(180deg, #5a3b27 0 5px, #24170f 5px 8px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.3), transparent 20%, transparent 80%, rgba(0, 0, 0, 0.3));
+  background-blend-mode: multiply;
+  box-shadow: inset 0 0 0 2px #1a110b, inset 0 6px 10px rgba(0, 0, 0, 0.6);
 }
+.placa {
+  display: grid; grid-template-columns: 34% 1fr; gap: 6%; padding: 9% 7%; border-radius: 4px;
+  background: linear-gradient(160deg, #f0efe9, #cfcdc4 55%, #b4b2a8);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -2px 3px rgba(0, 0, 0, 0.25), 0 0 0 2px #1a110b;
+}
+.pulsadores { display: flex; flex-direction: column; justify-content: space-between; gap: 2px; }
+.pulsador {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer;
+  font: 700 0.5rem var(--font-body); letter-spacing: 0.04em; text-transform: uppercase; color: #3a3a36;
+}
+.pulsador b {
+  width: 20px; height: 20px; border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #4a4a48, #0d0d0c 70%); box-shadow: 0 0 0 2px #d9d8d0, 0 0 0 3px #77766f, 0 2px 3px rgba(0, 0, 0, 0.6);
+}
+.pulsador:hover b { background: radial-gradient(circle at 40% 35%, #6a6a66, #1b1b19 70%); }
+.pulsador:active b { transform: translateY(1px) scale(0.94); }
+.pulsador[aria-pressed='true'] b { box-shadow: 0 0 0 2px #d9d8d0, 0 0 0 3px #77766f, 0 0 10px var(--neon-cian); }
+
+.perillas { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 4px; }
+.perilla-nombre { font: 900 0.55rem var(--font-neon); letter-spacing: 0.2em; color: #4a4a44; }
+.perilla { position: relative; width: 100%; max-width: 92px; aspect-ratio: 1; }
+/* Cara de la perilla: aro con números del dial y mando negro con aguja */
+.perilla-cara {
+  position: absolute; inset: 0; border-radius: 50%; transition: transform 0.25s;
+  background:
+    linear-gradient(90deg, transparent 47%, #e9e7df 47% 53%, transparent 53%) center / 100% 70% no-repeat,
+    radial-gradient(circle, #232321 0 34%, #0b0b0a 35% 52%, transparent 53%),
+    repeating-conic-gradient(from -4deg, #1c1c1a 0 3deg, transparent 3deg 30deg),
+    radial-gradient(circle, #e9e7df 0 70%, #c9c7be 71%, #6d6b65 74%, transparent 75%);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.45);
+}
+.perilla-volumen .perilla-cara {
+  background:
+    linear-gradient(90deg, transparent 46%, #e9e7df 46% 54%, transparent 54%) center / 100% 60% no-repeat,
+    radial-gradient(circle, #3a3a37 0 30%, #121211 31% 54%, transparent 55%),
+    repeating-radial-gradient(circle, #8e8c84 0 1px, #cfcdc4 1px 3px),
+    radial-gradient(circle, #e9e7df 0 70%, #6d6b65 74%, transparent 75%);
+}
+.perilla:has(.mitad-mas:active) .perilla-cara { transform: rotate(30deg); }
+.perilla:has(.mitad-menos:active) .perilla-cara { transform: rotate(-30deg); }
+/* Cada perilla son dos botones: la mitad izquierda baja y la derecha sube */
+.mitad { position: absolute; top: 0; bottom: 0; width: 50%; padding: 0; border: 0; background: none; cursor: pointer; }
+.mitad-menos { left: 0; border-radius: 100% 0 0 100% / 50% 0 0 50%; cursor: w-resize; }
+.mitad-mas { right: 0; border-radius: 0 100% 100% 0 / 0 50% 50% 0; cursor: e-resize; }
+.luz-encendido { width: 12px; height: 12px; border-radius: 3px; background: radial-gradient(circle at 35% 30%, #5a1a1a, #1a0505); box-shadow: inset 0 0 2px #000, 0 0 0 1px #77766f; }
+.luz-encendido.on { background: radial-gradient(circle at 35% 30%, #f0ffd0, var(--success)); box-shadow: 0 0 10px var(--success), 0 0 0 1px #77766f; }
+
+/* Zócalo de madera con patas y la barra de texto verde */
+.base {
+  position: relative; margin: 0 1.5%; padding: 10px 14px; border-radius: 0 0 6px 6px;
+  background: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.12) 0 2px, transparent 2px 7px), linear-gradient(180deg, #4b3021, #2b1a10);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.12), 0 18px 26px rgba(0, 0, 0, 0.85);
+}
+.base::before, .base::after { content: ''; position: absolute; bottom: -14px; width: 7%; height: 14px; border-radius: 0 0 4px 4px; background: linear-gradient(180deg, #2b1a10, #120a05); }
+.base::before { left: 6%; }
+.base::after { right: 6%; }
 .barra-lcd {
-  margin: 0; height: 30px; padding: 0 14px; display: flex; align-items: center; justify-content: center; border-radius: 2px;
+  margin: 0; height: 30px; padding: 0 14px; display: flex; align-items: center; justify-content: center; border-radius: 3px;
   font: 15px/1 'Consolas', 'Courier New', monospace; letter-spacing: 0.14em; color: var(--citrico); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  background: #050605; box-shadow: inset 0 3px 8px rgba(0, 0, 0, 1), 0 1px 0 rgba(255, 255, 255, 0.08); text-shadow: 0 0 7px rgba(200, 240, 40, 0.8);
+  background: #050605; box-shadow: inset 0 3px 8px rgba(0, 0, 0, 1), 0 1px 0 rgba(255, 255, 255, 0.1); text-shadow: 0 0 7px rgba(200, 240, 40, 0.8);
 }
 
 .estatica, .apagada, .sin-programa, .aviso { position: absolute; inset: 0; }
@@ -239,64 +279,6 @@ body::before {
 }
 @keyframes parpadeo { 0%, 100% { opacity: 1; } 50% { opacity: 0.93; } }
 
-/* Columna derecha: control remoto pequeño de plástico azul noche */
-.columna { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 14px; }
-
-.mando {
-  position: relative; width: 176px; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 18px 14px 14px;
-  border-radius: 40px 40px 56px 56px / 30px 30px 70px 70px;
-  background:
-    radial-gradient(ellipse 80% 25% at 40% 0%, rgba(255, 255, 255, 0.22), transparent 70%),
-    linear-gradient(90deg, #11153d, #232a6b 45%, #141846 100%);
-  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3), inset 0 -6px 12px rgba(0, 0, 0, 0.55), 0 0 0 2px #070920, 0 0 22px rgba(188, 108, 255, 0.45), 0 16px 24px rgba(0, 0, 0, 0.8);
-}
-/* Ventana del infrarrojo */
-.mando::before { content: ''; width: 46px; height: 8px; border-radius: 4px; margin-top: -6px; background: linear-gradient(180deg, #3a0a14, #8a1a2a); box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.8); }
-.mando-fila { display: flex; gap: 10px; }
-.mando-marca { margin: 2px 0 0; font: 900 0.62rem var(--font-neon); letter-spacing: 0.3em; color: var(--neon-rosa); text-shadow: 0 0 6px var(--neon-rosa); }
-
-.btn {
-  --bg: #e0e0e0; --fg: var(--noche);
-  min-height: 44px; min-width: 44px; padding: 4px 8px; cursor: pointer;
-  font: 900 0.72rem var(--font-neon); letter-spacing: 0.04em; text-transform: uppercase; color: var(--fg);
-  background: radial-gradient(circle at 35% 28%, color-mix(in srgb, var(--bg) 55%, white), var(--bg) 55%, color-mix(in srgb, var(--bg) 70%, black));
-  border: 1px solid color-mix(in srgb, var(--bg) 40%, black); border-radius: 22px;
-  box-shadow: 0 3px 0 color-mix(in srgb, var(--bg) 35%, black), 0 5px 8px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.7);
-}
-.btn:hover { filter: brightness(1.12) saturate(1.1); }
-.btn:active { transform: translateY(2px); box-shadow: 0 0 0 transparent, inset 0 2px 5px rgba(0, 0, 0, 0.45); }
-.btn[aria-pressed='true'] { --bg: var(--neon-cian); --fg: var(--noche); box-shadow: 0 0 14px var(--neon-cian), inset 0 1px 0 rgba(255, 255, 255, 0.7); }
-.btn-power { --bg: var(--rojo); --fg: #fff; width: 48px; border-radius: 50%; font-size: 1.1rem; }
-.btn-mute { --bg: var(--naranja); width: 70px; }
-
-/* Cruceta: canal arriba y abajo, volumen a los lados y MENU en el centro */
-.cruceta {
-  display: grid; grid-template-columns: repeat(3, 46px); grid-template-rows: repeat(3, 46px); gap: 2px; padding: 6px; border-radius: 50%;
-  background: radial-gradient(circle, #0b0e2c 0 60%, #1c2260 100%); box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.25);
-}
-.cruceta .btn { padding: 0; font-size: 0.6rem; border-radius: 10px; }
-.cruz-arriba { grid-area: 1 / 2; --bg: var(--verdeagua); }
-.cruz-abajo { grid-area: 3 / 2; --bg: var(--verdeagua); }
-.cruz-izq { grid-area: 2 / 1; --bg: var(--azul-marcador); --fg: #fff; }
-.cruz-der { grid-area: 2 / 3; --bg: var(--azul-marcador); --fg: #fff; }
-.cruceta .cruz-centro { grid-area: 2 / 2; --bg: var(--neon-violeta); border-radius: 50%; font-size: 0.56rem; }
-
-.teclado { display: grid; grid-template-columns: repeat(3, 44px); gap: 6px; }
-.teclado .btn { border-radius: 50%; padding: 0; font-size: 0.85rem; }
-.teclado .btn:nth-child(1) { --bg: var(--verdeagua); }
-.teclado .btn:nth-child(2) { --bg: var(--azul-marcador); --fg: #fff; }
-.teclado .btn:nth-child(3) { --bg: var(--rosa-intenso); --fg: #fff; }
-.teclado .btn:nth-child(4) { --bg: var(--rojo); --fg: #fff; }
-.teclado .btn:nth-child(5) { --bg: var(--naranja); }
-.teclado .btn:nth-child(6) { --bg: var(--amarillo); }
-.teclado .btn:nth-child(7) { --bg: var(--neon-violeta); }
-.teclado .btn:nth-child(8) { --bg: var(--neon-cian); }
-.teclado .btn:nth-child(9) { --bg: var(--neon-rosa); }
-.teclado .btn:nth-child(11) { --bg: var(--durazno); }
-.teclado .btn-fav { --bg: var(--amarillo); font-size: 1rem; }
-.teclado .btn-fav[aria-pressed='true'] { --bg: var(--naranja); box-shadow: 0 0 14px var(--amarillo); }
-.teclado .btn-info { --bg: #e0e0e0; font-family: Georgia, serif; font-style: italic; font-size: 1rem; }
-.btn-vivo { --bg: var(--rosa-intenso); --fg: #fff; width: 100%; }
 .ayuda-pie { margin: 0 0 6px; font-size: 0.8rem; opacity: 0.8; }
 
 /* Stickers retro pegados a la tele: papel brillante con borde blanco y sombra, un poco torcidos */
@@ -307,24 +289,24 @@ body::before {
 }
 .sticker::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(135deg, rgba(255, 255, 255, 0.45), transparent 45%); }
 .sticker-estrella {
-  left: 1.5%; top: 6%; width: 64px; height: 64px; font-size: 1rem; color: #fff; border: 0; transform: rotate(-14deg);
+  left: 0.5%; top: 1%; width: 64px; height: 64px; font-size: 1rem; color: #fff; border: 0; transform: rotate(-14deg);
   background: var(--neon-rosa); clip-path: polygon(50% 0, 61% 33%, 98% 35%, 68% 56%, 79% 91%, 50% 70%, 21% 91%, 32% 56%, 2% 35%, 39% 33%);
   text-shadow: 0 1px 0 rgba(0, 0, 0, 0.3);
 }
-.sticker-play { right: 1%; top: 10%; padding: 4px 8px; border-radius: 6px; background: var(--amarillo); transform: rotate(9deg); }
-.sticker-cara { left: 2%; bottom: 16%; width: 44px; height: 44px; border-radius: 50%; font-size: 1.9rem; line-height: 1; background: var(--amarillo); transform: rotate(-8deg); }
+.sticker-play { right: 25%; top: 2%; padding: 4px 8px; border-radius: 6px; background: var(--amarillo); transform: rotate(9deg); }
+.sticker-cara { left: 1%; bottom: 2%; width: 44px; height: 44px; border-radius: 50%; font-size: 1.9rem; line-height: 1; background: var(--amarillo); transform: rotate(-8deg); }
 .sticker-casete {
-  right: 1.5%; bottom: 30%; width: 58px; height: 36px; border-radius: 5px; background: linear-gradient(180deg, var(--verdeagua) 0 45%, var(--noche) 45%);
+  right: 26%; bottom: 3%; width: 58px; height: 36px; border-radius: 5px; background: linear-gradient(180deg, var(--verdeagua) 0 45%, var(--noche) 45%);
   display: flex; gap: 10px; justify-content: center; align-items: center; transform: rotate(-10deg);
 }
 .sticker-casete i { width: 12px; height: 12px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 3px var(--noche); margin-top: 10px; }
-.sticker-rad { right: 2.5%; bottom: 13%; padding: 3px 7px; border-radius: 50%; background: var(--neon-cian); transform: rotate(14deg); }
+.sticker-rad { right: 2%; top: 2%; padding: 3px 7px; border-radius: 50%; background: var(--neon-cian); transform: rotate(14deg); }
 .sticker-rayo {
-  left: 1%; top: 38%; width: 52px; height: 62px; border: 0; color: #fff; font-size: 0.7rem; transform: rotate(8deg);
+  left: 0.3%; top: 42%; width: 52px; height: 62px; border: 0; color: #fff; font-size: 0.7rem; transform: rotate(8deg);
   background: var(--naranja); clip-path: polygon(55% 0, 20% 55%, 45% 55%, 30% 100%, 85% 38%, 58% 38%, 75% 0);
 }
 .sticker-marca {
-  right: 2%; bottom: 6px; padding: 3px 10px 3px 12px; border-radius: 14px 4px 14px 4px; border-width: 2px; font-size: 0.85rem; color: #fff;
+  left: 40%; bottom: 0.6%; padding: 3px 10px 3px 12px; border-radius: 14px 4px 14px 4px; border-width: 2px; font-size: 0.85rem; color: #fff;
   background: linear-gradient(90deg, var(--neon-violeta), var(--neon-rosa)); transform: rotate(-4deg); display: flex; gap: 4px; align-items: baseline;
 }
 .sticker-marca small { font-size: 0.6rem; color: var(--amarillo); }
@@ -419,54 +401,6 @@ kbd { display: inline-block; min-width: 28px; padding: 2px 6px; text-align: cent
 .disco-vhs .estuche::after { content: 'VHS'; position: absolute; z-index: 3; left: 8px; top: 8px; padding: 1px 5px; border-radius: 3px; font: 900 0.6rem var(--font-neon); color: #fff; background: rgba(0, 0, 0, 0.7); }
 .disco-titulo { font: 900 0.8rem / 1.2 var(--font-neon); text-transform: uppercase; }
 .disco-artista { font-size: 0.75rem; color: var(--texto-suave); }
-
-/* Paneles: cristal ahumado con borde de neón */
-.paneles { display: grid; grid-template-columns: 1fr; gap: 26px; margin-top: 50px; }
-@media (min-width: 900px) { .paneles { grid-template-columns: 1fr 1fr; } }
-.panel {
-  padding: 20px; border-radius: 14px; backdrop-filter: blur(8px);
-  background: linear-gradient(160deg, rgba(27, 31, 85, 0.75), rgba(11, 15, 43, 0.88));
-  border: 1px solid rgba(255, 92, 168, 0.4);
-  box-shadow: 0 0 26px rgba(255, 92, 168, 0.28), 0 20px 40px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 0 40px rgba(155, 77, 255, 0.12);
-}
-.panel:nth-child(2) { border-color: rgba(0, 240, 255, 0.4); box-shadow: 0 0 26px rgba(0, 240, 255, 0.25), 0 20px 40px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 0 40px rgba(0, 240, 255, 0.1); }
-.panel h2 {
-  margin: 0 0 14px; font: 900 1.45rem var(--font-neon); text-transform: uppercase; letter-spacing: 0.03em; color: #fff;
-  text-shadow: 0 0 3px #fff, 0 0 10px var(--neon-rosa), 0 0 22px var(--neon-rosa);
-}
-.panel:nth-child(2) h2 { text-shadow: 0 0 3px #fff, 0 0 10px var(--neon-cian), 0 0 22px var(--neon-cian); }
-.panel label { display: block; margin-bottom: 6px; color: var(--texto-suave); font-size: 0.9rem; }
-.panel input[type='search'] {
-  width: 100%; min-height: 46px; padding: 8px 16px; font-size: 1rem; color: #fff; border-radius: 8px;
-  background: linear-gradient(180deg, #060818, #141a4a); border: 1px solid rgba(255, 92, 168, 0.6);
-  box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.8), 0 0 12px rgba(255, 92, 168, 0.25);
-}
-.vacio { color: var(--texto-suave); font-size: 0.95rem; }
-.lista { list-style: none; margin: 14px 0 0; padding: 0 4px 6px 0; display: flex; flex-direction: column; gap: 12px; max-height: 400px; overflow-y: auto; }
-
-/* Cada resultado es una cinta VHS con etiqueta escrita a mano */
-.fila {
-  display: flex; gap: 0; align-items: stretch; border-radius: 6px; overflow: hidden;
-  background: linear-gradient(180deg, #2b2b30 0%, #0e0e11 55%, #1b1b20 100%);
-  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 0 0 1px #000;
-}
-.fila-texto {
-  flex: 1; min-height: 52px; display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 0;
-  margin: 6px 0 6px 8px; padding: 4px 12px; cursor: pointer; font: inherit; color: var(--tinta); border: 0; border-radius: 3px;
-  background: repeating-linear-gradient(180deg, transparent 0 21px, rgba(60, 90, 160, 0.16) 21px 22px), linear-gradient(180deg, #fbf6e8, var(--papel) 70%, #e2d8bd);
-  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.25), 0 1px 0 rgba(255, 255, 255, 0.3);
-}
-.fila-texto strong { font: 400 1.05rem / 1.25 var(--font-mano); color: var(--azul-marcador); }
-.fila-texto:hover { filter: brightness(1.05) saturate(1.1); }
-.fila-texto span { font-size: 0.78rem; color: #5a5068; }
-.fila-texto .nota { color: #c2185b; font-weight: 600; }
-.mini {
-  min-width: 44px; min-height: 44px; cursor: pointer; color: #cfc6dc; font-size: 1rem; border: 0; border-left: 1px solid #000;
-  background: linear-gradient(180deg, #3a3a42, #17171b); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
-}
-.mini:hover { color: #fff; }
-.mini:disabled { opacity: 0.35; cursor: default; }
-.mini.fav[aria-pressed='true'] { color: #ffd84a; text-shadow: 0 0 10px #ffb400; }
 
 .pie { margin-top: 40px; text-align: center; color: var(--texto-suave); text-shadow: 0 1px 3px #000; font-size: 0.85rem; }
 
