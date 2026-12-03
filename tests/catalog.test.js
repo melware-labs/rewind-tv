@@ -1,0 +1,75 @@
+// =============================================================================
+// RetroZap — Tele retro interactiva de videoclips y fandoms
+// Copyright (c) 2026 Melany Martínez Pineda
+// Licensed under the MIT License. See LICENSE for details.
+// Built with dbv-specs-ops · https://github.com/davidbuenov/dbv-specs-ops
+// =============================================================================
+
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { validarCatalogo } from '../src/domain/catalog.js';
+
+const canales = [
+  { numero: 1, nombre: 'Hits 90', tipo: 'musica', desde: 1990, hasta: 1999 },
+  { numero: 2, nombre: 'Hits 2000', tipo: 'musica', desde: 2000, hasta: 2009 },
+  { numero: 3, nombre: 'Marvel', tipo: 'fandom' },
+  { numero: 8, nombre: 'Mi parrilla', tipo: 'parrilla' },
+];
+const video = (extra = {}) => ({ id: 'abcdefghijk', title: 'Canción', artist: 'Artista', year: 1999, channel: 1, ...extra });
+
+test('REQ-09: un catálogo válido pasa entero', () => {
+  const r = validarCatalogo({ channels: canales, videos: [video(), video({ id: 'bcdefghijkl', year: 2003, channel: 2 })] });
+  assert.equal(r.ok, true);
+  assert.equal(r.value.videos.length, 2);
+  assert.equal(r.value.descartados.length, 0);
+});
+
+test('REQ-09: se descartan ID mal formado, canal inexistente y año fuera de rango', () => {
+  const r = validarCatalogo({
+    channels: canales,
+    videos: [
+      video({ id: 'corto' }),
+      video({ id: 'bcdefghijkl', channel: 99 }),
+      video({ id: 'cdefghijklm', year: 2005 }),
+      video({ id: 'defghijklmn' }),
+    ],
+  });
+  assert.equal(r.ok, true);
+  assert.equal(r.value.videos.length, 1);
+  assert.deepEqual(r.value.descartados.map((d) => d.indice), [0, 1, 2]);
+});
+
+test('REQ-09: campos vacíos, años absurdos y entradas no objeto se descartan', () => {
+  const r = validarCatalogo({
+    channels: canales,
+    videos: [video({ title: '  ' }), video({ id: 'bcdefghijkl', artist: '' }), video({ id: 'cdefghijklm', year: 'x' }), null, 7],
+  });
+  assert.equal(r.value.videos.length, 0);
+  assert.equal(r.value.descartados.length, 5);
+});
+
+test('REQ-09: no se aceptan IDs repetidos ni videos fijos en el canal de la parrilla', () => {
+  const r = validarCatalogo({ channels: canales, videos: [video(), video(), video({ id: 'bcdefghijkl', channel: 8 })] });
+  assert.equal(r.value.videos.length, 1);
+  assert.equal(r.value.descartados.length, 2);
+});
+
+test('REQ-08: los textos se limpian de espacios', () => {
+  const r = validarCatalogo({ channels: canales, videos: [video({ title: '  Hola  ' })] });
+  assert.equal(r.value.videos[0].title, 'Hola');
+});
+
+test('REQ-09: formato roto devuelve error en vez de lanzar', () => {
+  assert.equal(validarCatalogo(null).ok, false);
+  assert.equal(validarCatalogo({}).ok, false);
+  assert.equal(validarCatalogo({ channels: [], videos: [] }).ok, false);
+  assert.equal(validarCatalogo({ channels: [{ numero: 1, nombre: '', tipo: 'musica' }], videos: [] }).ok, false);
+});
+
+test('REQ-02: números de canal repetidos o con rango invertido se descartan', () => {
+  const r = validarCatalogo({
+    channels: [canales[0], { numero: 1, nombre: 'Otro', tipo: 'musica' }, { numero: 5, nombre: 'X', tipo: 'musica', desde: 2009, hasta: 2000 }],
+    videos: [],
+  });
+  assert.equal(r.value.canales.length, 1);
+});

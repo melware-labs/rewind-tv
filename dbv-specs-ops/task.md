@@ -12,8 +12,8 @@
 - [x] **/spec** — REQ-01..REQ-13 y RNF-01..RNF-07; DESIGN.md
 - [x] **/plan** — ARCHITECTURE.md e implementation_plan.md
 - [x] **T1** — Estructura, `package.json`, `serve.mjs`, `index.html`, `styles.css` (RNF-01, RNF-07)
-- [ ] **T2** — `result.js` y `storage.js` (REQ-12)
-- [ ] **T3** — Validación del catálogo (REQ-08, REQ-09)
+- [x] **T2** — `result.js` y `storage.js` (REQ-12)
+- [x] **T3** — Validación del catálogo (REQ-08, REQ-09)
 - [ ] **T4** — Canales y zapping (REQ-02, REQ-03, REQ-06)
 - [ ] **T5** — Búsqueda (REQ-10)
 - [ ] **T6** — Favoritos y Mi parrilla (REQ-11)

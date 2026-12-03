@@ -13,3 +13,4 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 - Bootstrap del proyecto: configuración, archivos de activación, licencia MIT y README.
 - Especificaciones (REQ-01 a REQ-13, RNF-01 a RNF-07) y sistema de diseño.
 - Estructura del proyecto, `package.json`, servidor estático local (`scripts/serve.mjs`) con `start`/`stop` para Windows y Unix (RNF-01, RNF-07).
+- Almacenamiento seguro de preferencias (REQ-12) y validación del catálogo (REQ-08, REQ-09), con tests.
