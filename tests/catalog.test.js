@@ -90,3 +90,18 @@ test('REQ-08, REQ-16: tipo, duración y nota se validan', () => {
   assert.equal(r.value.videos[0].nota, 'Suena en una serie.');
   assert.equal(r.value.descartados.length, 5);
 });
+
+test('REQ-21: el álbum y la portada se conservan y solo se aceptan portadas de Apple Music', async () => {
+  const { validarCatalogo } = await import('../src/domain/catalog.js');
+  const canales = [{ numero: 1, nombre: 'Uno', tipo: 'musica' }];
+  const base = { title: 'T', artist: 'A', year: 2000, channel: 1, kind: 'videoclip', duration: 200 };
+  const buena = 'https://is1-ssl.mzstatic.com/image/thumb/Music/v4/aa/bb/x.jpg/300x300bb.jpg';
+  const r = validarCatalogo({ channels: canales, videos: [
+    { ...base, id: 'aaaaaaaaaaa', album: 'Disco', portada: buena },
+    { ...base, id: 'bbbbbbbbbbb', portada: 'https://evil.example/x.jpg' },
+    { ...base, id: 'ccccccccccc', portada: 'javascript:alert(1)' },
+  ] });
+  assert.equal(r.ok, true);
+  assert.deepEqual(r.value.videos.map((v) => [v.id, v.album, v.portada]), [['aaaaaaaaaaa', 'Disco', buena]]);
+  assert.equal(r.value.descartados.length, 2);
+});

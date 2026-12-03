@@ -82,7 +82,12 @@ export function validarCatalogo(bruto) {
     if (motivo === null) {
       ids.add(v.id);
       const limpio = { id: v.id, title: v.title.trim(), artist: v.artist.trim(), year: v.year, channel: v.channel, kind: v.kind, duration: v.duration };
-      videos.push(v.nota === undefined ? limpio : { ...limpio, nota: v.nota.trim() });
+      const extras = {
+        ...(v.nota === undefined ? {} : { nota: v.nota.trim() }),
+        ...(v.album === undefined ? {} : { album: v.album.trim() }),
+        ...(v.portada === undefined ? {} : { portada: v.portada }),
+      };
+      videos.push({ ...limpio, ...extras });
     } else {
       descartados.push({ indice, motivo });
     }

@@ -61,7 +61,7 @@ async function atender(req, res) {
       if (e?.code !== 'ENOENT' && e?.code !== 'EISDIR') throw e;
     }
   }
-  res.writeHead(estado, { 'Content-Type': tipo, 'X-Content-Type-Options': 'nosniff' });
+  res.writeHead(estado, { 'Content-Type': tipo, 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'no-cache' });
   res.end(cuerpo);
 }
 
