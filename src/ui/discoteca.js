@@ -29,17 +29,35 @@ export function crearDiscoteca(refs, opciones) {
   }, e.nombre));
   refs.pestanas.replaceChildren(...pestanas);
 
+  const imagen = (video, clase) => (video.portada
+    ? el('img', { class: clase, src: video.portada, alt: '', loading: 'lazy', decoding: 'async', referrerpolicy: 'no-referrer' })
+    : el('span', { class: `${clase} portada-texto` }, video.artist));
+
+  /** CD: el estuche es la portada y al pasar el cursor sale el disco holográfico, que gira. */
+  const cd = (video) => el('span', { class: 'estuche' },
+    el('span', { class: 'cd' }, imagen(video, 'cd-etiqueta'), el('span', { class: 'cd-brillo' })),
+    imagen(video, 'portada'));
+
+  /** Casete: carcasa con la portada en la etiqueta, ventana y dos ruedas que giran al pasar el cursor. */
+  const casete = (video) => el('span', { class: 'estuche' },
+    el('span', { class: 'casete' },
+      imagen(video, 'casete-etiqueta'),
+      el('span', { class: 'casete-ventana' }, el('i', { class: 'rueda' }), el('i', { class: 'rueda' })),
+      el('span', { class: 'casete-tornillos' })));
+
+  /** VHS: caja negra alta con la portada en el frente. */
+  const vhs = (video) => el('span', { class: 'estuche' }, imagen(video, 'portada'));
+
+  const FORMAS = { cd, casete, vhs };
+
   function caja(video) {
     const formato = formatoDisco(video);
-    const portada = video.portada
-      ? el('img', { class: 'portada', src: video.portada, alt: '', loading: 'lazy', decoding: 'async', referrerpolicy: 'no-referrer' })
-      : el('span', { class: 'portada portada-texto' }, video.artist);
     return el('li', {},
       el('button', {
         type: 'button', class: `disco disco-${formato}`, onclick: () => opciones.reproducir(video),
         'aria-label': `Poner ${video.title} de ${video.artist} (${video.year})`,
       },
-      el('span', { class: 'estuche' }, portada),
+      FORMAS[formato](video),
       el('span', { class: 'disco-titulo' }, video.title),
       el('span', { class: 'disco-artista' }, `${video.artist} · ${video.year}`)));
   }

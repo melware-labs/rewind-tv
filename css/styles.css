@@ -362,29 +362,61 @@ kbd { display: inline-block; min-width: 28px; padding: 2px 6px; text-align: cent
 }
 .pestana[aria-selected='true'] { color: var(--noche); background: var(--durazno); border-color: var(--durazno); box-shadow: 0 0 14px rgba(255, 184, 107, 0.6); }
 .estante {
-  list-style: none; margin: 0; padding: 4px 4px 18px; display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 26px 18px;
-  max-height: 640px; overflow-y: auto;
-  background: repeating-linear-gradient(180deg, transparent 0 224px, rgba(120, 70, 30, 0.85) 224px 236px, transparent 236px 250px);
+  list-style: none; margin: 0; padding: 40px 6px 18px; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 44px 22px;
+  max-height: 720px; overflow-y: auto;
 }
-.disco { width: 100%; padding: 0; border: 0; background: none; cursor: pointer; color: #fff; text-align: left; display: flex; flex-direction: column; gap: 6px; }
-.disco:hover .estuche { transform: translateY(-6px) rotate(-1deg); }
-.estuche { position: relative; display: block; aspect-ratio: 1; border-radius: 3px; overflow: hidden; transition: transform 0.2s; box-shadow: 0 8px 14px rgba(0, 0, 0, 0.6); }
-.portada { display: block; width: 100%; height: 100%; object-fit: cover; }
-.portada-texto { display: grid; place-items: center; padding: 10px; text-align: center; font: 900 0.9rem var(--font-neon); text-transform: uppercase; color: var(--noche); background: linear-gradient(135deg, var(--neon-rosa), var(--durazno)); }
-/* CD: estuche de plástico transparente con bisagra a la izquierda */
-.disco-cd .estuche { border: 2px solid rgba(255, 255, 255, 0.6); }
-.disco-cd .estuche::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 9%; z-index: 1; background: linear-gradient(90deg, rgba(30, 30, 40, 0.85), rgba(120, 120, 140, 0.6)); }
-.disco-cd .estuche::after { content: ''; position: absolute; inset: 0; z-index: 2; background: linear-gradient(125deg, rgba(255, 255, 255, 0.4) 0%, transparent 35%, transparent 70%, rgba(255, 255, 255, 0.15)); }
-/* Casete: portada recortada como la tarjeta del estuche y la cinta asomando abajo */
-.disco-casete .estuche { aspect-ratio: 1.55; border: 3px solid #1d1d22; border-radius: 6px; }
-.disco-casete .portada { height: 62%; }
-.disco-casete .estuche::after {
-  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 38%;
-  background: radial-gradient(circle at 30% 50%, #fff 0 9%, #222 10% 17%, transparent 18%), radial-gradient(circle at 70% 50%, #fff 0 9%, #222 10% 17%, transparent 18%), linear-gradient(180deg, #2e2e35, #15151a);
+.disco { width: 100%; padding: 0; border: 0; background: none; cursor: pointer; color: #fff; text-align: left; display: flex; flex-direction: column; gap: 8px; }
+.estuche { position: relative; display: block; aspect-ratio: 1; }
+.portada { position: relative; z-index: 2; display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 3px; box-shadow: 0 10px 16px rgba(0, 0, 0, 0.6); }
+.portada-texto { display: grid; place-items: center; padding: 10px; text-align: center; font: 900 0.85rem var(--font-neon); text-transform: uppercase; color: var(--noche); background: linear-gradient(135deg, var(--neon-rosa), var(--durazno)); }
+
+/* CD (como el Vinyl Player de Framer, sin play ni pausa): el disco asoma detrás del estuche
+   y al pasar el cursor sale hacia arriba y gira, con brillo holográfico */
+.disco-cd .estuche { margin-top: 18%; }
+.cd {
+  position: absolute; z-index: 1; left: 8%; top: -16%; width: 84%; aspect-ratio: 1; border-radius: 50%; overflow: hidden;
+  background: radial-gradient(circle, #e9e9ee 0 13%, #9a9aa3 13.5% 15%, transparent 15.5%), #cfd0d8;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5); transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2);
 }
+.cd-etiqueta { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%;
+  -webkit-mask: radial-gradient(circle, transparent 0 9%, #000 9.5%); mask: radial-gradient(circle, transparent 0 9%, #000 9.5%); }
+.cd-brillo {
+  position: absolute; inset: 0; border-radius: 50%; mix-blend-mode: screen; opacity: 0.7;
+  background: conic-gradient(from 20deg, rgba(0, 240, 255, 0.55), rgba(255, 92, 168, 0.45), rgba(200, 240, 40, 0.45), rgba(188, 108, 255, 0.55), rgba(0, 240, 255, 0.55)),
+    radial-gradient(circle, #fff 0 9%, transparent 9.5%);
+  -webkit-mask: radial-gradient(circle, transparent 0 9%, #000 9.5%); mask: radial-gradient(circle, transparent 0 9%, #000 9.5%);
+}
+.disco-cd:hover .cd, .disco-cd:focus-visible .cd { transform: translateY(-36%); }
+.disco-cd:hover .cd .cd-etiqueta, .disco-cd:hover .cd-brillo { animation: girar 2.4s linear infinite; }
+@keyframes girar { to { transform: rotate(360deg); } }
+
+/* Casete (como el Rolling Cassette de Framer): carcasa con la portada en la etiqueta y ruedas que giran */
+.disco-casete .estuche { aspect-ratio: 1.58; transition: transform 0.3s; }
+.disco-casete:hover .estuche { transform: translateY(-6px) rotate(-2deg); }
+.casete {
+  position: absolute; inset: 0; border-radius: 8px; overflow: hidden;
+  background: linear-gradient(180deg, #2c2c33, #15151a); box-shadow: 0 10px 16px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 0 0 2px #0b0b0e;
+}
+.casete-etiqueta { position: absolute; left: 6%; right: 6%; top: 7%; height: 62%; width: 88%; object-fit: cover; border-radius: 4px; }
+.casete-ventana {
+  position: absolute; left: 24%; right: 24%; top: 33%; height: 22%; display: flex; justify-content: space-between; align-items: center; padding: 0 8%;
+  border-radius: 12px; background: rgba(20, 20, 26, 0.92); box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.9), 0 0 0 2px rgba(255, 255, 255, 0.85);
+}
+.rueda {
+  width: 26%; aspect-ratio: 1; border-radius: 50%;
+  background: repeating-conic-gradient(#fff 0 18deg, #1b1b20 18deg 60deg), #fff;
+  -webkit-mask: radial-gradient(circle, transparent 0 22%, #000 23% 62%, transparent 63%, #000 70%); mask: radial-gradient(circle, transparent 0 22%, #000 23% 62%, transparent 63%, #000 70%);
+}
+.disco-casete:hover .rueda, .disco-casete:focus-visible .rueda { animation: girar 1.4s linear infinite; }
+.casete-tornillos {
+  position: absolute; left: 18%; right: 18%; bottom: 4%; height: 22%; clip-path: polygon(8% 100%, 0 0, 100% 0, 92% 100%);
+  background: radial-gradient(circle at 20% 55%, #555 0 6%, transparent 7%), radial-gradient(circle at 80% 55%, #555 0 6%, transparent 7%), linear-gradient(180deg, #3a3a42, #222228);
+}
+
 /* VHS: caja negra alta con la portada en el frente */
-.disco-vhs .estuche { aspect-ratio: 0.62; border: 4px solid #0d0d10; border-radius: 4px; background: #0d0d10; }
-.disco-vhs .estuche::after { content: 'VHS'; position: absolute; left: 6px; top: 6px; padding: 1px 5px; border-radius: 3px; font: 900 0.6rem var(--font-neon); color: #fff; background: rgba(0, 0, 0, 0.7); }
+.disco-vhs .estuche { aspect-ratio: 0.62; padding: 4px; border-radius: 4px; background: #0d0d10; box-shadow: 0 10px 16px rgba(0, 0, 0, 0.6); transition: transform 0.3s; }
+.disco-vhs:hover .estuche { transform: translateY(-6px) rotate(1deg); }
+.disco-vhs .estuche::after { content: 'VHS'; position: absolute; z-index: 3; left: 8px; top: 8px; padding: 1px 5px; border-radius: 3px; font: 900 0.6rem var(--font-neon); color: #fff; background: rgba(0, 0, 0, 0.7); }
 .disco-titulo { font: 900 0.8rem / 1.2 var(--font-neon); text-transform: uppercase; }
 .disco-artista { font-size: 0.75rem; color: var(--texto-suave); }
 
@@ -439,7 +471,8 @@ kbd { display: inline-block; min-width: 28px; padding: 2px 6px; text-align: cent
 .pie { margin-top: 40px; text-align: center; color: var(--texto-suave); text-shadow: 0 1px 3px #000; font-size: 0.85rem; }
 
 @media (prefers-reduced-motion: reduce) {
-  .crt, .rotulo, .centro { animation: none; }
+  .crt, .rotulo, .centro, .rueda, .cd-etiqueta, .cd-brillo { animation: none !important; }
+  .cd, .estuche { transition: none; }
   body::after { display: none; }
   .tele { transition: none; }
   * { scroll-behavior: auto; }
