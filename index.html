@@ -73,12 +73,12 @@
           <button type="button" class="btn btn-vivo" data-accion="directo" aria-label="Volver a la emisión en directo">&#9679; EN VIVO</button>
           <button type="button" class="btn" data-accion="rotulo" aria-label="Mostrar el rótulo de este video">INFO</button>
           <button type="button" class="btn btn-fav" id="btn-fav" data-accion="favorito" aria-pressed="false" aria-label="Marcar como favorito">&#9733; FAV</button>
-          <p class="ayuda">Teclado: flechas arriba y abajo cambian de canal, izquierda y derecha el volumen, M silencio, F favorito, L volver al directo, I ver el rótulo, P encender.</p>
           <div class="rejilla" aria-hidden="true"></div>
         </section>
         <div class="frente" aria-hidden="true">
           <div class="luz-encendido" id="luz"></div>
           <div class="ranura"><i></i></div>
+          <p class="barra-lcd" id="barra-lcd"></p>
           <div class="entradas"><b></b><b></b></div>
         </div>
       </section>
@@ -97,13 +97,14 @@
       </section>
 
       <section class="panel" aria-labelledby="t-parrilla">
-        <h2 id="t-parrilla">Mi parrilla (canal 9)</h2>
+        <h2 id="t-parrilla">Mi parrilla (canal 12)</h2>
         <p class="vacio" id="parrilla-vacia">Todavía no tienes favoritos. Marca videos con la estrella y aparecerán aquí.</p>
         <ol class="lista" id="parrilla"></ol>
       </section>
     </div>
 
     <footer class="pie">
+      <p class="ayuda-pie">Teclado: flechas arriba y abajo cambian de canal, izquierda y derecha el volumen, M silencio, F favorito, L volver al directo, I ver el rótulo, P encender.</p>
       <p>Los videos se reproducen desde YouTube; no se copian ni se descargan.</p>
     </footer>
   </main>

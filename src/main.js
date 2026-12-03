@@ -35,6 +35,7 @@ function obtenerAlmacen() {
 }
 
 function iniciar() {
+  const barraLcd = document.getElementById('barra-lcd');
   const tele = crearTele({
     centro: $('centro'), centroTexto: $('centro-texto'), rotulo: $('rotulo'), osd: $('osd'), estatica: $('estatica'), apagada: $('apagada'), aviso: $('aviso'),
     avisoTexto: $('aviso-texto'), avisoEnlace: $('aviso-enlace'), sinPrograma: $('sin-programa'), luz: $('luz'),
@@ -96,6 +97,7 @@ function iniciar() {
       if (reproductor) reproductor.cargar(video.id, segundos);
       tele.mostrarCentro(String(estado.canal).padStart(2, '0'), MS_CENTRO + 3000);
       tele.mostrarOsd([cabecera, lineaVideo(video), textoModo(estado.directo)]);
+      barraLcd.textContent = `${video.artist} - ${video.title} (${video.year})`.toUpperCase();
       mostrarRotuloActual();
     } else {
       tele.ocultarCentro();
@@ -103,6 +105,7 @@ function iniciar() {
       tele.ocultarRotulo();
       if (reproductor) reproductor.detener();
       tele.mostrarOsd([cabecera]);
+      barraLcd.textContent = '';
     }
     actualizarBotonFavorito();
   }
@@ -167,6 +170,7 @@ function iniciar() {
     tele.encender(estado.encendida);
     clearTimeout(temporizadorAviso);
     if (!estado.encendida) {
+      barraLcd.textContent = '';
       if (reproductor) reproductor.detener();
     } else {
       if (!reproductor) {

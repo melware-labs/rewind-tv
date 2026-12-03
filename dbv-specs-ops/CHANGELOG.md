@@ -10,6 +10,7 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 ## [Sin publicar]
 
 ### Cambiado
+- Barra LCD en el pie de la tele con artista, título y año (idea tomada de myretrotvs.com), panel lateral más compacto y ayuda de teclado movida al pie de la página.
 - Tele de plástico marfil con marco azul en la pantalla, panel lateral oliva con perillas oscuras y rejilla de listones, fondo oscuro con humo azul y magenta (copia la tele del logo MTV en neón).
 - El número del canal se muestra en el centro unos segundos para tapar el botón de pausa que YouTube dibuja al empezar cada video (no demora el cambio de canal).
 - Diseño nuevo inspirado en fotos de teles retro de MTV: cartel de neón, tele de madera con antena, perillas cromadas, panel de marfil con rejilla, cintas VHS para las listas, grano y viñeteado. Sin formas planas.
