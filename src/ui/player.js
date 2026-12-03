@@ -32,10 +32,10 @@ export function cargarApiYouTube() {
 
 /**
  * Envoltorio del reproductor de YouTube (dominio sin cookies, RNF-04).
- * @spec REQ-01, REQ-06, REQ-13, REQ-14
+ * @spec REQ-01, REQ-06, REQ-13, REQ-14, REQ-22
  * @param {string} idElemento
  * @param {{ volumen: number, onFin: () => void, onError: (codigo: number) => void, onReproduciendo: () => void }} opciones
- * @returns {Promise<{ cargar: (id: string, segundos?: number) => void, volumen: (n: number) => void, silenciar: (s: boolean) => void, detener: () => void }>}
+ * @returns {Promise<{ cargar: (id: string, segundos?: number) => void, volumen: (n: number) => void, silenciar: (s: boolean) => void, detener: () => void, pausar: () => void, reanudar: () => void }>}
  */
 export async function crearReproductor(idElemento, opciones) {
   const YT = await cargarApiYouTube();
@@ -62,6 +62,8 @@ export async function crearReproductor(idElemento, opciones) {
             volumen: (n) => jugador.setVolume(n),
             silenciar: (s) => (s ? jugador.mute() : jugador.unMute()),
             detener: () => jugador.stopVideo(),
+            pausar: () => jugador.pauseVideo(),
+            reanudar: () => jugador.playVideo(),
           });
         },
         onStateChange: (e) => {

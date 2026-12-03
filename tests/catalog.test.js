@@ -96,6 +96,7 @@ test('REQ-21: el álbum y la portada se conservan y solo se aceptan portadas de 
   const canales = [{ numero: 1, nombre: 'Uno', tipo: 'musica' }];
   const base = { title: 'T', artist: 'A', year: 2000, channel: 1, kind: 'videoclip', duration: 200 };
   const buena = 'https://is1-ssl.mzstatic.com/image/thumb/Music/v4/aa/bb/x.jpg/300x300bb.jpg';
+  assert.match('https://image.tmdb.org/t/p/w342/abc123.jpg', (await import('../src/domain/catalog.js')).PORTADA);
   const r = validarCatalogo({ channels: canales, videos: [
     { ...base, id: 'aaaaaaaaaaa', album: 'Disco', portada: buena },
     { ...base, id: 'bbbbbbbbbbb', portada: 'https://evil.example/x.jpg' },

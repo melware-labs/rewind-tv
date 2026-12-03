@@ -25,6 +25,29 @@ export function cabeceraCanal(numero, nombre) {
   return `CH ${dosDigitos(numero)}  ${String(nombre).toUpperCase()}`;
 }
 
+const FUENTES = { vhs: 'Cinta VHS', cd: 'Video CD', casete: 'Casete' };
+
+/**
+ * Nombre del aparato conectado a la entrada AV, como en las teles clásicas: lo que se elige en la
+ * Discoteca o la Videoteca no se emite por un canal, se "mete" en el vídeo o el lector.
+ * @spec REQ-04
+ * @param {string} formato 'vhs', 'cd' o 'casete'
+ * @returns {string}
+ */
+export function nombreFuente(formato) {
+  return FUENTES[formato] ?? 'Vídeo';
+}
+
+/**
+ * Primera línea del OSD cuando la tele está en la entrada AV.
+ * @spec REQ-04
+ * @param {string} formato
+ * @returns {string}
+ */
+export function cabeceraFuente(formato) {
+  return `AV  ${nombreFuente(formato).toUpperCase()}`;
+}
+
 /**
  * Segunda línea del OSD: título y artista o serie.
  * @spec REQ-04

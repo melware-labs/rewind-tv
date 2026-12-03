@@ -1,68 +1,65 @@
 # 🎨 Sistema de Diseño: Rewind TV
 
 > **Fase:** `/spec` (Especificación Visual)
-> **Estado:** Borrador
+> **Estado:** Aprobado para rediseño
 > **Última Revisión:** 2026-12-03
 
 ---
 
 ```yaml
-version: alpha
+version: beta
 name: "Rewind TV"
-description: "Tele de tubo de los 2000 en un cuarto oscuro: plástico negro, pantalla con curvatura y líneas de barrido, y colores de neón (rosa, cian y amarillo) para el OSD y el control remoto."
+description: "Un cuarto de los 2000 de noche, color ciruela, con una tele de plástico turquesa y mostaza sobre un mueble, objetos de la época alrededor y una interfaz de reproductor multimedia."
 
 colors:
-  primary:      "#ff2d95"   # Rosa neón: botón de encendido, canal activo
-  secondary:    "#19e3ff"   # Cian: OSD, números de canal
-  accent:       "#ffe600"   # Amarillo: favoritos, avisos
-  neutral:      "#0b0b10"   # Fondo del cuarto
-  surface:      "#1a1a22"   # Carcasa de la tele y del control remoto
-  on-primary:   "#0b0b10"
-  on-surface:   "#f4f4f8"
-  on-neutral:   "#a9a9b8"
-  error:        "#ff5a5a"
-  success:      "#3dff8b"
-  warning:      "#ffb020"
+  lavanda:   "#9B85BE"   # Degradados del fondo, etiquetas, R del logo
+  coral:     "#EC6146"   # POWER, ON AIR, canal activo, TV del logo
+  turquesa:  "#63B8CC"   # Frente de la tele, triángulo del logo
+  mostaza:   "#FCBC0A"   # Carcasa lateral, menú activo, PLAY, indicadores
+  marfil:    "#EDC8B1"   # Teclas, textos cálidos, pestaña elegida
+  ciruela:   "#261B35"   # Fondo principal
+  menta:     "#8ED0C8"   # Panel de controles de la tele (derivado)
+  osd:       "#7FE0EE"   # OSD, reloj y números de canal (derivado del turquesa)
+  texto:     "#F7EAE0"   # Texto sobre ciruela
 
 typography:
-  heading:
-    fontFamily: "'Arial Black', Impact, system-ui, sans-serif"
-    fontSize:   1.75rem
-    fontWeight: 900
-    letterSpacing: "0.04em"
-  osd:
-    fontFamily: "'Courier New', ui-monospace, monospace"
-    fontSize:   2rem
-    fontWeight: 700
-    letterSpacing: "0.08em"
-  body:
-    fontFamily: "system-ui, -apple-system, 'Segoe UI', sans-serif"
-    fontSize:   1rem
-    lineHeight: 1.5
+  display: "'Arial Black', 'Segoe UI Black', Impact, sans-serif"      # títulos, logo
+  etiqueta: "Bahnschrift, 'DIN Alternate', 'Arial Narrow', sans-serif" # menú, botones, rótulos de la tele
+  body: "'Segoe UI', system-ui, -apple-system, Roboto, sans-serif"    # contenido
+  mono: "Consolas, 'Lucida Console', 'Courier New', monospace"        # reloj, CH, OSD, consola
+  mano: "'Segoe Print', 'Bradley Hand', cursive"                      # notas y etiquetas de VHS
 
-spacing:     { xs: 4px, sm: 8px, md: 16px, lg: 24px, xl: 40px }
-rounded:     { screen: 28px, button: 10px, control: 18px }
+rounded:     { tele: 5.5cqw, panel: 2.6cqw, boton: 999px, seccion: 24px }
 ```
 
 ## Filosofía
 
-- **Nostalgia con humor, no con copia:** evoca la tele de los 2000 sin usar logos ni imágenes de marcas (RNF-05).
-- **El contenido manda:** el video ocupa la mayor parte de la pantalla; el OSD es breve (3 s) y desaparece.
-- **Sin dependencias:** fuentes del sistema (RNF-01); el aspecto "pixel" del OSD sale de la fuente monoespaciada y de efectos CSS.
+- **Objeto físico, no ilustración plana:** cada pieza de la tele se construye con capas de luz (arriba a la izquierda), biseles, grano de plástico, sombras de contacto y un cristal convexo con reflejos. Nada de rectángulos lisos.
+- **Jerarquía de color:** ciruela domina; turquesa y mostaza son la tele; coral y mostaza marcan lo activo; marfil y lavanda claro para texto. Ningún color compite con la pantalla.
+- **Nostalgia sin copiar marcas:** se evoca la época, nunca logos de MTV ni de series (RNF-05). El logo de Rewind TV es un SVG propio (`#logo-rewind`) que se reutiliza en la cabecera, la mosca de la pantalla, la cortinilla y el pie.
+- **Tipografía:** Anton para titulares, Barlow Condensed para menú y textos secundarios, IBM Plex Mono para datos técnicos y reloj, y Permanent Marker para los toques escritos a mano. Todas alojadas en `css/fonts/` (RNF-01).
+- **La tele:** foto de producto original generada para Rewind TV (turquesa y mostaza, bisel cromado, placa de aluminio, rejilla de lamas y zócalo de nogal), tomando como referencia el realismo de las teles de Framer. Va recortada con canto suavizado (sin halo blanco), a doble resolución, con una sombra en trama de imprenta. Detrás, una tira LED en CSS cambia de color despacio y brilla más con la tele encendida. Su tamaño se calcula con el alto de la pantalla para que siempre se vea entera al abrir. Los controles reales van sobre la placa de aluminio. La pantalla imita la emisión en cinta de los 90: imagen suave y cálida, negros lechosos, grano y rótulos con letras en relieve (RNF-01, RNF-05).
 
 ## Componentes
 
 | Componente | Descripción |
 |---|---|
-| Tele | Carcasa `surface`, pantalla 16:9 con `rounded.screen`, líneas de barrido (CSS) y viñeteado. |
-| OSD | Texto `osd` en `secondary` con sombra negra, arriba a la izquierda; volumen como barra de bloques. |
-| Estática | Ruido animado de 0,5 s entre canales; sin animación con `prefers-reduced-motion` (REQ-07). |
-| Control remoto | Botones grandes `rounded.button`: encendido (`primary`), canal ▲▼, volumen, silencio, teclado numérico, favorito (`accent`). |
-| Buscador | Campo con estilo de pantalla de menú; resultados en lista con foco visible. |
-| Parrilla | Lista reordenable con botones subir y bajar (no solo arrastrar, por accesibilidad). |
+| Logo | R lavanda con rebobinado mostaza, "ewinD" marfil, TV coral inclinada, subrayado mostaza y triángulo turquesa, con contorno negro y extrusión. |
+| Cabecera | Pegajosa, con menú de cápsulas de plástico (activo en mostaza), cartel ON AIR y reloj LCD. |
+| Tele | Carcasa mostaza con rejilla lateral, frente turquesa biselado, tubo hundido, panel menta con LED, perilla de canales cromada con dial, perilla de volumen marfil con escala, ruleta de sintonía, altavoz perforado y teclas con espesor. |
+| Pantalla | Intro del canal en el primer encendido de cada visita (rebobinado, logo y jingle propio sintetizado con Web Audio en src/ui/intro.js, a su volumen y respetando MUTE). Ident con el número en el centro y después el rótulo, nunca a la vez. Entrada AV con pantalla azul. Encendido con línea que se abre, nieve y salto vertical al cambiar de canal, apagado en línea y punto luminoso; scanlines, máscara RGB y viñeta. |
+| Consola | Mueble ciruela bajo la tele con celdas LCD: CANAL, NOW PLAYING y NEXT. |
+| Discoteca / Videoteca | Estantes con repisa: casetes ahumados, cajas de CD con bisagra y reflejo, fundas de VHS con lomo. Hover con elevación; "En la tele" marca lo que suena. |
+| Programación | Ficha mostaza "Ahora en antena" y guía de filas por canal con horario y barra de avance. |
+| Canales | Botonera de presintonías con número LCD, tipo de canal y lo que suena ahora. |
+
+## Movimiento
+
+- Animaciones con propósito y cortas (≤ 1,1 s); el ambiente (lámpara de lava, LED) es lento y sutil.
+- Con `prefers-reduced-motion` se quitan la nieve, el parpadeo, las entradas de sección y los giros.
 
 ## Accesibilidad
 
-- Contraste mínimo WCAG AA para todo texto (OSD sobre video con sombra y fondo semitransparente).
-- Foco visible: contorno de 3 px en `accent`.
-- Objetivos táctiles de al menos 44 px (RNF-03).
+- Contraste WCAG AA para todo texto; OSD con sombra sobre el video.
+- Foco visible: contorno de 3 px en mostaza.
+- Objetivos táctiles de al menos 44 px (RNF-03). Perillas y ruleta funcionan con ratón, dedo, rueda y teclado.

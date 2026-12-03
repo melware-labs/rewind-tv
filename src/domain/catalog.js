@@ -14,8 +14,8 @@ export const KINDS = ['videoclip', 'cancion', 'anuncio', 'clip', 'episodio', 'pe
 const DURACION_MIN = 10;
 const DURACION_MAX = 7200;
 const NOTA_MAX = 120;
-/** Las portadas solo pueden venir del servidor de imágenes de Apple Music (REQ-21, RNF-05). */
-export const PORTADA = /^https:\/\/is[1-5]-ssl\.mzstatic\.com\/image\/thumb\/[A-Za-z0-9/._%-]+\.(?:jpg|png|webp)$/;
+/** Las portadas solo pueden venir del servidor de imágenes de Apple Music o del de TMDB (REQ-21, RNF-05). */
+export const PORTADA = /^https:\/\/(?:is[1-5]-ssl\.mzstatic\.com\/image\/thumb\/[A-Za-z0-9/._%-]+\.(?:jpg|png|webp)|image\.tmdb\.org\/t\/p\/w(?:185|342|500)\/[A-Za-z0-9_-]+\.(?:jpg|png))$/;
 
 /**
  * @typedef {{ numero: number, nombre: string, tipo: 'musica' | 'fandom' | 'parrilla', desde?: number, hasta?: number }} Canal

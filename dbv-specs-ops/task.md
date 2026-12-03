@@ -28,6 +28,8 @@
 - [x] **T14** — Textos de rótulo y búsqueda por nota (REQ-15, REQ-16)
 - [x] **T15** — Interfaz: directo, EN VIVO y rótulos (REQ-14, REQ-15)
 - [x] **T16** — Tests de trazabilidad y tabla del catálogo
+- [x] **T17** — Paleta Friends y efecto de tubo realista en la pantalla (REQ-19, RNF-05)
+- [x] **T18** — Rediseño de identidad: tele, cabecera, Discoteca, Videoteca, Programación y Canales (REQ-19, REQ-21, REQ-22)
 
 ## Deuda Técnica
 *Mejoras detectadas fuera del foco de la tarea actual, para abordarlas después.*

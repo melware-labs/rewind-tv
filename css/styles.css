@@ -5,458 +5,1232 @@
    Built with dbv-specs-ops · https://github.com/davidbuenov/dbv-specs-ops
    ============================================================================= */
 
-/* Estética: tele de los 70 de metal gastado con marco cromado, rejilla de madera y perillas de dial,
-   sobre fondo Vice City con cartel de neón. Todo con degradados, sin imágenes. */
+/* Dirección: cadena musical alternativa de 2003. Ciruela de base; lavanda, coral, turquesa y
+   mostaza marcan cada sección. La personalidad sale de la tipografía (Anton, Barlow Condensed,
+   IBM Plex Mono y Permanent Marker, servidas desde css/fonts), de las carátulas reales y de la
+   composición asimétrica. La única imagen propia de la escena es la tele, recortada sola. */
+
+@font-face { font-family: 'Anton'; src: url('fonts/anton.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Barlow Condensed'; src: url('fonts/barlow-condensed-500.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Barlow Condensed'; src: url('fonts/barlow-condensed-600.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Barlow Condensed'; src: url('fonts/barlow-condensed-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'IBM Plex Mono'; src: url('fonts/ibm-plex-mono-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'IBM Plex Mono'; src: url('fonts/ibm-plex-mono-600.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Permanent Marker'; src: url('fonts/permanent-marker.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+
 :root {
-  /* Paletas de Pinterest "paleta de colores MTV": Vice City + tonos de MTV EMA, Klein/Citric y el arcoíris de rotulación */
-  --neon-rosa: #ff5ca8;
-  --neon-cian: #00f0ff;
-  --neon-violeta: #bc6cff;
-  --durazno: #ffb86b;
-  --noche: #0b0f2b;
-  --verdeagua: #06bfb2;
-  --azul-marcador: #4853bf;
-  --rosa-intenso: #ff5181;
-  --rojo: #f53824;
-  --naranja: #f88925;
-  --amarillo: #f4cd27;
-  --citrico: #c8f028;
-  --papel: #fff4e0;
-  --texto: #f3eeff;
-  --texto-suave: #c7c2f0;
-  --tinta: #1a1a4a;
-  --verde-osd: #00f0ff;
-  --success: #c8f028;
-  --font-neon: 'Arial Black', 'Segoe UI Black', 'Helvetica Neue', Impact, sans-serif;
-  --font-osd: 'Courier New', ui-monospace, monospace;
-  --font-body: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mano: 'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive;
+  /* Paleta obligatoria */
+  --lavanda: #9b85be;
+  --coral: #ec6146;
+  --turquesa: #63b8cc;
+  --mostaza: #fcbc0a;
+  --marfil: #edc8b1;
+  --ciruela: #261b35;
+  /* Derivados */
+  --ciruela-0: #120c1a;
+  --ciruela-1: #1a1225;
+  --ciruela-2: #2f2242;
+  --ciruela-3: #3c2b55;
+  --lavanda-clara: #cdbfe3;
+  --texto: #f7eae0;
+  --texto-suave: #cbbfdd;
+  --tinta: #140d1e;
+  --tinta-panel: #183238;
+  --osd: #8ee7f2;
+  --vivo: #57d38c;
+  /* Tipografía */
+  --f-titulo: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  --f-cond: 'Barlow Condensed', Bahnschrift, 'Arial Narrow', sans-serif;
+  --f-mono: 'IBM Plex Mono', Consolas, 'Courier New', monospace;
+  --f-mano: 'Permanent Marker', 'Segoe Print', 'Comic Sans MS', cursive;
+  --f-ui: 'Barlow Condensed', Bahnschrift, 'Segoe UI', sans-serif;
+  --f-display: var(--f-titulo);
 }
 
 * { box-sizing: border-box; }
-
+html { scroll-behavior: smooth; scroll-padding-top: 90px; background: var(--ciruela-1); }
 body {
-  margin: 0;
-  min-height: 100vh;
-  color: var(--texto);
-  font-family: var(--font-body);
-  line-height: 1.5;
+  margin: 0; min-height: 100vh; overflow-x: hidden;
+  color: var(--texto); font: 500 1.06rem / 1.45 var(--f-ui);
+  /* Trama de impresión muy suave sobre el ciruela */
   background:
-    radial-gradient(ellipse 70% 35% at 50% 105%, rgba(255, 92, 168, 0.45), transparent 70%),
-    radial-gradient(ellipse 60% 30% at 50% 0%, rgba(188, 108, 255, 0.28), transparent 70%),
-    linear-gradient(180deg, #0b0f2b 0%, #150b3a 65%, #2a0a4a 100%) fixed;
+    radial-gradient(circle at 1px 1px, rgba(237, 200, 177, 0.035) 1px, transparent 1.6px) 0 0 / 7px 7px,
+    linear-gradient(180deg, #2a1d3b 0, var(--ciruela) 820px, var(--ciruela-1) 100%);
+}
+.simbolos { position: absolute; width: 0; height: 0; overflow: hidden; }
+.solo-lector { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+:focus-visible { outline: 3px solid var(--mostaza); outline-offset: 3px; border-radius: 2px; }
+
+/* ===== Logotipo (símbolo SVG reutilizable; los colores cambian por variables) ===== */
+.logo-placa { fill: var(--logo-placa, var(--lavanda)); }
+.logo-placa-sombra { fill: var(--logo-placa-sombra, rgba(10, 5, 16, 0.55)); }
+.logo-flechas { fill: var(--logo-flechas, var(--mostaza)); }
+.logo-sombra, .logo-texto { font: 400 80px var(--f-titulo); letter-spacing: 1px; }
+.logo-sombra { fill: var(--logo-sombra, var(--coral)); }
+.logo-texto { fill: var(--logo-texto, var(--marfil)); stroke: var(--logo-contorno, var(--ciruela)); stroke-width: 3px; paint-order: stroke; }
+.logo-tv-fondo { fill: var(--logo-tv-fondo, var(--turquesa)); stroke: var(--logo-contorno, var(--ciruela)); stroke-width: 4px; }
+.logo-tv { font: 400 66px var(--f-titulo); fill: var(--logo-tv, var(--ciruela)); text-anchor: middle; }
+.logo-trazo { fill: none; stroke: var(--logo-trazo, var(--coral)); stroke-width: 5px; stroke-linecap: round; }
+.logo-lema { font: 600 14px var(--f-mono); letter-spacing: 5px; fill: var(--logo-lema, var(--marfil)); }
+
+/* ===== Cabecera ===== */
+.cabecera {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(22, 15, 32, 0.96);
+  box-shadow: 0 10px 24px -16px rgba(0, 0, 0, 0.9);
+}
+/* Filete de cuatro colores: la firma de la cadena */
+.cabecera::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 4px;
+  background: linear-gradient(90deg, var(--lavanda) 0 25%, var(--coral) 25% 50%, var(--turquesa) 50% 75%, var(--mostaza) 75%);
+}
+.cabecera-interior {
+  max-width: 1680px; margin: 0 auto; height: 84px; padding: 0 28px 4px;
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 24px;
+}
+.marca { margin: 0; line-height: 0; }
+.logo { display: inline-block; transition: transform 0.25s cubic-bezier(0.3, 1.4, 0.5, 1); }
+.logotipo { width: clamp(210px, 15vw, 270px); aspect-ratio: 470 / 150; height: auto; overflow: visible; }
+.logo:hover { transform: rotate(-2deg) scale(1.03); }
+.logo:hover .logotipo { --logo-placa: var(--coral); --logo-sombra: var(--lavanda); }
+
+/* Menú: tira de rotulación con números de canal; nada de cápsulas iguales */
+.menu {
+  justify-self: center; display: flex; align-items: center; padding: 3px 6px;
+  background: var(--ciruela-0); border: 1px solid #3a2b52; transform: rotate(-0.6deg);
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.45);
+}
+.menu-item {
+  --c: var(--marfil);
+  position: relative; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 15px;
+  font: 600 1.13rem / 1 var(--f-cond); letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; color: var(--marfil);
+  transition: color 0.15s, background-color 0.15s, transform 0.15s;
+}
+.menu-item:nth-child(1) { --c: var(--mostaza); }
+.menu-item:nth-child(2) { --c: var(--lavanda); }
+.menu-item:nth-child(3) { --c: var(--turquesa); }
+.menu-item:nth-child(4) { --c: var(--coral); }
+.menu-item:nth-child(5) { --c: var(--marfil); }
+.menu-item + .menu-item::before { content: '/'; position: absolute; left: -4px; color: #4d3c68; font-weight: 500; }
+.menu-num { font: 600 0.68rem var(--f-mono); color: var(--c); letter-spacing: 0; }
+.menu-item::after {
+  content: ''; position: absolute; left: 15px; right: 15px; bottom: 8px; height: 3px; background: var(--c);
+  transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.2s ease-out;
+}
+.menu-item:hover::after { transform: scaleX(1); }
+.menu-item[aria-current='true'] { color: var(--ciruela); background: var(--c); transform: rotate(-1.5deg); box-shadow: 3px 3px 0 #000; }
+.menu-item[aria-current='true'] .menu-num { color: var(--ciruela); }
+.menu-item[aria-current='true']::after { display: none; }
+.menu-item[aria-current='true']::before { display: none; }
+.menu-item[aria-current='true'] + .menu-item::before { display: none; }
+
+/* ON AIR: luz de estudio; reloj: visor de vídeo */
+.emision { display: flex; align-items: stretch; gap: 8px; }
+.on-air, .reloj { position: relative; margin: 0; height: 44px; }
+.on-air {
+  display: inline-flex; align-items: center; gap: 9px; padding: 0 14px; white-space: nowrap;
+  font: 400 1.25rem / 1 var(--f-titulo); letter-spacing: 0.08em; text-transform: uppercase;
+  color: #6a3530; background: #140b10; border: 2px solid #4a2522;
+  transition: color 0.25s, background-color 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+.on-air-luz { width: 11px; height: 11px; border-radius: 50%; background: #4a2522; }
+.on-air.on { color: #fff; background: var(--coral); border-color: #ff8d77; box-shadow: 0 0 18px rgba(236, 97, 70, 0.55); }
+.on-air.on .on-air-luz { background: #fff; box-shadow: 0 0 8px #fff; animation: latido 1.4s ease-in-out infinite; }
+.reloj { display: grid; place-items: center; padding: 0 14px; background: #06090a; border: 2px solid #1d3a40; }
+.reloj time, .reloj-fantasma { grid-area: 1 / 1; font: 600 1.32rem / 1 var(--f-mono); letter-spacing: 0.04em; font-variant-numeric: tabular-nums; }
+.reloj time { color: var(--osd); text-shadow: 0 0 8px rgba(99, 220, 240, 0.65); }
+.reloj-fantasma { color: rgba(127, 224, 238, 0.07); }
+@keyframes latido { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+/* ===== Escena: pared, cartel del canal, tele y monitores =====
+   La tele manda: --tw es su ancho (hasta el 70 % de la pantalla de escritorio y sin pasarse
+   nunca del alto disponible, para que se vea entera sin bajar) y --t es un píxel de la foto de la tele (1226 × 804). */
+.sala { position: relative; }
+.escena {
+  /* La tele manda: hasta el 70 % del ancho; en pantallas bajas se acepta algo de scroll antes que encogerla */
+  /* Siempre completa al abrir: el alto que deja la cabecera (84 px), el margen de arriba (14 px) y la repisa (38 px) */
+  --tw: clamp(420px, min(70vw, (100svh - 144px) * 1.525), 1300px);
+  position: relative; isolation: isolate; overflow-x: clip;
+  display: grid; grid-template-columns: minmax(0, 1fr) var(--tw) minmax(0, 1fr); align-items: end;
+  padding: 14px 0 38px;
+}
+/* Pared lisa: solo la luz suave de la tele sobre el ciruela */
+.pared { position: absolute; inset: 0 0 38px; z-index: -1; overflow: hidden; pointer-events: none;
+  background: radial-gradient(ellipse 46% 60% at 50% 46%, rgba(155, 133, 190, 0.16), transparent 70%);
 }
 
-/* Grano de película y viñeteado sobre toda la página */
-body::after {
-  content: ''; position: fixed; inset: 0; z-index: 50; pointer-events: none; opacity: 0.2; mix-blend-mode: overlay;
-  background-image:
-    repeating-radial-gradient(circle at 17% 32%, rgba(255, 255, 255, 0.55) 0 0.6px, transparent 0.6px 3px),
-    repeating-radial-gradient(circle at 83% 71%, rgba(0, 0, 0, 0.6) 0 0.6px, transparent 0.6px 4px);
+.lado { position: relative; z-index: 1; align-self: end; min-width: 0; container-type: inline-size; }
+.mesa { position: relative; z-index: 2; }
+.repisa {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 62px; z-index: 0;
+  background:
+    linear-gradient(180deg, #6c3a26 0, #4f2a1b 2px, #3d2015 28px, #1d0f0a 30px, #2a150d 31px, #170b07 100%);
+  box-shadow: inset 0 1px 0 rgba(252, 188, 10, 0.25), 0 18px 30px -12px rgba(0, 0, 0, 0.8);
 }
-body::before {
-  content: ''; position: fixed; inset: 0; z-index: 49; pointer-events: none;
-  background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
-}
-
-:focus-visible { outline: 3px solid var(--neon-cian); outline-offset: 3px; box-shadow: 0 0 14px var(--neon-cian); }
-
-.sala { position: relative; max-width: 1320px; margin: 0 auto; padding: 22px 16px 60px; }
-
-/* Cartel de neón */
-.cabecera { display: flex; flex-direction: column; align-items: center; margin-bottom: 26px; }
-.logo {
-  margin: 0; font-family: var(--font-neon); font-weight: 900; font-size: clamp(2.2rem, 7vw, 4rem); line-height: 1.05; letter-spacing: 0.02em; text-transform: uppercase; color: #fff;
-  text-shadow: 0 0 3px #fff, 0 0 8px var(--neon-rosa), 0 0 18px var(--neon-rosa), 0 0 36px var(--neon-rosa), 0 0 70px var(--neon-rosa);
-  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6));
-}
-.logo span {
-  color: #eaffff; margin-left: 0.12em;
-  text-shadow: 0 0 3px #fff, 0 0 8px var(--neon-cian), 0 0 18px var(--neon-cian), 0 0 36px var(--neon-cian), 0 0 70px var(--neon-cian);
-}
-.eslogan {
-  margin: 4px 0 0; font: 700 0.8rem var(--font-osd); letter-spacing: 0.4em; text-transform: uppercase; color: #fff4fb;
-  text-shadow: 0 0 6px var(--neon-rosa), 0 0 16px var(--neon-rosa);
+.repisa::before { /* veta del laminado */
+  content: ''; position: absolute; inset: 0 0 32px; opacity: 0.35;
+  background: repeating-linear-gradient(178deg, transparent 0 5px, rgba(0, 0, 0, 0.25) 5px 6px, transparent 6px 13px);
 }
 
-/* Hero: el logo y la tele completa caben en la primera pantalla */
-.hero { display: flex; flex-direction: column; justify-content: center; padding: 10px 0 34px; box-sizing: border-box; }
-.hero .cabecera { margin-bottom: 14px; }
-.hero .logo { font-size: clamp(1.8rem, 5vh, 3rem); }
-/* En pantallas anchas el hero ocupa justo la altura de la ventana; en las angostas la tele manda */
-@media (min-width: 900px) { .hero { min-height: 100svh; } }
-
-/* Aparato: tele de los 70 inspirada en el componente "Retro TV" de Framer, hecha solo con CSS:
-   gabinete de metal gris pardo gastado, tubo abombado en un marco cromado y, a la derecha,
-   rejilla de madera y placa de aluminio con pulsadores y dos perillas de dial que funcionan. */
-.aparato { position: relative; display: flex; justify-content: center; }
-/* Sombra de la tele sobre el piso */
-.aparato::after {
-  content: ''; position: absolute; left: 50%; bottom: -30px; width: min(96%, 1000px); height: 46px; transform: translateX(-50%); z-index: -1;
-  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.85), transparent 70%); filter: blur(6px);
+/* Cartel del canal: póster de papel con las portadas reales de lo que suena */
+.lado-izq { justify-self: end; width: min(410px, calc(100% + 60px)); margin-right: -60px; padding: 0 70px 6px 14px; }
+.cartel {
+  position: relative; margin: 0 0 4px; padding: 14px 14px 14px;
+  /* Cada dato en su fila: etiqueta y número arriba, portadas, nombre y pie. Nada se monta encima de nada */
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center;
+  grid-template-areas: "nota numero" "fotos fotos" "nombre nombre" "pie pie";
+  background: var(--marfil); color: var(--ciruela);
+  transform: rotate(-3deg); box-shadow: 6px 10px 0 rgba(0, 0, 0, 0.35), 0 20px 30px -12px rgba(0, 0, 0, 0.6);
+  transition: transform 0.3s cubic-bezier(0.3, 1.4, 0.5, 1);
 }
-/* El ancho sale de la altura de la ventana para que la tele entera se vea sin desplazarse */
-.mueble { position: relative; width: min(100%, 1040px, calc((100svh - 140px) * 1.3)); }
+.cartel:hover { transform: rotate(-1deg) translateY(-4px); }
+.cartel::before, .cartel::after { content: ''; position: absolute; top: -10px; width: 74px; height: 22px; background: rgba(252, 188, 10, 0.55); }
+.cartel::before { left: -10px; transform: rotate(-28deg); }
+.cartel::after { right: -12px; transform: rotate(24deg); background: rgba(99, 184, 204, 0.55); }
+.cartel-numero {
+  grid-area: numero; position: relative; z-index: 3; justify-self: end;
+  font: 400 clamp(2rem, 17cqw, 3.6rem) / 0.85 var(--f-titulo); color: var(--coral); text-shadow: 3px 3px 0 var(--ciruela);
+}
+.cartel-fotos {
+  grid-area: fotos; position: relative; display: grid; gap: 7px;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+.cartel-foto { position: relative; display: block; overflow: hidden; aspect-ratio: 1; background: #111; box-shadow: 0 6px 10px rgba(0, 0, 0, 0.35); }
+.cartel-foto-1 { grid-row: 1 / 3; }
+.cartel-foto-2 { transform: rotate(3deg); }
+.cartel-foto-3 { transform: rotate(-3deg); }
+.cartel-imagen { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.2) brightness(1.05); }
+.cartel-foto-1 .cartel-imagen { filter: grayscale(1) contrast(1.3); }
+/* Fotocopia en lavanda: el color entra por mezcla, la foto sigue siendo la original */
+.cartel-foto-1::after { content: ''; position: absolute; inset: 0; background: var(--lavanda); mix-blend-mode: color; opacity: 0.85; }
+.cartel-foto::before {
+  content: ''; position: absolute; inset: 0; z-index: 1; mix-blend-mode: multiply; opacity: 0.5;
+  background: radial-gradient(circle, rgba(38, 27, 53, 0.55) 0.8px, transparent 1.2px) 0 0 / 4px 4px;
+}
+.cartel-imagen.portada-texto { display: grid; place-items: center; font: 700 0.8rem var(--f-cond); text-transform: uppercase; }
+.cartel-nombre { grid-area: nombre; margin-top: 4px; font: 400 clamp(1.15rem, 10.5cqw, 2.05rem) / 0.92 var(--f-titulo); text-transform: uppercase; letter-spacing: 0.01em; }
+.cartel-nota { grid-area: nota; justify-self: start; position: relative; z-index: 4; margin-left: -18px; padding: 0 8px; white-space: nowrap; font: 400 clamp(0.8rem, 6.4cqw, 1.2rem) var(--f-mano); color: var(--coral); background: var(--marfil); transform: rotate(-7deg); }
+.cartel-pie { grid-area: pie; font: 600 clamp(0.6rem, 4cqw, 0.72rem) / 1.3 var(--f-mono); letter-spacing: 0.04em; text-transform: uppercase; color: #5a4870; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
+/* Torre de casetes tumbados delante del cartel */
+.cintas { position: relative; z-index: 3; display: grid; justify-items: start; margin-top: 0; }
+.cinta {
+  display: block; width: 92%; height: 30px; margin-top: -1px; padding: 5px 10px;
+  background: linear-gradient(180deg, #2b2633 0, #16131b 100%); border-radius: 3px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 3px 4px rgba(0, 0, 0, 0.5);
+}
+.cinta-1 { transform: translateX(10px) rotate(1deg); }
+.cinta-2 { transform: translateX(-4px); width: 96%; }
+.cinta-3 { transform: translateX(6px) rotate(-1deg); }
+.cinta i {
+  display: block; height: 100%; padding: 0 10px; font: 400 clamp(0.72rem, 5.6cqw, 0.92rem) / 20px var(--f-mano); font-style: normal; color: var(--ciruela);
+  background: repeating-linear-gradient(180deg, var(--marfil) 0 6px, #e6bea6 6px 7px); border-radius: 2px;
+}
+.cinta-2 i { background: var(--mostaza); }
+.cinta-3 i { background: var(--turquesa); }
+
+/* Pared de monitores: otros canales en directo, cada uno un botón real */
+.lado-der { justify-self: start; width: min(400px, calc(100% + 50px)); margin-left: -50px; padding: 0 12px 4px 58px; }
+.monitores-titulo {
+  margin: 0 0 10px; display: inline-block; padding: 3px 10px;
+  font: 700 0.86rem / 1.2 var(--f-cond); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ciruela); background: var(--turquesa);
+  transform: rotate(-2deg);
+}
+.monitores { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 10px; }
+.monitores li:nth-child(2) { transform: translateY(14px); }
+.monitores li:nth-child(4) { transform: translateY(10px); }
+.monitor {
+  position: relative; display: block; width: 100%; padding: 8px 8px 20px; border: 0; cursor: pointer; border-radius: 9px;
+  background: linear-gradient(180deg, #e8dccc, #c9b8a4); color: var(--ciruela);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.6), inset 0 -3px 0 rgba(0, 0, 0, 0.18), 0 8px 12px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.monitor:hover { transform: translateY(-3px) rotate(-1deg); }
+.monitor:active { transform: translateY(1px); }
+.monitor-pantalla {
+  position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 12% / 16%; background: #08090b;
+  box-shadow: inset 0 0 0 3px #2d2731, inset 0 0 12px rgba(0, 0, 0, 0.9);
+}
+.monitor-imagen { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(1.15) contrast(1.05) brightness(0.92); }
+.monitor-imagen.portada-texto { display: grid; place-items: center; font: 700 0.7rem var(--f-cond); }
+.monitor-pantalla::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 2px, rgba(0, 0, 0, 0.25) 2px 3px),
+    radial-gradient(ellipse 60% 40% at 30% 20%, rgba(255, 255, 255, 0.2), transparent 70%),
+    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.55));
+}
+.monitor:hover .monitor-imagen { filter: saturate(1.3) brightness(1.08); }
+.monitor-canal { position: absolute; left: 10px; bottom: 3px; font: 600 0.68rem / 1.2 var(--f-mono); letter-spacing: 0.08em; }
+.monitor::after { content: ''; position: absolute; right: 11px; bottom: 7px; width: 6px; height: 6px; border-radius: 50%; background: #5d4f45; }
+body.al-aire .monitor::after { background: var(--vivo); box-shadow: 0 0 6px var(--vivo); }
+/* Laterales estrechos (pantallas de 1100 a 1500 px): todo se compacta sin quitarle sitio a la tele */
+@container (max-width: 200px) {
+  .cartel { padding: 10px 10px 10px; gap: 6px; }
+  .cartel::before, .cartel::after { width: 48px; height: 16px; }
+  .cinta { height: 26px; padding: 4px 8px; }
+  .cinta i { line-height: 18px; padding: 0 6px; }
+  .monitores { gap: 10px 8px; }
+  .monitor { padding: 6px 6px 18px; border-radius: 7px; }
+  .monitor-canal { left: 7px; font-size: 0.6rem; }
+  .monitor::after { right: 8px; bottom: 6px; width: 5px; height: 5px; }
+  .monitores-titulo { font-size: 0.74rem; padding: 3px 7px; }
+}
+.nota-mano {
+  display: inline-block; margin: 26px 0 0 12px; padding: 10px 14px 12px; max-width: 170px;
+  font: 400 1.05rem / 1.15 var(--f-mano); color: var(--ciruela); background: var(--mostaza);
+  transform: rotate(4deg); box-shadow: 4px 6px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* ===== Tele ===== */
 .tele {
-  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 21%; gap: 2.4%; padding: 3% 3% 3.4%; border-radius: 10px 10px 6px 6px;
-  background:
-    repeating-radial-gradient(circle at 17% 23%, rgba(255, 255, 255, 0.07) 0 0.6px, transparent 0.6px 3.1px),
-    repeating-radial-gradient(circle at 73% 61%, rgba(0, 0, 0, 0.16) 0 0.7px, transparent 0.7px 4.3px),
-    repeating-linear-gradient(103deg, transparent 0 46px, rgba(255, 255, 255, 0.05) 46px 47px, transparent 47px 131px),
-    repeating-linear-gradient(-12deg, transparent 0 88px, rgba(0, 0, 0, 0.08) 88px 89px, transparent 89px 203px),
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0 1px, rgba(0, 0, 0, 0.03) 1px 3px),
-    linear-gradient(180deg, #8b867d 0%, #6d685f 22%, #5b564e 64%, #45413b 100%);
-  box-shadow:
-    inset 0 2px 0 rgba(255, 255, 255, 0.4), inset 0 -5px 0 rgba(0, 0, 0, 0.4), inset 4px 0 6px -2px rgba(255, 255, 255, 0.15), inset -4px 0 6px -2px rgba(0, 0, 0, 0.35),
-    0 0 0 1px #24221f, 0 3px 0 #1f1d1a, 0 30px 40px -10px rgba(0, 0, 0, 0.8);
-  transition: box-shadow 0.6s;
+  --t: calc(var(--tw) / 1226);
+  position: relative; width: var(--tw); aspect-ratio: 1226 / 804; margin: 0 auto;
 }
-/* Luz ambiente desde arriba a la izquierda y desgaste en las esquinas */
+/* Sombra de contacto sobre la repisa */
 .tele::before {
-  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 1;
-  background:
-    radial-gradient(ellipse 45% 35% at 12% 4%, rgba(255, 255, 255, 0.18), transparent 70%),
-    radial-gradient(ellipse 20% 30% at 0% 100%, rgba(30, 20, 10, 0.35), transparent 70%),
-    radial-gradient(ellipse 20% 30% at 100% 100%, rgba(30, 20, 10, 0.35), transparent 70%);
+  content: ''; position: absolute; z-index: 0; left: 4%; right: 4%; bottom: calc(-10 * var(--t)); height: calc(26 * var(--t));
+  border-radius: 50%; background: rgba(0, 0, 0, 0.55); filter: blur(10px);
 }
-.tele:has(.luz-encendido.on) {
-  box-shadow:
-    inset 0 2px 0 rgba(255, 255, 255, 0.4), inset 0 -5px 0 rgba(0, 0, 0, 0.4), inset 4px 0 6px -2px rgba(255, 255, 255, 0.15), inset -4px 0 6px -2px rgba(0, 0, 0, 0.35),
-    0 0 0 1px #24221f, 0 3px 0 #1f1d1a, 0 30px 40px -10px rgba(0, 0, 0, 0.8), 0 0 80px rgba(120, 200, 255, 0.18);
+.carcasa {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: url('img/tele.webp') 0 0 / 100% 100% no-repeat;
 }
+/* Collage: la foto recortada con borde de papel y una sombra de trama de imprenta desplazada */
+.carcasa-trama { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.carcasa-trama {
+  transform: translate(calc(16 * var(--t)), calc(18 * var(--t))) rotate(0.6deg);
+  background: radial-gradient(circle, #120b19 0 34%, transparent 38%) 0 0 / calc(7 * var(--t)) calc(7 * var(--t));
+  -webkit-mask: url('img/tele.webp') 0 0 / 100% 100% no-repeat; mask: url('img/tele.webp') 0 0 / 100% 100% no-repeat;
+  opacity: 0.75;
+}
+/* Tira LED detrás de la tele: halo que recorre los colores despacio; con la tele encendida brilla más */
+.led-tira {
+  position: absolute; z-index: -1; left: 6%; right: 6%; top: 8%; bottom: 10%; border-radius: 8%; pointer-events: none;
+  box-shadow: 0 0 calc(50 * var(--t)) calc(40 * var(--t)) rgba(200, 130, 255, 0.75), 0 0 calc(140 * var(--t)) calc(90 * var(--t)) rgba(150, 80, 255, 0.5), 0 0 calc(300 * var(--t)) calc(120 * var(--t)) rgba(110, 60, 255, 0.28);
+  opacity: 0.6; transition: opacity 0.8s;
+  animation: led 14s linear infinite;
+}
+body.al-aire .led-tira { opacity: 1; }
+@keyframes led { from { filter: hue-rotate(0deg); } to { filter: hue-rotate(360deg); } }
+/* Luz del tubo sobre la carcasa y la pared: solo con la tele encendida */
+.resplandor {
+  position: absolute; inset: -12% -8% -6%; z-index: 3; pointer-events: none; mix-blend-mode: screen; opacity: 0; transition: opacity 0.9s;
+  background: radial-gradient(ellipse 40% 46% at 40% 47%, rgba(140, 200, 255, 0.13), transparent 70%);
+}
+body.al-aire .resplandor { opacity: 1; }
 
-/* Marco cromado con reflejos marcados, hundido en el gabinete */
-.marco {
-  position: relative; align-self: center; padding: 3%; border-radius: 30px / 34px;
-  background:
-    linear-gradient(115deg, transparent 0 18%, rgba(255, 255, 255, 0.75) 21%, transparent 26% 58%, rgba(255, 255, 255, 0.5) 61%, transparent 66%),
-    linear-gradient(180deg, #fbfbf9 0%, #c9c8c3 9%, #7d7c77 26%, #e4e3de 45%, #9a9994 62%, #5f5e5a 84%, #b9b8b3 100%);
-  box-shadow:
-    0 0 0 3px #2a2825, 0 0 0 5px rgba(255, 255, 255, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.85),
-    inset 0 3px 2px rgba(255, 255, 255, 0.9), inset 0 -3px 3px rgba(0, 0, 0, 0.5), 0 6px 12px rgba(0, 0, 0, 0.55);
+/* ===== Tubo =====
+   Rectángulo detrás del hueco de la carcasa. Capas, de abajo arriba: pantalla con el
+   reproductor, gráficos de emisión, efecto CRT, cristal y bisel; encima, la carcasa. */
+.tubo {
+  position: absolute; z-index: 1;
+  left: calc(105 * var(--t)); top: calc(90 * var(--t)); width: calc(709 * var(--t)); height: calc(561 * var(--t));
+  background: #060807; overflow: hidden;
 }
-.marco::before {
-  content: ''; position: absolute; inset: 2%; border-radius: 26px / 30px; pointer-events: none;
-  background: linear-gradient(180deg, #4b4a46, #1c1b19); box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.5);
-}
-
-/* Tubo 4:3 con las esquinas muy redondeadas y el cristal abombado */
-.pantalla {
-  position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #0b0d0c; border-radius: 13% / 16%;
-  box-shadow: 0 0 0 3px #0a0a09, 0 0 0 4px rgba(255, 255, 255, 0.08), inset 0 0 70px rgba(0, 0, 0, 0.9), inset 0 0 14px rgba(0, 0, 0, 0.9);
-}
+.pantalla { position: absolute; inset: 0; overflow: hidden; background: #0b0f0d; container-type: inline-size; isolation: isolate; }
 .reproductor-host, .reproductor-host iframe, .reproductor-host > div { width: 100%; height: 100%; border: 0; }
 /* La tele en directo no se pausa ni se adelanta: el video no recibe clics (REQ-14). */
-.reproductor-host { pointer-events: none; filter: saturate(1.15) contrast(1.05); }
-/* El reproductor es más ancho y más alto que la pantalla: el video 16:9 llena la pantalla 4:3 de alto
-   (los lados se recortan, como en una tele de tubo) y la franja donde YouTube muestra el título
-   queda 80 px por encima, fuera del área visible. */
-.pantalla > .reproductor-host { position: absolute; left: -16.667%; width: 133.333%; top: -80px; height: calc(100% + 160px); }
-.banda-titulo { display: none; }
-/* Cristal abombado: reflejo de ventana arriba a la izquierda, brillo curvo y bordes que oscurecen */
-.pantalla::after {
-  content: ''; position: absolute; inset: 0; z-index: 8; pointer-events: none; border-radius: inherit;
-  background:
-    linear-gradient(160deg, rgba(255, 255, 255, 0.13) 0 16%, transparent 16.5% 100%),
-    radial-gradient(ellipse 75% 45% at 35% 8%, rgba(255, 255, 255, 0.12), transparent 70%),
-    radial-gradient(ellipse 110% 100% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.65) 100%);
-}
+/* Imagen de emisión de los 90 en cinta: suave, cálida, muy saturada y con los negros algo lechosos */
+.reproductor-host { pointer-events: none; filter: saturate(1.42) contrast(0.88) brightness(1.07) sepia(0.14) hue-rotate(-5deg) blur(0.7px); }
+/* El video 16:9 llena el tubo de alto (los lados se recortan) y la franja del título de YouTube queda fuera. */
+.pantalla > .reproductor-host { position: absolute; left: -17%; width: 134%; top: -70px; height: calc(100% + 140px); }
 
-/* Panel derecho: rejilla de madera arriba y placa de controles abajo, con moldura cromada */
-.panel-tele {
-  position: relative; z-index: 2; display: grid; grid-template-rows: 1fr auto; gap: 4%; padding: 7% 7% 6%; border-radius: 4px;
-  background: linear-gradient(180deg, #3a2618, #24170e);
-  box-shadow: 0 0 0 2px #aaa9a3, 0 0 0 3px #3a3834, inset 0 0 0 2px #140c06, inset 0 3px 6px rgba(0, 0, 0, 0.7);
-}
-.rejilla-madera {
-  min-height: 40px; border-radius: 2px;
-  background:
-    repeating-linear-gradient(180deg, transparent 0 4px, rgba(0, 0, 0, 0.75) 4px 7px),
-    repeating-linear-gradient(91deg, rgba(255, 220, 170, 0.08) 0 2px, transparent 2px 9px, rgba(0, 0, 0, 0.12) 9px 11px, transparent 11px 23px),
-    linear-gradient(90deg, #4a2f1d, #6b4529 30%, #573822 60%, #6e472b 85%, #4a2f1d);
-  box-shadow: inset 0 0 0 2px #140c06, inset 0 8px 12px rgba(0, 0, 0, 0.65), inset 0 -4px 8px rgba(0, 0, 0, 0.5);
-}
-.placa {
-  display: grid; grid-template-columns: 34% 1fr; gap: 6%; padding: 9% 7%; border-radius: 3px;
-  background:
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.18) 0 1px, rgba(0, 0, 0, 0.05) 1px 2px, transparent 2px 3px),
-    linear-gradient(165deg, #f2f1ec 0%, #d4d2ca 40%, #b9b7ae 75%, #cfcdc5 100%);
-  box-shadow: inset 0 1px 0 #fff, inset 0 -2px 3px rgba(0, 0, 0, 0.3), 0 0 0 2px #140c06, 0 0 0 3px #8d8b84;
-}
-.pulsadores { display: flex; flex-direction: column; justify-content: space-between; gap: 2px; }
-.pulsador {
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer;
-  font: 700 0.5rem var(--font-body); letter-spacing: 0.04em; text-transform: uppercase; color: #2e2d29;
-}
-.pulsador b {
-  width: 20px; height: 20px; border-radius: 50%;
-  background: radial-gradient(circle at 38% 32%, #6a6a66 0, #2a2a28 35%, #070707 75%);
-  box-shadow: 0 0 0 2px #f4f3ee, 0 0 0 3px #8a8982, 0 0 0 4px #d8d7d0, 0 3px 4px rgba(0, 0, 0, 0.6), inset 0 -2px 2px rgba(255, 255, 255, 0.1);
-}
-.pulsador:hover b { background: radial-gradient(circle at 38% 32%, #8a8a86 0, #3a3a37 35%, #111 75%); }
-.pulsador:active b { transform: translateY(1px) scale(0.92); box-shadow: 0 0 0 2px #f4f3ee, 0 0 0 3px #8a8982, 0 0 0 4px #d8d7d0, inset 0 2px 3px rgba(0, 0, 0, 0.8); }
-.pulsador[aria-pressed='true'] b { box-shadow: 0 0 0 2px #f4f3ee, 0 0 0 3px #8a8982, 0 0 0 4px #d8d7d0, 0 0 10px var(--neon-cian); }
-
-.perillas { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 4px; }
-.perilla-nombre { font: 900 0.55rem var(--font-body); letter-spacing: 0.25em; color: #3e3d38; }
-.perilla { --giro: 0deg; position: relative; width: 100%; max-width: 96px; aspect-ratio: 1; container-type: inline-size; }
-/* Aro del dial con los números de canal impresos */
-.dial {
-  position: absolute; inset: 0; border-radius: 50%;
-  background:
-    repeating-conic-gradient(from -1deg, #222 0 2deg, transparent 2deg 30deg),
-    radial-gradient(circle, transparent 0 58%, #f5f4ef 59% 69%, #d9d8d1 70% 72%, transparent 73%);
-  -webkit-mask: radial-gradient(circle, transparent 0 57%, #000 58%); mask: radial-gradient(circle, transparent 0 57%, #000 58%);
-}
-.dial-volumen { background: repeating-conic-gradient(from -135deg, #222 0 1.5deg, transparent 1.5deg 18deg) , radial-gradient(circle, transparent 0 58%, #f5f4ef 59% 69%, transparent 73%); }
-.perilla-canal .dial { -webkit-mask: none; mask: none; background: radial-gradient(circle, transparent 0 58%, #f5f4ef 59% 71%, #cfcdc5 72% 73%, transparent 74%); }
-.dial i {
-  position: absolute; left: 50%; top: 50%; width: 1.4em; margin: -0.6em 0 0 -0.7em; text-align: center; font: 700 0.5rem / 1.2 var(--font-body); font-style: normal; color: #1c1c1a;
-  font-size: clamp(6px, 13cqw, 9px);
-  transform: rotate(calc(var(--n) * 30deg)) translateY(-40cqw) rotate(calc(var(--n) * -30deg));
-}
-.dial-volumen i { font-size: clamp(8px, 16cqw, 12px); font-weight: 900; width: 2.4em; margin-left: -1.2em; }
-.dial-volumen .min { transform: rotate(-135deg) translateY(-40cqw) rotate(135deg); }
-.dial-volumen .max { transform: rotate(135deg) translateY(-40cqw) rotate(-135deg); }
-/* Mando negro con estrías, tapa cromada y aguja blanca; gira con --giro */
-.perilla-cara {
-  position: absolute; inset: 27%; border-radius: 50%; transform: rotate(var(--giro)); transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
-  background:
-    linear-gradient(90deg, transparent 44%, #f4f3ee 44% 56%, transparent 56%) top / 100% 46% no-repeat,
-    radial-gradient(circle, #9a9994 0 18%, #3a3936 19% 24%, transparent 25%),
-    repeating-conic-gradient(#1a1a18 0 6deg, #050505 6deg 12deg),
-    #0c0c0b;
-  box-shadow: 0 0 0 2px #2c2b28, 0 4px 6px rgba(0, 0, 0, 0.6), inset 0 2px 2px rgba(255, 255, 255, 0.25);
-}
-.perilla-volumen .perilla-cara { inset: 28%; }
-.perilla:has(.mitad-mas:active) .perilla-cara { transform: rotate(calc(var(--giro) + 12deg)); }
-.perilla:has(.mitad-menos:active) .perilla-cara { transform: rotate(calc(var(--giro) - 12deg)); }
-/* Cada perilla son dos botones: la mitad izquierda baja y la derecha sube */
-.mitad { position: absolute; top: 0; bottom: 0; width: 50%; padding: 0; border: 0; background: none; cursor: pointer; z-index: 1; }
-.mitad-menos { left: 0; border-radius: 100% 0 0 100% / 50% 0 0 50%; cursor: w-resize; }
-.mitad-mas { right: 0; border-radius: 0 100% 100% 0 / 0 50% 50% 0; cursor: e-resize; }
-.luz-encendido { width: 12px; height: 12px; border-radius: 3px; background: radial-gradient(circle at 35% 30%, #5a1a1a, #1a0505); box-shadow: inset 0 0 2px #000, 0 0 0 1px #77766f; }
-.luz-encendido.on { background: radial-gradient(circle at 35% 30%, #ffd9d0, #ff3b2f); box-shadow: 0 0 10px #ff3b2f, 0 0 0 1px #77766f; }
-
-/* Zócalo de madera con patas y la barra de texto verde */
-.base {
-  position: relative; margin: 0 1.5%; padding: 8px 14px; border-radius: 0 0 6px 6px;
-  background:
-    repeating-linear-gradient(91deg, rgba(255, 220, 170, 0.06) 0 2px, transparent 2px 9px, rgba(0, 0, 0, 0.12) 9px 11px, transparent 11px 23px),
-    linear-gradient(180deg, #4b3021, #2b1a10);
-  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.12), inset 0 -2px 4px rgba(0, 0, 0, 0.6);
-}
-.base::before, .base::after { content: ''; position: absolute; bottom: -12px; width: 7%; height: 12px; border-radius: 0 0 4px 4px; background: linear-gradient(180deg, #2b1a10, #0d0703); }
-.base::before { left: 6%; }
-.base::after { right: 6%; }
-.barra-lcd {
-  margin: 0; height: 28px; padding: 0 14px; display: flex; align-items: center; justify-content: center; border-radius: 3px;
-  font: 14px/1 'Consolas', 'Courier New', monospace; letter-spacing: 0.14em; color: var(--citrico); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  background: #050605; box-shadow: inset 0 3px 8px rgba(0, 0, 0, 1), 0 1px 0 rgba(255, 255, 255, 0.1); text-shadow: 0 0 7px rgba(200, 240, 40, 0.8);
-}
-
+/* Capas del tubo */
 .estatica, .apagada, .sin-programa, .aviso { position: absolute; inset: 0; }
-.estatica { width: 100%; height: 100%; image-rendering: pixelated; z-index: 4; }
-.apagada, .sin-programa {
-  display: grid; place-items: center; text-align: center; padding: 16px; font-family: var(--font-osd); letter-spacing: 0.08em; color: #8e9a91; z-index: 3;
-  background: radial-gradient(ellipse 80% 70% at 45% 40%, #3a413c, #1b201d 55%, #0a0c0b 100%);
+.estatica { width: 100%; height: 100%; image-rendering: pixelated; z-index: 4; opacity: 0.92; }
+.apagada, .sin-programa { display: grid; place-items: center; text-align: center; padding: 10cqw; z-index: 3; }
+/* Tubo apagado: negro profundo, con el reflejo del cuarto en el vidrio */
+.apagada {
+  font: 600 2.8cqw var(--f-mono); letter-spacing: 0.18em; text-transform: uppercase; color: rgba(205, 191, 227, 0.32);
+  background:
+    radial-gradient(ellipse 50% 32% at 30% 20%, rgba(155, 133, 190, 0.09), transparent 70%),
+    radial-gradient(ellipse 85% 75% at 45% 40%, #121216, #08080a 58%, #030304 100%);
 }
-/* Sin señal: barras de colores de carta de ajuste con el aviso encima */
+.apagada p { margin: 0; animation: latido 3s ease-in-out infinite; }
+.pantalla.apagando .apagada p { animation: aparece-tarde 1.6s ease-out both; }
+@keyframes aparece-tarde { 0%, 75% { opacity: 0; } 100% { opacity: 1; } }
 .sin-programa {
-  color: #fff; font: 900 clamp(1rem, 3vw, 1.6rem) var(--font-neon); text-shadow: 0 2px 0 #000, 0 0 10px #000;
+  color: #fff; font: 400 6cqw var(--f-titulo); text-transform: uppercase; text-shadow: 0 2px 0 #000, 0 0 10px #000;
   background:
     linear-gradient(180deg, transparent 0 72%, #111 72% 78%, transparent 78%),
     linear-gradient(90deg, #c0c0c0 0 14.28%, #c0c000 0 28.57%, #00c0c0 0 42.85%, #00c000 0 57.14%, #c000c0 0 71.42%, #c00000 0 85.71%, #0000c0 0);
 }
-.apagada[hidden], .sin-programa[hidden], .aviso[hidden], .osd[hidden], .estatica[hidden], .rotulo[hidden] { display: none; }
-
-.aviso {
-  z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
-  padding: 20px; text-align: center; background: rgba(5, 2, 10, 0.9); color: #fff;
-}
-.aviso p { margin: 0; font-family: var(--font-osd); color: var(--amarillo); }
+.apagada[hidden], .sin-programa[hidden], .aviso[hidden], .osd[hidden], .estatica[hidden], .rotulo[hidden], .pausa[hidden], .centro[hidden] { display: none; }
+.aviso { z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3cqw; padding: 12cqw; text-align: center; background: rgba(12, 6, 20, 0.92); }
+.aviso p { margin: 0; font: 3.4cqw var(--f-mono); color: var(--mostaza); }
 .aviso a[hidden] { display: none; }
 .aviso a {
-  color: #fff; padding: 10px 18px; border-radius: 8px; font-weight: 700; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center;
-  background: linear-gradient(180deg, #ff8cc4, #ff5181); box-shadow: 0 0 16px rgba(255, 92, 168, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  display: inline-flex; align-items: center; min-height: 44px; padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: max(13px, 3.2cqw); text-decoration: none; color: #fff;
+  background: linear-gradient(180deg, #f28a74, var(--coral)); box-shadow: 0 0 16px rgba(236, 97, 70, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.5);
 }
 
-/* OSD verde, como el "CH 02" de las teles de la época */
+/* OSD como el "CH 02" de las teles de la época; dentro de la zona visible del tubo */
 .osd {
-  position: absolute; z-index: 7; top: 22px; right: 28px; left: auto; margin: 0; max-width: 70%; text-align: right; white-space: pre-line;
-  font-family: var(--font-osd); font-weight: 700; font-size: clamp(0.9rem, 2.6vw, 1.6rem); letter-spacing: 0.1em;
-  color: var(--verde-osd); text-shadow: 0 0 8px rgba(0, 240, 255, 0.85), 2px 2px 0 rgba(0, 0, 0, 0.6); pointer-events: none;
+  position: absolute; z-index: 7; top: 9cqw; right: 11cqw; margin: 0; max-width: 50%; text-align: right; overflow-wrap: anywhere; white-space: pre-line; pointer-events: none;
+  font: 600 4.2cqw var(--f-mono); letter-spacing: 0.08em; color: var(--osd); text-shadow: 0 0 8px rgba(127, 224, 238, 0.85), 2px 2px 0 rgba(0, 0, 0, 0.7);
 }
-
-/* Número de canal en el centro: tapa el botón de pausa de YouTube durante unos segundos */
+.pausa {
+  position: absolute; z-index: 7; top: 9cqw; left: 11cqw; margin: 0; pointer-events: none;
+  font: 600 4.2cqw var(--f-mono); letter-spacing: 0.12em; text-transform: uppercase; color: #fff; text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.7), 0 0 10px rgba(255, 255, 255, 0.5);
+  animation: latido 1.2s steps(2) infinite;
+}
+/* Ident de canal: tarjeta ciruela con el número en el centro (tapa el icono que YouTube dibuja al
+   empezar). Va primero y el rótulo entra cuando se ha ido (main.js); si el rótulo está a la vista,
+   el ident se quita. El OSD va arriba a la derecha con ancho limitado: nada se pisa */
 .centro {
-  position: absolute; z-index: 6; left: 50%; top: 50%; width: 210px; height: 210px; margin: -105px 0 0 -105px; pointer-events: none;
-  display: grid; place-items: center; border-radius: 50%;
-  background: radial-gradient(circle, rgba(0, 0, 0, 0.96) 0 34%, rgba(0, 0, 0, 0.7) 52%, transparent 70%);
+  position: absolute; z-index: 6; left: 50%; top: 50%; width: 26cqw; height: 17cqw; margin: -8.5cqw 0 0 -13cqw; pointer-events: none;
+  display: grid; place-items: center; background: var(--ciruela); transform: rotate(-3deg);
+  box-shadow: 0.9cqw 0.9cqw 0 var(--coral), 0 0 0 0.4cqw var(--marfil);
   animation: centro-sale 5.4s ease-out forwards;
 }
-.centro[hidden] { display: none; }
-.centro span { font: 700 clamp(2.2rem, 6vw, 3.6rem) var(--font-osd); letter-spacing: 0.08em; color: var(--verde-osd); text-shadow: 0 0 12px rgba(0, 240, 255, 0.9); }
-@keyframes centro-sale { 0%, 85% { opacity: 1; } 100% { opacity: 0; } }
+.centro::before {
+  content: 'Canal'; position: absolute; left: -1.2cqw; top: -2cqw; padding: 0.4cqw 1.2cqw;
+  font: 600 1.6cqw var(--f-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ciruela); background: var(--mostaza);
+}
+.pantalla.en-av .centro::before { content: 'Entrada'; }
+.centro span { font: 400 11cqw / 1 var(--f-titulo); color: var(--marfil); text-shadow: 0.6cqw 0.6cqw 0 var(--lavanda); }
+.pantalla:has(.pausa:not([hidden])) .centro, .pantalla:has(.rotulo:not([hidden])) .centro { display: none; }
+@keyframes centro-sale { 0% { opacity: 0; transform: rotate(-3deg) translateX(-12%); } 6%, 85% { opacity: 1; transform: rotate(-3deg) translateX(0); } 100% { opacity: 0; } }
 
-/* Rótulo de canal de música (REQ-15): cristal ahumado con tubo de neón */
+/* Rótulo de canal de música (REQ-15): faldón con pestaña mostaza, artista en Anton */
 .rotulo {
-  position: absolute; z-index: 6; left: 22px; right: 22px; bottom: 22px; padding: 10px 20px 12px; display: grid; gap: 2px; color: #fff; border-radius: 10px;
-  background: linear-gradient(180deg, rgba(27, 31, 85, 0.85), rgba(11, 15, 43, 0.92));
-  border: 1px solid rgba(255, 92, 168, 0.6);
-  box-shadow: 0 0 18px rgba(255, 92, 168, 0.65), inset 0 0 22px rgba(255, 92, 168, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-  pointer-events: none; animation: rotulo-entra 0.45s ease-out;
+  position: absolute; z-index: 6; left: 9cqw; bottom: 9cqw; max-width: 64%; padding: 1.6cqw 2.6cqw 1.8cqw 3cqw; display: grid; gap: 0.3cqw; color: #fff;
+  background: var(--ciruela); border-left: 1.2cqw solid var(--coral);
+  box-shadow: 1cqw 1cqw 0 rgba(0, 0, 0, 0.45);
+  pointer-events: none; animation: rotulo-entra 0.45s cubic-bezier(0.2, 1.2, 0.4, 1);
 }
 .rotulo.sin-animacion { animation: none; }
 .rotulo p { margin: 0; }
 .rotulo p[hidden] { display: none; }
-.rotulo-etiqueta { font: 700 0.68rem var(--font-osd); letter-spacing: 0.3em; color: var(--neon-cian); text-shadow: 0 0 8px var(--neon-cian); }
-.rotulo-artista { font: 900 clamp(1.1rem, 3vw, 1.8rem) / 1.1 var(--font-neon); text-transform: uppercase; color: #fff; text-shadow: 0 0 4px #fff, 0 0 12px var(--neon-rosa), 0 0 24px var(--neon-rosa); }
-.rotulo-titulo { font-weight: 700; font-size: clamp(0.9rem, 2.4vw, 1.2rem); text-shadow: 0 1px 3px #000; }
-.rotulo-detalle, .rotulo-nota, .rotulo-sigue { font: 700 clamp(0.66rem, 1.7vw, 0.82rem) var(--font-osd); letter-spacing: 0.05em; color: var(--texto-suave); }
-.rotulo-nota { color: var(--amarillo); }
-@keyframes rotulo-entra { from { transform: translateY(150%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.rotulo-etiqueta { justify-self: start; margin: -3.4cqw 0 0.6cqw -3cqw !important; padding: 0.4cqw 1.4cqw; font: 600 1.7cqw var(--f-mono); letter-spacing: 0.2em; text-transform: uppercase; color: var(--ciruela); background: var(--mostaza); }
+/* Letras gruesas en relieve, como los rótulos de estudio de la época */
+.rotulo-artista {
+  font: 400 5.6cqw / 1 var(--f-titulo); text-transform: uppercase; letter-spacing: 0.02em; color: #e3ece8;
+  text-shadow: 0.18cqw 0.18cqw 0 #8aa3a0, 0.36cqw 0.36cqw 0 #6b8582, 0.54cqw 0.54cqw 0 #506865, 0.72cqw 0.72cqw 0 #384d4b, 0.9cqw 0.9cqw 1cqw rgba(0, 0, 0, 0.75);
+}
+.rotulo-titulo { font: 600 3.2cqw / 1.1 var(--f-cond); color: var(--turquesa); }
+.rotulo-detalle, .rotulo-nota, .rotulo-sigue { font: 400 1.85cqw / 1.35 var(--f-mono); letter-spacing: 0.03em; color: var(--lavanda-clara); }
+.rotulo-nota { color: var(--mostaza); }
+@keyframes rotulo-entra { from { transform: translateX(-110%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
 
-/* Líneas de barrido y viñeteado de la pantalla (REQ-07) */
+/* ===== Efecto de tubo y de cinta: barrido discreto, negros lechosos, viñeta y grano de VHS ===== */
 .crt {
-  position: absolute; inset: 0; z-index: 7; pointer-events: none;
+  position: absolute; inset: 0; z-index: 7; pointer-events: none; overflow: hidden;
   background:
-    repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0) 0, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0.18) 3px),
-    radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.5) 100%);
-  animation: parpadeo 6s infinite;
+    repeating-linear-gradient(180deg, rgba(0, 0, 0, 0) 0 2px, rgba(0, 0, 0, 0.1) 2px 3px),
+    radial-gradient(ellipse 75% 70% at 50% 48%, transparent 55%, rgba(10, 4, 16, 0.45) 100%);
 }
-@keyframes parpadeo { 0%, 100% { opacity: 1; } 50% { opacity: 0.93; } }
+/* Negro lavado de la cinta (solo con la tele encendida) */
+.crt::before {
+  content: ''; position: absolute; inset: 0; opacity: 0; mix-blend-mode: screen; transition: opacity 0.6s;
+  background: linear-gradient(180deg, rgba(70, 48, 80, 0.16), rgba(60, 40, 52, 0.12));
+}
+/* Grano de la cinta: fino y en movimiento, casi no se nota hasta que lo buscas */
+.crt::after {
+  content: ''; position: absolute; inset: -40%; opacity: 0; mix-blend-mode: overlay; transition: opacity 0.6s;
+  background:
+    repeating-radial-gradient(circle at 17% 32%, rgba(255, 255, 255, 0.22) 0 0.6px, transparent 0.6px 2.3px),
+    repeating-radial-gradient(circle at 63% 71%, rgba(0, 0, 0, 0.3) 0 0.6px, transparent 0.6px 2.9px),
+    repeating-radial-gradient(circle at 81% 12%, rgba(255, 255, 255, 0.14) 0 0.5px, transparent 0.5px 3.7px);
+  animation: vhs-grano 0.36s steps(3) infinite;
+}
+body.al-aire .crt::before { opacity: 1; }
+body.al-aire .crt::after { opacity: 0.55; }
+@keyframes vhs-grano { 0% { transform: translate(0, 0); } 33% { transform: translate(-3%, 2%); } 66% { transform: translate(2%, -3%); } 100% { transform: translate(-1%, 1%); } }
+@media (prefers-reduced-motion: reduce) { .crt::after { animation: none; } }
 
-.ayuda-pie { margin: 0 0 6px; font-size: 0.8rem; opacity: 0.8; }
+/* Mosca del canal: el logotipo en blanco, fijo en una esquina como en cualquier cadena */
+.mosca {
+  position: absolute; z-index: 5; right: 8cqw; top: 7.5cqw; width: 15cqw; opacity: 0; pointer-events: none; mix-blend-mode: screen; transition: opacity 0.6s 1.2s;
+  --logo-placa: rgba(255, 255, 255, 0.16); --logo-placa-sombra: transparent; --logo-flechas: rgba(255, 255, 255, 0.85); --logo-sombra: transparent;
+  --logo-texto: rgba(255, 255, 255, 0.9); --logo-contorno: transparent; --logo-tv-fondo: rgba(255, 255, 255, 0.85); --logo-tv: #000; --logo-trazo: transparent; --logo-lema: transparent;
+}
+.mosca svg { display: block; width: 100%; height: auto; overflow: visible; }
+body.al-aire .mosca { opacity: 0.55; }
+.pantalla:has(.osd:not([hidden])) .mosca { opacity: 0; transition-delay: 0s; }
 
-/* Stickers retro pegados a la tele: papel brillante con borde blanco y sombra, un poco torcidos */
-.stickers { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
-.sticker {
-  position: absolute; display: grid; place-items: center; font: 900 0.8rem var(--font-neon); text-transform: uppercase; color: var(--noche);
-  border: 3px solid #fff; box-shadow: 0 3px 6px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+/* Cortinilla de encendido: barras de color de la cadena y el logotipo, menos de dos segundos */
+.cortinilla { position: absolute; inset: 0; z-index: 9; display: none; place-items: center; align-content: center; gap: 2cqw; pointer-events: none; overflow: hidden; background: var(--ciruela); }
+.cortinilla-barras {
+  position: absolute; inset: -20%; transform: rotate(-12deg);
+  background: repeating-linear-gradient(90deg, var(--lavanda) 0 12%, var(--coral) 12% 24%, var(--turquesa) 24% 36%, var(--mostaza) 36% 48%, var(--marfil) 48% 60%);
 }
-.sticker::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(135deg, rgba(255, 255, 255, 0.45), transparent 45%); }
-.sticker-estrella {
-  left: 0.5%; top: 1%; width: 64px; height: 64px; font-size: 1rem; color: #fff; border: 0; transform: rotate(-14deg);
-  background: var(--neon-rosa); clip-path: polygon(50% 0, 61% 33%, 98% 35%, 68% 56%, 79% 91%, 50% 70%, 21% 91%, 32% 56%, 2% 35%, 39% 33%);
-  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.3);
-}
-.sticker-play { right: 25%; top: 2%; padding: 4px 8px; border-radius: 6px; background: var(--amarillo); transform: rotate(9deg); }
-.sticker-cara { left: 1%; bottom: 2%; width: 44px; height: 44px; border-radius: 50%; font-size: 1.9rem; line-height: 1; background: var(--amarillo); transform: rotate(-8deg); }
-.sticker-casete {
-  right: 26%; bottom: 3%; width: 58px; height: 36px; border-radius: 5px; background: linear-gradient(180deg, var(--verdeagua) 0 45%, var(--noche) 45%);
-  display: flex; gap: 10px; justify-content: center; align-items: center; transform: rotate(-10deg);
-}
-.sticker-casete i { width: 12px; height: 12px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 3px var(--noche); margin-top: 10px; }
-.sticker-rad { right: 2%; top: 2%; padding: 3px 7px; border-radius: 50%; background: var(--neon-cian); transform: rotate(14deg); }
-.sticker-rayo {
-  left: 0.3%; top: 42%; width: 52px; height: 62px; border: 0; color: #fff; font-size: 0.7rem; transform: rotate(8deg);
-  background: var(--naranja); clip-path: polygon(55% 0, 20% 55%, 45% 55%, 30% 100%, 85% 38%, 58% 38%, 75% 0);
-}
-.sticker-marca {
-  left: 40%; bottom: 0.6%; padding: 3px 10px 3px 12px; border-radius: 14px 4px 14px 4px; border-width: 2px; font-size: 0.85rem; color: #fff;
-  background: linear-gradient(90deg, var(--neon-violeta), var(--neon-rosa)); transform: rotate(-4deg); display: flex; gap: 4px; align-items: baseline;
-}
-.sticker-marca small { font-size: 0.6rem; color: var(--amarillo); }
-@media (max-width: 640px) { .sticker-rayo, .sticker-casete, .sticker-cara { display: none; } }
+.cortinilla-logo { position: relative; width: 62cqw; height: auto; overflow: visible; filter: drop-shadow(1cqw 1cqw 0 rgba(0, 0, 0, 0.5)); }
+.cortinilla-lema { position: relative; padding: 0.6cqw 2cqw; font: 600 2.4cqw var(--f-mono); letter-spacing: 0.3em; text-transform: uppercase; color: var(--marfil); background: var(--ciruela); }
+.pantalla.encendiendo .cortinilla { display: grid; animation: cortinilla 2.1s steps(1, end) forwards; }
+.pantalla.encendiendo .cortinilla-barras { animation: barras 2.1s linear forwards; }
+.pantalla.encendiendo .cortinilla-logo { animation: logo-entra 2.1s cubic-bezier(0.2, 1.4, 0.4, 1) forwards; }
+@keyframes cortinilla { 0% { opacity: 0; } 18% { opacity: 1; } 92% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+@keyframes barras { from { transform: rotate(-12deg) translateX(-8%); } to { transform: rotate(-12deg) translateX(8%); } }
+@keyframes logo-entra { 0%, 18% { transform: scale(1.6) rotate(-6deg); opacity: 0; } 32% { transform: scale(1) rotate(-2deg); opacity: 1; } 100% { transform: scale(1.04) rotate(-2deg); } }
 
-/* Guía del MENU (REQ-19): pantalla de ayuda con letra de terminal */
-.guia { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 16px; background: rgba(3, 4, 15, 0.78); backdrop-filter: blur(3px); }
-.guia[hidden] { display: none; }
-.guia-caja {
-  position: relative; width: min(640px, 100%); max-height: 88vh; overflow-y: auto; padding: 26px 30px; border-radius: 14px; font-family: var(--font-osd);
-  background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 4px), var(--noche);
-  border: 2px solid var(--neon-cian); box-shadow: 0 0 30px rgba(0, 240, 255, 0.4);
+/* Intro del canal (primer encendido de la visita, 5,6 s al ritmo del jingle de src/ui/intro.js):
+   cinta rebobinando, el logo entra con el primer golpe, late con la música y remata con el final */
+.cortinilla-rew { display: none; }
+.pantalla.intro .cortinilla { display: grid; animation: cortinilla-intro 5.6s steps(1, end) forwards; }
+.pantalla.intro .cortinilla-barras { animation: barras 5.6s linear forwards; }
+.pantalla.intro .cortinilla-logo { animation: logo-intro 5.6s linear forwards; }
+.pantalla.intro .cortinilla-lema { animation: lema-intro 5.6s steps(1, end) forwards; }
+.pantalla.intro .cortinilla-rew {
+  display: flex; position: absolute; inset: 0; z-index: 2; padding: 6cqw 7cqw; align-items: flex-start; justify-content: space-between;
+  font: 600 5.4cqw / 1 var(--f-mono); letter-spacing: 0.08em; color: #f2f2f2; text-shadow: 0.4cqw 0.4cqw 0 #000;
+  background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0 2px, transparent 2px 4px), #05060a;
+  animation: rew-intro 5.6s steps(1, end) forwards;
 }
-.guia-caja h2 { margin: 0 0 6px; font: 900 1.7rem var(--font-neon); letter-spacing: 0.08em; text-transform: uppercase; color: var(--neon-cian); text-shadow: 0 0 10px var(--neon-cian); }
-.guia-intro { margin: 0 0 18px; color: var(--amarillo); }
-.guia-cerrar { position: absolute; top: 12px; right: 12px; min-width: 44px; min-height: 44px; border-radius: 8px; border: 2px solid var(--neon-cian); background: transparent; color: var(--neon-cian); font-size: 1.1rem; cursor: pointer; }
-.teclas { margin: 0; display: grid; gap: 10px; }
-.teclas div { display: grid; grid-template-columns: 150px 1fr; gap: 12px; align-items: center; }
-.teclas dt { color: var(--amarillo); font-weight: 700; }
-.teclas dd { margin: 0; color: #fff; }
-kbd { display: inline-block; min-width: 28px; padding: 2px 6px; text-align: center; border: 2px solid var(--amarillo); border-radius: 5px; color: var(--amarillo); font: 700 0.9rem var(--font-osd); }
+.pantalla.intro .cortinilla-rew::after { content: ''; position: absolute; left: 0; right: 0; top: 62%; height: 7%; background: rgba(255, 255, 255, 0.14); filter: blur(2px); animation: rew-franja 0.22s linear infinite; }
+@keyframes cortinilla-intro { 0% { opacity: 1; } 97% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+@keyframes rew-intro { 0% { visibility: visible; } 15% { visibility: hidden; } 100% { visibility: hidden; } }
+@keyframes rew-franja { from { transform: translateY(-260%); } to { transform: translateY(260%); } }
+@keyframes logo-intro {
+  0%, 16% { transform: scale(1.8) rotate(-8deg); opacity: 0; }
+  19% { transform: scale(0.94) rotate(-2deg); opacity: 1; }
+  22% { transform: scale(1) rotate(-2deg); }
+  /* late en los golpes de caja del jingle */
+  32% { transform: scale(1.05) rotate(-2deg); } 35% { transform: scale(1) rotate(-2deg); }
+  49% { transform: scale(1.05) rotate(-2deg); } 52% { transform: scale(1) rotate(-2deg); }
+  66% { transform: scale(1.05) rotate(-2deg); } 69% { transform: scale(1) rotate(-2deg); }
+  85% { transform: scale(1) rotate(-2deg); } 87% { transform: scale(1.14) rotate(1deg); } 91%, 100% { transform: scale(1.06) rotate(-1deg); opacity: 1; }
+}
+@keyframes lema-intro { 0% { visibility: hidden; } 52% { visibility: visible; } 100% { visibility: visible; } }
 
-/* Discoteca (REQ-21): estante con casetes, CDs y VHS con su portada original */
-.discoteca {
-  margin-top: 56px; padding: 22px; border-radius: 16px;
-  background: linear-gradient(180deg, rgba(27, 31, 85, 0.75), rgba(11, 15, 43, 0.9)); border: 1px solid rgba(255, 184, 107, 0.5);
-  box-shadow: 0 0 26px rgba(255, 184, 107, 0.22), 0 20px 40px rgba(0, 0, 0, 0.6);
+/* Entrada AV: al meter una cinta o un disco, la pantalla azul del vídeo antes de que empiece */
+.pantalla-av { position: absolute; inset: 0; z-index: 8; display: none; pointer-events: none; padding: 6cqw 7cqw; align-content: space-between;
+  font: 600 5.4cqw / 1.1 var(--f-mono); letter-spacing: 0.08em; color: #f4f4f4; text-shadow: 0.4cqw 0.4cqw 0 rgba(0, 0, 0, 0.5); background: #1c3fc4; }
+.pantalla-av span { justify-self: end; }
+.pantalla.cambio-av .pantalla-av { display: grid; animation: pantalla-av 1.4s steps(1, end) forwards; }
+@keyframes pantalla-av { 0% { visibility: visible; } 100% { visibility: hidden; } }
+
+/* Bisel: el canto interior de la carcasa que se hunde hacia el tubo */
+.bisel { position: absolute; inset: 0; z-index: 10; pointer-events: none; border-radius: 9% / 12%; box-shadow: inset 0 0 0 calc(2 * var(--t)) rgba(0, 0, 0, 0.85), inset 0 calc(6 * var(--t)) calc(16 * var(--t)) rgba(0, 0, 0, 0.7), inset 0 calc(-3 * var(--t)) calc(8 * var(--t)) rgba(255, 255, 255, 0.06); }
+
+/* Cristal convexo: reflejo de la ventana del cuarto, brillo curvo y bordes que se hunden hacia la carcasa */
+.cristal {
+  position: absolute; inset: 0; z-index: 8; pointer-events: none;
+  background:
+    radial-gradient(ellipse 34% 16% at 30% 14%, rgba(255, 255, 255, 0.16), transparent 70%),
+    linear-gradient(162deg, rgba(220, 210, 255, 0.07) 0 22%, transparent 22.5% 100%),
+    radial-gradient(ellipse 22% 40% at 88% 70%, rgba(255, 255, 255, 0.05), transparent 70%),
+    radial-gradient(ellipse 58% 60% at 50% 49%, transparent 68%, rgba(0, 0, 0, 0.32) 88%, rgba(0, 0, 0, 0.7) 100%);
+  box-shadow: inset 0 0 3cqw 0.8cqw rgba(0, 0, 0, 0.45);
 }
-.discoteca h2 { margin: 0; font: 900 1.6rem var(--font-neon); text-transform: uppercase; color: #fff; text-shadow: 0 0 3px #fff, 0 0 12px var(--naranja), 0 0 24px var(--naranja); }
-.discoteca-intro { margin: 4px 0 14px; color: var(--texto-suave); }
-.pestanas { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.cristal::after { content: ''; position: absolute; left: 15%; top: 10%; width: 14%; height: 4%; border-radius: 50%; background: rgba(255, 255, 255, 0.10); filter: blur(3px); transform: rotate(-8deg); }
+
+/* Encendido: línea blanca que se abre. Apagado: la imagen se comprime en una línea, queda un punto
+   luminoso que se apaga despacio y la pantalla vuelve a negro. */
+.pantalla::before { content: ''; position: absolute; inset: 0; z-index: 11; pointer-events: none; background: #f4f8ff; opacity: 0; }
+.pantalla.encendiendo::before { animation: tubo-enciende 0.85s ease-out; }
+.pantalla.apagando::before { animation: tubo-apaga 1.1s ease-in forwards; }
+.pantalla.encendiendo > .reproductor-host { animation: imagen-enciende 1s ease-out; }
+@keyframes tubo-enciende {
+  0% { opacity: 1; transform: scale(0.2, 0.004); }
+  30% { opacity: 1; transform: scale(1, 0.008); }
+  55% { opacity: 0.85; transform: scale(1, 1); }
+  100% { opacity: 0; transform: scale(1, 1); }
+}
+@keyframes tubo-apaga {
+  0% { opacity: 0; transform: scale(1, 1); }
+  15% { opacity: 0.9; transform: scale(1, 1); }
+  40% { opacity: 1; transform: scale(1, 0.008); }
+  55% { opacity: 1; transform: scale(0.02, 0.02); border-radius: 50%; box-shadow: 0 0 30px 12px #e6f2ff; }
+  85% { opacity: 0.8; transform: scale(0.012, 0.016); border-radius: 50%; box-shadow: 0 0 20px 6px #b8d4ff; }
+  100% { opacity: 0; transform: scale(0, 0); border-radius: 50%; }
+}
+@keyframes imagen-enciende { 0% { filter: brightness(2.4) blur(3px) saturate(0.3); } 100% { filter: saturate(1.08) contrast(1.05) blur(0.25px); } }
+/* Cambio de canal: la imagen salta y se desenfoca como cuando se pierde el sincronismo vertical */
+.pantalla.cambiando > .reproductor-host { animation: salto-vertical 0.5s steps(5); }
+@keyframes salto-vertical {
+  0% { transform: translateY(-14%); filter: blur(2px) brightness(1.5); }
+  40% { transform: translateY(9%) skewX(4deg); }
+  70% { transform: translateY(-3%); filter: blur(1px); }
+  100% { transform: translateY(0); filter: none; }
+}
+.pantalla.sintonizando > .reproductor-host { filter: blur(3px) brightness(0.7) saturate(0.4); }
+.pantalla.sintonizando .estatica { opacity: 0.8; }
+
+/* ===== Panel de controles =====
+   Ocupa la cara del panel de la carcasa. Dentro, --p es 1 px de la carcasa original y cada
+   pieza se coloca con sus coordenadas locales. */
+.panel-tele {
+  --p: calc(var(--t) * 0.92);
+  position: absolute; z-index: 4;
+  left: calc(866 * var(--t)); top: calc(129 * var(--t)); width: calc(168 * var(--p)); height: calc(536 * var(--p));
+}
+.panel-tele > * { position: absolute; }
+
+/* Serigrafía: tinta oscura impresa sobre el plástico, algo gastada */
+.serigrafia {
+  display: block; text-align: center; white-space: nowrap; pointer-events: none;
+  font: 700 calc(13.5 * var(--p)) / 1 var(--f-cond); font-stretch: condensed; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--tinta-panel); opacity: 0.88; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+/* POWER: piloto rojo encapsulado; la placa "POWER" es la de la carcasa */
+.boton-power {
+  left: calc(11 * var(--p)); top: calc(10 * var(--p)); width: calc(124 * var(--p)); height: calc(34 * var(--p));
+  padding: 0; border: 0; background: none; cursor: pointer; border-radius: calc(17 * var(--p)); -webkit-tap-highlight-color: transparent;
+}
+.boton-power:hover { background: rgba(255, 255, 255, 0.06); }
+.power-placa {
+  position: absolute; left: calc(42 * var(--p)); top: calc(4 * var(--p)); height: calc(26 * var(--p)); padding: 0 calc(12 * var(--p));
+  display: grid; place-items: center; border-radius: calc(13 * var(--p)); pointer-events: none; /* el clic pasa al botón POWER de debajo */
+  font: 700 calc(15 * var(--p)) / 1 var(--f-cond); letter-spacing: 0.12em; text-transform: uppercase; color: #eef1f2;
+  background: linear-gradient(180deg, #3a3f45, #1c1f23); box-shadow: inset 0 calc(1 * var(--p)) 0 rgba(255, 255, 255, 0.25), 0 calc(1.5 * var(--p)) calc(2 * var(--p)) rgba(0, 0, 0, 0.45);
+}
+.luz-encendido {
+  position: absolute; left: calc(1 * var(--p)); top: calc(1 * var(--p)); width: calc(32 * var(--p)); height: calc(32 * var(--p)); border-radius: 50%;
+  /* bisel cromado + cúpula de vidrio rojo apagada */
+  background:
+    radial-gradient(circle at 38% 30%, rgba(255, 220, 210, 0.45) 0 10%, transparent 24%),
+    radial-gradient(circle at 50% 55%, #5a1712 0 46%, #2a0805 64%, transparent 66%),
+    radial-gradient(circle, transparent 0 64%, #e4e1e6 66%, #7d7882 78%, #3c3940 86%, transparent 88%);
+  box-shadow: 0 calc(2 * var(--p)) calc(3 * var(--p)) rgba(10, 30, 35, 0.45);
+  transition: background 0.18s, box-shadow 0.18s, transform 0.08s;
+}
+.luz-encendido.on {
+  background:
+    radial-gradient(circle at 38% 30%, #fff 0 9%, rgba(255, 230, 220, 0.6) 16%, transparent 26%),
+    radial-gradient(circle at 50% 55%, #ff5a40 0 26%, #e42612 46%, #8f0f06 64%, transparent 66%),
+    radial-gradient(circle, transparent 0 64%, #e4e1e6 66%, #7d7882 78%, #3c3940 86%, transparent 88%);
+  box-shadow: 0 0 calc(10 * var(--p)) calc(2 * var(--p)) rgba(255, 60, 40, 0.65), 0 0 calc(26 * var(--p)) rgba(236, 97, 70, 0.55), 0 calc(2 * var(--p)) calc(3 * var(--p)) rgba(10, 30, 35, 0.45);
+}
+.boton-power:active .luz-encendido { transform: scale(0.94); }
+
+.control { left: 0; width: 100%; }
+.control > * { position: absolute; }
+.control .serigrafia { left: 0; right: 0; }
+
+/* Esfera impresa alrededor de cada perilla */
+.esfera { width: calc(160 * var(--p)); height: calc(160 * var(--p)); overflow: visible; pointer-events: none; }
+.esfera-marcas line { stroke: var(--tinta-panel); stroke-width: 2.2; stroke-linecap: round; opacity: 0.8; }
+.esfera-numeros text { font: 700 13px var(--f-cond); font-stretch: condensed; fill: var(--tinta-panel); text-anchor: middle; dominant-baseline: central; opacity: 0.85; }
+
+.control-canal { top: calc(56 * var(--p)); height: calc(162 * var(--p)); }
+.control-canal .serigrafia { top: 0; }
+.control-canal .esfera { left: calc(2 * var(--p)); top: calc(8 * var(--p)); }
+.control-vol { top: calc(212 * var(--p)); height: calc(148 * var(--p)); }
+.control-vol .serigrafia { top: 0; }
+.control-vol .esfera { left: calc(2 * var(--p)); top: calc(-6 * var(--p)); }
+
+/* Perilla grande: falda de baquelita estriada (gira), tapa de aluminio torneado (fija, con su
+   brillo) y aleta cromada que marca la posición. */
+.perilla { --giro: 0deg; width: calc(92 * var(--p)); height: calc(92 * var(--p)); border-radius: 50%; touch-action: none; }
+.control-canal .perilla { left: calc(36 * var(--p)); top: calc(42 * var(--p)); }
+.control-vol .perilla { left: calc(36 * var(--p)); top: calc(28 * var(--p)); }
+.perilla > span { position: absolute; inset: 0; border-radius: 50%; pointer-events: none; }
+.perilla-falda {
+  background: radial-gradient(circle at 46% 38%, #3b3a41 0, #1d1c21 45%, #0b0a0d 70%);
+  box-shadow:
+    0 calc(7 * var(--p)) calc(9 * var(--p)) rgba(8, 28, 32, 0.5), 0 calc(2 * var(--p)) calc(2 * var(--p)) rgba(0, 0, 0, 0.55),
+    0 0 0 calc(1.5 * var(--p)) rgba(0, 0, 0, 0.55), inset 0 calc(1.5 * var(--p)) calc(1.5 * var(--p)) rgba(255, 255, 255, 0.16);
+}
+/* Tapa de aluminio torneado: el brillo cónico no gira con la perilla (la luz viene de arriba a la izquierda) */
+.perilla-falda::after {
+  content: ''; position: absolute; inset: 15%; border-radius: 50%;
+  background:
+    radial-gradient(circle, transparent 60%, rgba(0, 0, 0, 0.25) 100%),
+    conic-gradient(from 200deg, #8e9096, #f1f2f4 12%, #a4a6ab 24%, #65676c 38%, #c9cacd 52%, #f6f6f7 62%, #9a9ca1 76%, #5c5e63 88%, #8e9096);
+  box-shadow: 0 0 0 calc(1.2 * var(--p)) #0a0a0c, inset 0 calc(-2 * var(--p)) calc(3 * var(--p)) rgba(0, 0, 0, 0.35), inset 0 calc(1.5 * var(--p)) calc(1 * var(--p)) rgba(255, 255, 255, 0.5);
+}
+.perilla-cara {
+  transform: rotate(var(--giro)); transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
+  /* estrías del canto de la falda */
+  background: repeating-conic-gradient(rgba(255, 255, 255, 0.07) 0 3deg, rgba(0, 0, 0, 0.25) 3deg 6deg);
+  -webkit-mask: radial-gradient(circle, transparent 0 66%, #000 67% 98%, transparent 99%); mask: radial-gradient(circle, transparent 0 66%, #000 67% 98%, transparent 99%);
+}
+/* La máscara de la cara no debe cortar la aleta: va en un pseudo de la propia cara */
+.perilla-cara { -webkit-mask: none; mask: none; background: none; }
+.perilla-cara::before {
+  content: ''; position: absolute; inset: 0; border-radius: 50%;
+  background: repeating-conic-gradient(rgba(255, 255, 255, 0.08) 0 3deg, rgba(0, 0, 0, 0.3) 3deg 6deg);
+  -webkit-mask: radial-gradient(circle, transparent 0 67%, #000 68% 97%, transparent 98%); mask: radial-gradient(circle, transparent 0 67%, #000 68% 97%, transparent 98%);
+}
+.aleta {
+  position: absolute; left: 43.5%; width: 13%; top: 13%; height: 74%; border-radius: calc(6 * var(--p));
+  background: linear-gradient(90deg, #6f7176 0%, #d9dade 30%, #ffffff 46%, #b9babf 62%, #77797e 100%);
+  box-shadow: calc(2 * var(--p)) calc(3 * var(--p)) calc(3 * var(--p)) rgba(0, 0, 0, 0.55), inset 0 calc(1 * var(--p)) 0 rgba(255, 255, 255, 0.7);
+}
+/* Indicador coral en la punta de la aleta */
+.aleta::before { content: ''; position: absolute; left: 22%; right: 22%; top: 5%; height: 15%; border-radius: 2px; background: var(--coral); box-shadow: 0 0 2px rgba(0, 0, 0, 0.4); }
+.perilla-brillo { background: radial-gradient(ellipse 50% 32% at 36% 22%, rgba(255, 255, 255, 0.22), transparent 70%); mix-blend-mode: screen; }
+.perilla.arrastrando .perilla-cara { transition-duration: 0.12s; }
+.perilla:has(.mitad-mas:active) .perilla-cara { transform: rotate(calc(var(--giro) + 10deg)); }
+.perilla:has(.mitad-menos:active) .perilla-cara { transform: rotate(calc(var(--giro) - 10deg)); }
+.mitad { position: absolute; top: 0; bottom: 0; width: 50%; padding: 0; border: 0; background: none; cursor: pointer; z-index: 2; -webkit-tap-highlight-color: transparent; }
+.mitad-menos { left: 0; border-radius: 100% 0 0 100% / 50% 0 0 50%; cursor: w-resize; }
+.mitad-mas { right: 0; border-radius: 0 100% 100% 0 / 0 50% 50% 0; cursor: e-resize; }
+.mitad:focus-visible { outline-offset: -2px; }
+.gira-mas, .gira-menos { animation: tope 0.18s ease-out; }
+@keyframes tope { 50% { filter: brightness(1.12); } }
+
+/* Teclas tipo piano: marfil con espesor, bajo la rejilla del altavoz */
+.teclado { left: calc(8 * var(--p)); top: calc(394 * var(--p)); width: calc(152 * var(--p)); display: grid; grid-template-columns: repeat(5, 1fr); gap: calc(4 * var(--p)); }
+.pulsador {
+  position: relative; display: flex; flex-direction: column; align-items: stretch; gap: calc(3 * var(--p));
+  padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  font: 700 max(8px, calc(9.5 * var(--p))) / 1 var(--f-cond); font-stretch: condensed; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tinta-panel);
+}
+.pulsador span { text-align: center; opacity: 0.85; }
+.pulsador b {
+  display: block; height: calc(20 * var(--p)); border-radius: calc(3 * var(--p)) calc(3 * var(--p)) calc(4 * var(--p)) calc(4 * var(--p));
+  background: linear-gradient(180deg, #fff6ee 0%, var(--marfil) 55%, #d4a88f 100%);
+  box-shadow: 0 calc(3 * var(--p)) 0 #9c735e, 0 calc(4 * var(--p)) calc(4 * var(--p)) rgba(10, 40, 48, 0.4), inset 0 calc(1 * var(--p)) 0 #fff;
+  transition: transform 0.08s, box-shadow 0.08s, filter 0.15s;
+}
+/* Zona táctil más grande que la tecla visible */
+.pulsador::after { content: ''; position: absolute; inset: calc(-6 * var(--p)) calc(-2 * var(--p)); }
+.pulsador:hover b { filter: brightness(1.05); }
+.pulsador:active b { transform: translateY(calc(2.5 * var(--p))); box-shadow: 0 calc(0.5 * var(--p)) 0 #9c735e, 0 calc(1 * var(--p)) calc(1 * var(--p)) rgba(0, 0, 0, 0.3); }
+.pulsador[aria-pressed='true'] b { transform: translateY(calc(2 * var(--p))); box-shadow: 0 calc(1 * var(--p)) 0 #9c735e, inset 0 0 0 calc(1.5 * var(--p)) var(--mostaza), 0 0 calc(8 * var(--p)) rgba(252, 188, 10, 0.7); }
+
+/* Perillas pequeñas marfil: PLAY (pulsador con enganche) y SINTONÍA (ruleta) */
+.control-play, .control-sintonia { top: calc(442 * var(--p)); width: calc(70 * var(--p)); height: calc(92 * var(--p)); }
+.control-play { left: calc(12 * var(--p)); }
+.control-sintonia { left: calc(88 * var(--p)); }
+.control-play .serigrafia, .control-sintonia .serigrafia { top: 0; font-size: calc(11 * var(--p)); letter-spacing: 0.08em; }
+.perilla-chica {
+  --sintonia: 1; left: calc(15 * var(--p)); top: calc(18 * var(--p)); width: calc(40 * var(--p)); height: calc(40 * var(--p));
+  padding: 0; border: 0; border-radius: 50%; cursor: pointer; touch-action: none; -webkit-tap-highlight-color: transparent;
+  background: radial-gradient(circle at 46% 38%, #3b3a41 0, #19181d 55%, #0b0a0d 72%);
+  box-shadow: 0 calc(4 * var(--p)) calc(6 * var(--p)) rgba(8, 28, 32, 0.5), 0 0 0 calc(1.2 * var(--p)) rgba(0, 0, 0, 0.5), inset 0 calc(1 * var(--p)) calc(1 * var(--p)) rgba(255, 255, 255, 0.15);
+}
+.perilla-chica-cara {
+  position: absolute; inset: 14%; border-radius: 50%;
+  background:
+    radial-gradient(circle at 36% 28%, rgba(255, 255, 255, 0.85) 0 8%, transparent 30%),
+    radial-gradient(circle at 50% 45%, #fbf1e3 0, #ecd2b8 48%, #c79f7f 80%, #9e7a5f 100%);
+  box-shadow: inset 0 calc(-2 * var(--p)) calc(2 * var(--p)) rgba(80, 50, 30, 0.35), 0 calc(1 * var(--p)) calc(1 * var(--p)) rgba(0, 0, 0, 0.4);
+  transition: transform 0.3s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+/* Línea indicadora grabada en la tapa */
+.perilla-chica-cara::after { content: ''; position: absolute; left: 46%; width: 8%; top: 8%; height: 30%; border-radius: 2px; background: #2c2420; }
+.ruleta .perilla-chica-cara { transform: rotate(calc(var(--sintonia) * 30deg)); }
+.ruleta.arrastrando .perilla-chica-cara { transition-duration: 0.08s; }
+.pulsador-play .perilla-chica-cara::after { left: 38%; top: 30%; width: 28%; height: 40%; border-radius: 0; background: #2c2420; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.pulsador-play[aria-pressed='true'] .perilla-chica-cara { transform: scale(0.9); box-shadow: inset 0 calc(2 * var(--p)) calc(3 * var(--p)) rgba(80, 50, 30, 0.45); }
+.pulsador-play[aria-pressed='true'] .perilla-chica-cara::after { clip-path: polygon(0 0, 35% 0, 35% 100%, 0 100%, 0 0, 65% 0, 100% 0, 100% 100%, 65% 100%, 65% 0); }
+.pulsador-play:active .perilla-chica-cara { transform: scale(0.88); }
+.pulsador-play.bloqueado { cursor: not-allowed; }
+.pulsador-play.bloqueado .perilla-chica-cara { filter: saturate(0.6) brightness(0.92); }
+.control .serigrafia-baja { top: calc(64 * var(--p)); font-size: calc(10 * var(--p)) !important; letter-spacing: 0.04em; }
+/* Ventanilla de la banda: el canal sintonizado en un visor oscuro */
+.banda {
+  left: calc(10 * var(--p)); top: calc(62 * var(--p)); width: calc(50 * var(--p)); height: calc(17 * var(--p));
+  display: grid; place-items: center; border-radius: calc(3 * var(--p));
+  background: #071012; box-shadow: inset 0 calc(2 * var(--p)) calc(3 * var(--p)) #000, 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.banda b { font: 700 calc(10.5 * var(--p)) / 1 var(--f-mono); letter-spacing: 0.04em; color: #3f5a5e; white-space: nowrap; }
+body.al-aire .banda b { color: var(--osd); text-shadow: 0 0 5px rgba(127, 224, 238, 0.8); }
+
+
+/* ===== Las tres secciones de la portada =====
+   Papel recortado de tres colores, de anchos y alturas distintos y un poco girados: Discoteca es
+   una revista musical, Programación una guía de TV impresa y Videoteca el mostrador de un videoclub. */
+.modulos {
+  position: relative; z-index: 3; max-width: 1680px; margin: -6px auto 0; padding: 0 28px;
+  display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr) minmax(0, 0.96fr); gap: 20px; align-items: start;
+}
+.modulo {
+  --tinta-modulo: var(--ciruela);
+  position: relative; min-width: 0; padding: 22px 22px 20px; color: var(--tinta-modulo);
+  display: flex; flex-direction: column; gap: 12px;
+  filter: drop-shadow(6px 8px 0 rgba(0, 0, 0, 0.35));
+}
+.modulo::before { /* el papel: color plano, trama y borde rasgado */
+  content: ''; position: absolute; inset: 0; z-index: -1; background: var(--papel);
+  clip-path: polygon(0.0% 0.00px, 3.6% 8.29px, 7.1% 2.60px, 10.7% 1.89px, 14.3% 6.56px, 17.9% 4.79px, 21.4% 2.96px, 25.0% 6.77px, 28.6% 6.80px, 32.1% 4.89px, 35.7% 6.16px, 39.3% 5.72px, 42.9% 7.35px, 46.4% 2.18px, 50.0% 3.37px, 53.6% 6.37px, 57.1% 6.28px, 60.7% 0.48px, 64.3% 6.16px, 67.9% 4.21px, 71.4% 8.30px, 75.0% 7.27px, 78.6% 1.11px, 82.1% 4.62px, 85.7% 8.31px, 89.3% 6.20px, 92.9% 5.79px, 96.4% 5.20px, 100.0% 8.21px, 100.0% calc(100% - 8.18px), 96.4% calc(100% - 3.35px), 92.9% calc(100% - 3.02px), 89.3% calc(100% - 7.53px), 85.7% calc(100% - 2.99px), 82.1% calc(100% - 1.37px), 78.6% calc(100% - 2.68px), 75.0% calc(100% - 3.86px), 71.4% calc(100% - 2.65px), 67.9% calc(100% - 8.44px), 64.3% calc(100% - 5.02px), 60.7% calc(100% - 6.56px), 57.1% calc(100% - 7.90px), 53.6% calc(100% - 0.53px), 50.0% calc(100% - 2.46px), 46.4% calc(100% - 5.05px), 42.9% calc(100% - 4.58px), 39.3% calc(100% - 3.79px), 35.7% calc(100% - 1.74px), 32.1% calc(100% - 8.18px), 28.6% calc(100% - 0.49px), 25.0% calc(100% - 3.29px), 21.4% calc(100% - 3.10px), 17.9% calc(100% - 5.98px), 14.3% calc(100% - 8.32px), 10.7% calc(100% - 4.63px), 7.1% calc(100% - 1.49px), 3.6% calc(100% - 3.65px), 0.0% calc(100% - 2.55px));
+}
+.modulo-disco { --papel: radial-gradient(circle, rgba(38, 27, 53, 0.16) 1.1px, transparent 1.6px) 0 0 / 6px 6px, var(--lavanda); transform: rotate(-0.7deg); min-height: 268px; }
+.modulo-guia { --papel: linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 40%), var(--coral); transform: rotate(0.5deg) translateY(-16px); min-height: 290px; }
+.modulo-video { --papel: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.07) 0 10px, transparent 10px 20px), var(--turquesa); transform: rotate(-0.4deg); min-height: 268px; }
+.modulo-guia::before { clip-path: polygon(0.0% 2.92px, 4.2% 3.39px, 8.3% 2.66px, 12.5% 4.25px, 16.7% 4.91px, 20.8% 1.87px, 25.0% 7.25px, 29.2% 3.66px, 33.3% 6.90px, 37.5% 5.08px, 41.7% 5.07px, 45.8% 4.13px, 50.0% 4.04px, 54.2% 5.51px, 58.3% 7.52px, 62.5% 3.17px, 66.7% 5.67px, 70.8% 2.01px, 75.0% 4.69px, 79.2% 2.80px, 83.3% 2.64px, 87.5% 3.13px, 91.7% 6.36px, 95.8% 7.02px, 100.0% 0.89px, 100.0% calc(100% - 6.55px), 95.8% calc(100% - 0.62px), 91.7% calc(100% - 3.25px), 87.5% calc(100% - 1.23px), 83.3% calc(100% - 0.62px), 79.2% calc(100% - 7.97px), 75.0% calc(100% - 1.76px), 70.8% calc(100% - 5.06px), 66.7% calc(100% - 1.15px), 62.5% calc(100% - 3.66px), 58.3% calc(100% - 4.74px), 54.2% calc(100% - 1.10px), 50.0% calc(100% - 7.37px), 45.8% calc(100% - 7.08px), 41.7% calc(100% - 7.12px), 37.5% calc(100% - 7.08px), 33.3% calc(100% - 7.26px), 29.2% calc(100% - 6.09px), 25.0% calc(100% - 2.20px), 20.8% calc(100% - 0.08px), 16.7% calc(100% - 1.99px), 12.5% calc(100% - 0.61px), 8.3% calc(100% - 0.01px), 4.2% calc(100% - 4.93px), 0.0% calc(100% - 1.85px)); }
+.modulo-video::before { clip-path: polygon(0.0% 7.41px, 3.3% 4.89px, 6.7% 6.88px, 10.0% 2.38px, 13.3% 8.82px, 16.7% 2.35px, 20.0% 3.74px, 23.3% 8.94px, 26.7% 1.18px, 30.0% 4.89px, 33.3% 0.03px, 36.7% 9.13px, 40.0% 6.37px, 43.3% 9.22px, 46.7% 0.21px, 50.0% 9.00px, 53.3% 1.88px, 56.7% 9.69px, 60.0% 5.65px, 63.3% 6.79px, 66.7% 2.66px, 70.0% 2.23px, 73.3% 2.09px, 76.7% 5.64px, 80.0% 0.52px, 83.3% 7.69px, 86.7% 7.01px, 90.0% 7.14px, 93.3% 4.98px, 96.7% 0.33px, 100.0% 1.10px, 100.0% calc(100% - 9.19px), 96.7% calc(100% - 1.31px), 93.3% calc(100% - 6.88px), 90.0% calc(100% - 8.93px), 86.7% calc(100% - 0.37px), 83.3% calc(100% - 8.83px), 80.0% calc(100% - 8.61px), 76.7% calc(100% - 9.93px), 73.3% calc(100% - 9.54px), 70.0% calc(100% - 7.65px), 66.7% calc(100% - 4.20px), 63.3% calc(100% - 2.48px), 60.0% calc(100% - 7.28px), 56.7% calc(100% - 8.82px), 53.3% calc(100% - 3.98px), 50.0% calc(100% - 2.35px), 46.7% calc(100% - 4.05px), 43.3% calc(100% - 8.87px), 40.0% calc(100% - 5.59px), 36.7% calc(100% - 3.51px), 33.3% calc(100% - 6.22px), 30.0% calc(100% - 7.35px), 26.7% calc(100% - 3.35px), 23.3% calc(100% - 7.25px), 20.0% calc(100% - 4.23px), 16.7% calc(100% - 1.99px), 13.3% calc(100% - 3.12px), 10.0% calc(100% - 9.85px), 6.7% calc(100% - 9.94px), 3.3% calc(100% - 6.32px), 0.0% calc(100% - 8.72px)); }
+
+/* El botón va en la fila del antetítulo y el título ocupa todo el ancho: así no se pisan */
+.modulo-cabecera { position: relative; container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: center; }
+.modulo-antetitulo { grid-column: 1; grid-row: 1; margin: 0; font: 600 0.7rem / 1.2 var(--f-mono); letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.8; min-width: 0; }
+.modulo h2 { grid-column: 1 / -1; margin: 6px 0 0; font: 400 clamp(2rem, 14cqw, 3.5rem) / 0.86 var(--f-titulo); text-transform: uppercase; letter-spacing: 0.005em; overflow-wrap: anywhere; }
+.modulo-subtitulo { grid-column: 1 / -1; margin: 4px 0 0; font: 600 1.02rem / 1.2 var(--f-cond); }
+.modulo-disco h2 { color: var(--ciruela); text-shadow: 3px 3px 0 var(--marfil); }
+.modulo-guia h2 { color: var(--marfil); text-shadow: 3px 3px 0 var(--ciruela); }
+.modulo-video h2 { color: var(--ciruela); text-shadow: 3px 3px 0 var(--mostaza); }
+.ver-todo {
+  grid-column: 2; grid-row: 1; align-self: center; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px;
+  font: 700 0.92rem / 1 var(--f-cond); letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; white-space: nowrap;
+  color: var(--marfil); background: var(--ciruela); transform: rotate(2deg); box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s, background-color 0.15s;
+}
+.ver-todo:hover { transform: rotate(0deg) translateY(-2px); background: #000; }
+
+/* Carrusel de fundas con su etiqueta de estantería debajo */
+.carrusel { position: relative; flex: 1; min-height: 0; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px; }
+.carrusel-pista {
+  list-style: none; margin: 0; padding: 6px 4px 4px; --hueco: 14px;
+  display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 2 * var(--hueco)) / 3); gap: var(--hueco);
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; overscroll-behavior-x: contain;
+}
+.carrusel-pista::-webkit-scrollbar { display: none; }
+.carrusel-pista li { scroll-snap-align: start; min-width: 0; display: grid; justify-items: center; gap: 0; }
+.funda {
+  position: relative; display: block; width: 100%; aspect-ratio: 1; padding: 0; border: 0; cursor: pointer;
+  background: #120c1a; overflow: hidden; box-shadow: 0 6px 10px rgba(0, 0, 0, 0.4);
+  transition: transform 0.25s cubic-bezier(0.2, 1.3, 0.4, 1), box-shadow 0.25s;
+}
+.funda img, .funda .portada-texto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* Caja de CD: bisagra a la izquierda y reflejo del plástico */
+.funda-cd { padding-left: 9%; background: linear-gradient(90deg, #1b1a20 0 9%, transparent 9%); }
+.funda-cd img, .funda-cd .portada-texto { left: 9%; width: 91%; }
+.funda-cd::before { content: ''; position: absolute; z-index: 1; left: 0; top: 0; bottom: 0; width: 9%; background: repeating-linear-gradient(180deg, rgba(60, 60, 70, 0.9) 0 3px, rgba(20, 20, 26, 0.9) 3px 6px); }
+/* Casete: la carátula como tarjeta dentro de la caja ahumada */
+.funda-casete { aspect-ratio: 1; padding: 7%; background: linear-gradient(180deg, #3a3346, #1a1620); }
+.funda-casete img, .funda-casete .portada-texto { inset: 7% 7% 18%; width: 86%; height: 75%; object-position: 50% 40%; }
+/* VHS: caja negra de videoclub con lomo */
+.funda-vhs { aspect-ratio: 0.72; padding: 0; background: #0d0c10; border-left: 9px solid #0d0c10; outline: 3px solid #0d0c10; }
+.funda-vhs img { object-position: 50% 25%; }
+.funda::after { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(120deg, rgba(255, 255, 255, 0.22) 0 16%, transparent 17% 60%, rgba(255, 255, 255, 0.06) 61% 64%, transparent 65%); }
+.funda:hover, .funda:focus-visible { transform: translateY(-5px) rotate(-1.5deg); box-shadow: 0 14px 16px rgba(0, 0, 0, 0.45); }
+.funda[aria-current='true'] { box-shadow: 0 0 0 3px var(--ciruela), 0 0 0 6px var(--mostaza); }
+/* Etiqueta de píldora brillante, como las de una estantería de tienda de los 2000 */
+.funda-etiqueta {
+  position: relative; z-index: 3; max-width: 100%; margin-top: -10px; padding: 3px 10px 4px; border-radius: 999px;
+  font: 700 0.74rem / 1.1 var(--f-cond); letter-spacing: 0.03em; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0 46%, rgba(255, 255, 255, 0) 52%), var(--ciruela);
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.7), 0 3px 4px rgba(0, 0, 0, 0.35);
+}
+.modulo-video .funda-etiqueta { background: linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0 46%, rgba(255, 255, 255, 0) 52%), #1d5d6c; }
+.flecha {
+  position: relative; width: 40px; height: 40px; padding: 0; border: 0; cursor: pointer; background: var(--ciruela);
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.35); transition: transform 0.1s, opacity 0.2s, background-color 0.15s;
+}
+.flecha::before {
+  content: ''; position: absolute; left: 50%; top: 50%; width: 11px; height: 11px;
+  border: solid var(--marfil); border-width: 3px 3px 0 0; transform: translate(-65%, -50%) rotate(45deg);
+}
+.flecha-atras::before { transform: translate(-35%, -50%) rotate(-135deg); }
+.flecha:hover { background: #000; }
+.flecha:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.35); }
+.flecha:disabled { opacity: 0; pointer-events: none; }
+
+/* Videoteca: sello de goma del videoclub */
+.sello {
+  position: absolute; right: 22px; bottom: -12px; z-index: 3; margin: 0; padding: 1px 7px; background: var(--turquesa);
+  font: 400 0.74rem / 1.2 var(--f-mano); color: var(--coral); border: 2px solid var(--coral); border-radius: 3px;
+  transform: rotate(-8deg); opacity: 0.9; pointer-events: none;
+}
+
+/* Programación: hoja de guía de TV impresa en marfil sobre el coral */
+.consola {
+  position: relative; flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 14px 16px 16px;
+  color: var(--ciruela); background: var(--marfil); box-shadow: inset 0 0 0 1px rgba(38, 27, 53, 0.15);
+}
+.consola p { margin: 0; }
+.consola-estado { display: flex; align-items: center; gap: 8px; font: 600 0.74rem / 1 var(--f-mono); letter-spacing: 0.14em; text-transform: uppercase; }
+.punto-vivo { width: 10px; height: 10px; border-radius: 50%; background: var(--coral); box-shadow: 0 0 6px var(--coral); animation: latido 1.4s infinite; }
+.punto-vivo.apagado { background: #9c8a94; box-shadow: none; animation: none; }
+.consola-ahora { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center; padding-bottom: 10px; border-bottom: 2px solid var(--ciruela); }
+.consola-canal { display: grid; place-items: center; align-content: center; width: 66px; height: 62px; background: var(--ciruela); color: var(--mostaza); }
+.consola-canal span { font: 600 0.66rem / 1 var(--f-mono); letter-spacing: 0.2em; }
+.consola-canal b { font: 400 2rem / 1 var(--f-titulo); color: var(--marfil); }
+.consola-texto { min-width: 0; display: grid; gap: 2px; }
+.consola-hora { font: 600 0.82rem / 1.2 var(--f-mono); font-variant-numeric: tabular-nums; color: #b2412c; }
+.consola-ahora b { font: 400 1.65rem / 1 var(--f-titulo); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.consola-nombre { font: 600 0.95rem / 1.2 var(--f-cond); color: #5a4870; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.consola-despues { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 10px; }
+.consola-etiqueta { grid-column: 1 / -1; font: 600 0.7rem / 1 var(--f-mono); letter-spacing: 0.18em; text-transform: uppercase; color: #5a4870; margin-bottom: 4px !important; }
+/* Fila de guía con puntos guía entre la hora y el título */
+.consola-caja { min-width: 0; display: flex; align-items: baseline; gap: 8px; font: 400 0.92rem / 1.3 var(--f-mono); }
+.consola-caja .consola-hora { flex: none; color: var(--ciruela); }
+.consola-caja .consola-hora::after { content: ''; display: inline-block; width: 26px; margin-left: 8px; border-bottom: 2px dotted rgba(38, 27, 53, 0.45); }
+.consola-caja b { min-width: 0; font: 600 1rem / 1.25 var(--f-cond); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.flecha-chica { position: relative; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; background: var(--ciruela); box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.3); }
+.flecha-chica::before { content: ''; position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; border: solid var(--marfil); border-width: 3px 3px 0 0; transform: translate(-65%, -50%) rotate(45deg); }
+.flecha-chica:hover { background: #000; }
+.flecha-chica:active { transform: scale(0.94); }
+
+/* ===== Franja de emisión: barra de reproductor de 2003 con vúmetro y volumen real ===== */
+.franja {
+  position: relative; isolation: isolate; max-width: 1680px; margin: 26px auto 0; padding: 0 28px;
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 18px;
+}
+.franja::before {
+  content: ''; position: absolute; inset: 0 28px; z-index: -1; border-radius: 999px;
+  background: linear-gradient(180deg, #3a2b52 0, #1a1225 52%, #0f0a16 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 0 0 1px rgba(155, 133, 190, 0.35), 0 8px 18px -8px rgba(0, 0, 0, 0.8);
+}
+.vumetro, .medidor-volumen { display: flex; align-items: flex-end; gap: 3px; height: 26px; padding: 0 0 0 18px; }
+.medidor-volumen { padding: 0 20px 0 0; }
+.vumetro i, .medidor-volumen i { display: block; width: 6px; background: var(--turquesa); border-radius: 1px; }
+.vumetro i { height: 30%; transform-origin: 50% 100%; opacity: 0.35; }
+.vumetro i:nth-child(n + 5) { background: var(--mostaza); }
+.vumetro i:nth-child(n + 8) { background: var(--coral); }
+body.al-aire .vumetro i { opacity: 1; animation: vu 0.9s ease-in-out infinite alternate; }
+.vumetro i:nth-child(2) { animation-delay: -0.3s !important; } .vumetro i:nth-child(3) { animation-delay: -0.7s !important; }
+.vumetro i:nth-child(4) { animation-delay: -0.2s !important; } .vumetro i:nth-child(5) { animation-delay: -0.55s !important; }
+.vumetro i:nth-child(6) { animation-delay: -0.1s !important; } .vumetro i:nth-child(7) { animation-delay: -0.8s !important; }
+.vumetro i:nth-child(8) { animation-delay: -0.4s !important; } .vumetro i:nth-child(9) { animation-delay: -0.65s !important; }
+.vumetro i:nth-child(10) { animation-delay: -0.25s !important; }
+@keyframes vu { 0% { height: 20%; } 50% { height: 85%; } 100% { height: 45%; } }
+.franja-texto { min-width: 0; margin: 0; padding: 15px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font: 400 0.95rem / 1 var(--f-mono); color: var(--marfil); }
+.franja-texto b { margin-right: 10px; font: 700 1rem / 1 var(--f-cond); letter-spacing: 0.12em; text-transform: uppercase; color: var(--coral); }
+.franja-sep { margin: 0 8px; color: var(--lavanda); }
+.medidor-volumen { --nivel: 0.5; }
+.medidor-volumen i { --i: 1; height: calc(20% + var(--i) * 8%); background: var(--lavanda); opacity: clamp(0.18, calc(var(--nivel) * 10 - var(--i) + 1), 1); }
+.medidor-volumen i:nth-child(2) { --i: 2; } .medidor-volumen i:nth-child(3) { --i: 3; } .medidor-volumen i:nth-child(4) { --i: 4; }
+.medidor-volumen i:nth-child(5) { --i: 5; } .medidor-volumen i:nth-child(6) { --i: 6; } .medidor-volumen i:nth-child(7) { --i: 7; }
+.medidor-volumen i:nth-child(8) { --i: 8; } .medidor-volumen i:nth-child(9) { --i: 9; } .medidor-volumen i:nth-child(10) { --i: 10; }
+.medidor-volumen.mudo i { background: var(--coral); }
+
+/* ===== Secciones completas: bloques editoriales con su color ===== */
+.contenido { max-width: 1440px; margin: 0 auto; padding: 80px 28px 60px; }
+.seccion { --c: var(--lavanda); position: relative; margin-top: 72px; padding-top: 22px; border-top: 6px solid var(--c); }
+.seccion:first-child { margin-top: 0; }
+.videoteca { --c: var(--turquesa); }
+.programacion { --c: var(--coral); }
+.canales { --c: var(--mostaza); }
+@media (prefers-reduced-motion: no-preference) {
+  .seccion { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease-out, transform 0.7s cubic-bezier(0.2, 0.9, 0.3, 1); }
+  .seccion.visible { opacity: 1; transform: none; }
+}
+.seccion-cabecera { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; column-gap: 18px; margin-bottom: 22px; }
+.seccion-num { grid-row: 1 / span 2; margin: 0; font: 400 clamp(3rem, 6vw, 5.5rem) / 0.8 var(--f-titulo); color: transparent; -webkit-text-stroke: 2px var(--c); }
+.seccion h2 { margin: 0; font: 400 clamp(2.6rem, 5.5vw, 4.8rem) / 0.86 var(--f-titulo); text-transform: uppercase; color: var(--c); }
+.seccion-intro { margin: 6px 0 0; font: 500 1.15rem / 1.35 var(--f-cond); color: var(--texto-suave); }
+
+/* Pestañas: lengüetas de archivador */
+.pestanas { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 0; }
 .pestana {
-  min-height: 44px; padding: 6px 16px; border-radius: 22px; cursor: pointer; font: 900 0.78rem var(--font-neon); text-transform: uppercase; letter-spacing: 0.05em;
-  color: #fff; background: rgba(255, 255, 255, 0.06); border: 2px solid rgba(255, 255, 255, 0.25);
+  min-height: 44px; padding: 6px 16px; border: 0; cursor: pointer;
+  font: 700 1rem var(--f-cond); letter-spacing: 0.08em; text-transform: uppercase; color: var(--marfil);
+  background: var(--ciruela-0); box-shadow: inset 0 -3px 0 rgba(255, 255, 255, 0.06); transition: transform 0.12s, background-color 0.15s;
 }
-.pestana[aria-selected='true'] { color: var(--noche); background: var(--durazno); border-color: var(--durazno); box-shadow: 0 0 14px rgba(255, 184, 107, 0.6); }
-.estante {
-  list-style: none; margin: 0; padding: 40px 6px 18px; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 44px 22px;
-  max-height: 720px; overflow-y: auto;
-}
-.disco { width: 100%; padding: 0; border: 0; background: none; cursor: pointer; color: #fff; text-align: left; display: flex; flex-direction: column; gap: 8px; }
-.estuche { position: relative; display: block; aspect-ratio: 1; }
-.portada { position: relative; z-index: 2; display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 3px; box-shadow: 0 10px 16px rgba(0, 0, 0, 0.6); }
-.portada-texto { display: grid; place-items: center; padding: 10px; text-align: center; font: 900 0.85rem var(--font-neon); text-transform: uppercase; color: var(--noche); background: linear-gradient(135deg, var(--neon-rosa), var(--durazno)); }
+.pestana:hover { background: #2d2140; }
+.pestana[aria-selected='true'] { color: var(--ciruela); background: var(--c); transform: rotate(-1deg); box-shadow: 3px 3px 0 #000; }
 
-/* CD (como el Vinyl Player de Framer, sin play ni pausa): el disco asoma detrás del estuche
-   y al pasar el cursor sale hacia arriba y gira, con brillo holográfico */
-.disco-cd .estuche { margin-top: 18%; }
-.cd {
-  position: absolute; z-index: 1; left: 8%; top: -16%; width: 84%; aspect-ratio: 1; border-radius: 50%; overflow: hidden;
-  background: radial-gradient(circle, #e9e9ee 0 13%, #9a9aa3 13.5% 15%, transparent 15.5%), #cfd0d8;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5); transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+/* Estante: tablero perforado con repisas de color y etiqueta de píldora en cada disco */
+.estante {
+  list-style: none; margin: 0; padding: 40px 26px 34px; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 60px 26px;
+  max-height: 820px; overflow: hidden auto; scrollbar-color: var(--c) transparent;
+  background: radial-gradient(circle, #1b1326 0 2.4px, transparent 3px) 11px 11px / 22px 22px, #3b2d50;
+  box-shadow: inset 0 0 0 6px #2a1f3b, inset 0 0 40px rgba(0, 0, 0, 0.45);
 }
-.cd-etiqueta { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%;
-  -webkit-mask: radial-gradient(circle, transparent 0 9%, #000 9.5%); mask: radial-gradient(circle, transparent 0 9%, #000 9.5%); }
+.estante li { position: relative; }
+.estante li::after {
+  content: ''; position: absolute; left: -14px; right: -14px; bottom: -18px; height: 12px; z-index: 0; border-radius: 2px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0 30%, rgba(255, 255, 255, 0) 45%), var(--c);
+  box-shadow: 0 8px 12px rgba(0, 0, 0, 0.45);
+}
+
+/* ===== Discos, cintas, guía y canales (estructura de siempre, con la tipografía nueva) ===== */
+.disco { position: relative; z-index: 1; width: 100%; padding: 0 0 26px; border: 0; background: none; cursor: pointer; color: var(--texto); text-align: left; display: flex; flex-direction: column; gap: 4px; }
+.estuche { position: relative; display: block; aspect-ratio: 1; margin-bottom: 18px; transition: transform 0.3s cubic-bezier(0.2, 1.3, 0.4, 1), filter 0.3s; }
+.disco:hover .estuche, .disco:focus-visible .estuche { transform: translateY(-10px) rotate(-1.5deg); filter: drop-shadow(0 16px 14px rgba(0, 0, 0, 0.45)); }
+.disco:active .estuche { transform: translateY(-4px) scale(0.97); }
+.portada { position: relative; z-index: 2; display: block; width: 100%; height: 100%; object-fit: cover; }
+.portada-texto { display: grid; place-items: center; padding: 10px; text-align: center; font: 700 0.9rem / 1.15 var(--f-cond); font-stretch: condensed; text-transform: uppercase; color: var(--tinta); background: linear-gradient(135deg, var(--lavanda), var(--marfil)); }
+.disco-titulo { font: 700 0.95rem / 1.2 var(--f-cond); font-stretch: condensed; letter-spacing: 0.02em; text-transform: uppercase; }
+.disco-artista { font-size: 0.78rem; color: var(--texto-suave); }
+.disco[aria-current='true'] .disco-titulo { color: var(--mostaza); }
+.disco[aria-current='true']::before {
+  content: '▶ En la tele'; position: absolute; z-index: 5; top: -12px; left: 50%; transform: translateX(-50%); padding: 3px 10px; border-radius: 999px; white-space: nowrap;
+  font: 700 0.72rem var(--f-cond); font-stretch: condensed; letter-spacing: 0.1em; text-transform: uppercase; color: var(--tinta); background: var(--mostaza); box-shadow: 0 0 14px rgba(252, 188, 10, 0.6);
+}
+.disco[aria-current='true'] .estuche { filter: drop-shadow(0 0 14px rgba(252, 188, 10, 0.55)); }
+
+/* CD: caja de plástico transparente con bisagra; el disco asoma y sale girando al pasar el cursor */
+.disco-cd .estuche { margin-top: 10%; }
+.caja-cd { position: absolute; inset: 0; z-index: 2; display: block; padding: 4% 4% 4% 11%; border-radius: 3px; background: linear-gradient(135deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.08)); box-shadow: 0 10px 16px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.45); }
+.caja-cd .portada { border-radius: 1px; }
+.caja-bisagra { position: absolute; left: 0; top: 0; bottom: 0; width: 9%; background: repeating-linear-gradient(180deg, rgba(20, 20, 26, 0.85) 0 3px, rgba(60, 60, 70, 0.85) 3px 6px); border-radius: 3px 0 0 3px; }
+.caja-reflejo { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: linear-gradient(120deg, rgba(255, 255, 255, 0.38) 0 18%, transparent 19% 58%, rgba(255, 255, 255, 0.12) 60% 64%, transparent 65%); }
+.cd {
+  position: absolute; z-index: 1; left: 12%; top: -12%; width: 84%; aspect-ratio: 1; border-radius: 50%; overflow: hidden;
+  background: radial-gradient(circle, #e9e9ee 0 13%, #9a9aa3 13.5% 15%, transparent 15.5%), #cfd0d8;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5); transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+.cd-etiqueta { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; -webkit-mask: radial-gradient(circle, transparent 0 9%, #000 9.5%); mask: radial-gradient(circle, transparent 0 9%, #000 9.5%); }
 .cd-brillo {
   position: absolute; inset: 0; border-radius: 50%; mix-blend-mode: screen; opacity: 0.7;
-  background: conic-gradient(from 20deg, rgba(0, 240, 255, 0.55), rgba(255, 92, 168, 0.45), rgba(200, 240, 40, 0.45), rgba(188, 108, 255, 0.55), rgba(0, 240, 255, 0.55)),
-    radial-gradient(circle, #fff 0 9%, transparent 9.5%);
+  background: conic-gradient(from 20deg, rgba(99, 184, 204, 0.55), rgba(236, 97, 70, 0.45), rgba(252, 188, 10, 0.45), rgba(155, 133, 190, 0.55), rgba(99, 184, 204, 0.55)), radial-gradient(circle, #fff 0 9%, transparent 9.5%);
   -webkit-mask: radial-gradient(circle, transparent 0 9%, #000 9.5%); mask: radial-gradient(circle, transparent 0 9%, #000 9.5%);
 }
-.disco-cd:hover .cd, .disco-cd:focus-visible .cd { transform: translateY(-36%); }
-.disco-cd:hover .cd .cd-etiqueta, .disco-cd:hover .cd-brillo { animation: girar 2.4s linear infinite; }
+.disco-cd:hover .cd, .disco-cd:focus-visible .cd, .disco-cd[aria-current='true'] .cd { transform: translateY(-38%); }
+.disco-cd:hover .cd-etiqueta, .disco-cd:hover .cd-brillo, .disco-cd[aria-current='true'] .cd-etiqueta, .disco-cd[aria-current='true'] .cd-brillo { animation: girar 2.4s linear infinite; }
 @keyframes girar { to { transform: rotate(360deg); } }
 
-/* Casete (como el Rolling Cassette de Framer): carcasa con la portada en la etiqueta y ruedas que giran */
-.disco-casete .estuche { aspect-ratio: 1.58; transition: transform 0.3s; }
-.disco-casete:hover .estuche { transform: translateY(-6px) rotate(-2deg); }
+/* Casete: carcasa ahumada con la portada en la etiqueta y ruedas que giran */
+.disco-casete .estuche { aspect-ratio: 1.36; }
 .casete {
   position: absolute; inset: 0; border-radius: 8px; overflow: hidden;
-  background: linear-gradient(180deg, #2c2c33, #15151a); box-shadow: 0 10px 16px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 0 0 2px #0b0b0e;
+  background: linear-gradient(180deg, rgba(70, 60, 85, 0.95), rgba(28, 22, 36, 0.98)), #1a1520;
+  box-shadow: 0 10px 16px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 0 0 2px #0b0910;
 }
-.casete-etiqueta { position: absolute; left: 6%; right: 6%; top: 7%; height: 62%; width: 88%; object-fit: cover; border-radius: 4px; }
+.casete::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, rgba(255, 255, 255, 0.18) 0 14%, transparent 15%); }
+.casete-etiqueta { position: absolute; left: 6%; top: 7%; height: 66%; width: 88%; object-fit: cover; object-position: 50% 40%; border-radius: 4px; box-shadow: 0 0 0 3px #f4ece2; }
+.casete-etiqueta.portada-texto { font-size: 0.7rem; padding: 6px 8%; }
 .casete-ventana {
-  position: absolute; left: 24%; right: 24%; top: 33%; height: 22%; display: flex; justify-content: space-between; align-items: center; padding: 0 8%;
-  border-radius: 12px; background: rgba(20, 20, 26, 0.92); box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.9), 0 0 0 2px rgba(255, 255, 255, 0.85);
+  position: absolute; left: 25%; right: 25%; top: 50%; height: 19%; display: flex; justify-content: space-between; align-items: center; padding: 0 8%;
+  border-radius: 12px; background: rgba(20, 16, 26, 0.7); box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.9), 0 0 0 2px rgba(244, 236, 226, 0.9);
 }
-.rueda {
-  width: 26%; aspect-ratio: 1; border-radius: 50%;
-  background: repeating-conic-gradient(#fff 0 18deg, #1b1b20 18deg 60deg), #fff;
-  -webkit-mask: radial-gradient(circle, transparent 0 22%, #000 23% 62%, transparent 63%, #000 70%); mask: radial-gradient(circle, transparent 0 22%, #000 23% 62%, transparent 63%, #000 70%);
-}
-.disco-casete:hover .rueda, .disco-casete:focus-visible .rueda { animation: girar 1.4s linear infinite; }
+.rueda { width: 26%; aspect-ratio: 1; border-radius: 50%; background: repeating-conic-gradient(#fff 0 18deg, #1b1b20 18deg 60deg), #fff;
+  -webkit-mask: radial-gradient(circle, transparent 0 22%, #000 23% 62%, transparent 63%, #000 70%); mask: radial-gradient(circle, transparent 0 22%, #000 23% 62%, transparent 63%, #000 70%); }
+.disco-casete:hover .rueda, .disco-casete:focus-visible .rueda, .disco-casete[aria-current='true'] .rueda { animation: girar 1.4s linear infinite; }
 .casete-tornillos {
-  position: absolute; left: 18%; right: 18%; bottom: 4%; height: 22%; clip-path: polygon(8% 100%, 0 0, 100% 0, 92% 100%);
-  background: radial-gradient(circle at 20% 55%, #555 0 6%, transparent 7%), radial-gradient(circle at 80% 55%, #555 0 6%, transparent 7%), linear-gradient(180deg, #3a3a42, #222228);
+  position: absolute; left: 18%; right: 18%; bottom: 3%; height: 20%; clip-path: polygon(8% 100%, 0 0, 100% 0, 92% 100%);
+  background: radial-gradient(circle at 20% 55%, #777 0 6%, transparent 7%), radial-gradient(circle at 80% 55%, #777 0 6%, transparent 7%), linear-gradient(180deg, #3a3446, #221d2a);
 }
 
-/* VHS: caja negra alta con la portada en el frente */
-.disco-vhs .estuche { aspect-ratio: 0.62; padding: 4px; border-radius: 4px; background: #0d0d10; box-shadow: 0 10px 16px rgba(0, 0, 0, 0.6); transition: transform 0.3s; }
-.disco-vhs:hover .estuche { transform: translateY(-6px) rotate(1deg); }
-.disco-vhs .estuche::after { content: 'VHS'; position: absolute; z-index: 3; left: 8px; top: 8px; padding: 1px 5px; border-radius: 3px; font: 900 0.6rem var(--font-neon); color: #fff; background: rgba(0, 0, 0, 0.7); }
-.disco-titulo { font: 900 0.8rem / 1.2 var(--font-neon); text-transform: uppercase; }
-.disco-artista { font-size: 0.75rem; color: var(--texto-suave); }
+/* VHS: funda de videoclub con lomo negro */
+.disco-vhs .estuche { aspect-ratio: 0.68; padding: 5px 5px 5px 14%; border-radius: 4px; background: linear-gradient(90deg, #0d0c10, #1f1d25); box-shadow: 0 12px 18px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.08); }
+.disco-vhs .portada { height: 100%; object-fit: cover; object-position: 50% 30%; border-radius: 2px; }
+.disco-vhs .portada-texto { height: 100%; }
+.vhs-lomo { position: absolute; left: 0; top: 0; bottom: 0; width: 13%; display: grid; place-items: center; }
+.vhs-lomo::after { content: 'VHS'; writing-mode: vertical-rl; transform: rotate(180deg); font: 900 0.62rem var(--f-titulo); letter-spacing: 0.2em; color: var(--marfil); }
+.disco-vhs .estuche::after { content: ''; position: absolute; z-index: 3; inset: 5px 5px 5px 14%; pointer-events: none; background: linear-gradient(125deg, rgba(255, 255, 255, 0.22) 0 16%, transparent 17%); }
+.disco-vhs:hover .estuche, .disco-vhs:focus-visible .estuche { transform: translateY(-10px) rotate(1.5deg); }
 
-.pie { margin-top: 40px; text-align: center; color: var(--texto-suave); text-shadow: 0 1px 3px #000; font-size: 0.85rem; }
+/* ===== Programación: guía de TV ===== */
+/* Guía: una columna en pantallas estrechas; desde 900 px, "en antena" fijo a la izquierda y la lista a la derecha */
+.guia-tv { display: grid; grid-template-columns: 1fr; gap: 22px; align-items: start; }
+@media (min-width: 900px) {
+  .guia-tv { grid-template-columns: minmax(260px, 0.9fr) minmax(0, 2fr); }
+  .en-antena { position: sticky; top: 100px; }
+}
+.en-antena {
+  padding: 20px; border-radius: 8px; color: var(--tinta);
+  background: linear-gradient(180deg, #ffd23e, var(--mostaza) 45%, #eaa800);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55), 0 6px 0 #6b4a00, 0 20px 30px -10px rgba(0, 0, 0, 0.6);
+}
+.antena-cabecera { margin: 0 0 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font: 700 0.85rem var(--f-cond); font-stretch: condensed; letter-spacing: 0.1em; text-transform: uppercase; }
+.antena-cabecera b { flex-basis: 100%; font: 700 1.3rem var(--f-cond); font-stretch: condensed; letter-spacing: 0.02em; }
+.antena-actual { display: grid; gap: 4px; padding: 16px; border-radius: 6px; background: var(--ciruela); color: var(--texto); box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.5); }
+.antena-hora { font: 700 0.9rem var(--f-cond); font-stretch: condensed; font-variant-numeric: tabular-nums; color: var(--osd); }
+.antena-titulo { font: 700 1.35rem / 1.15 var(--f-cond); font-stretch: condensed; }
+.antena-artista { color: var(--texto-suave); font-size: 0.9rem; }
+.antena-despues { margin-top: 14px; }
+.antena-etiqueta { margin: 0 0 6px; font: 700 0.85rem var(--f-cond); font-stretch: condensed; letter-spacing: 0.12em; text-transform: uppercase; }
+.antena-despues ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.antena-despues li { display: grid; grid-template-columns: auto 1fr; gap: 10px; padding: 8px 10px; border-radius: 5px; background: rgba(38, 27, 53, 0.12); font-size: 0.86rem; font-weight: 600; }
+.antena-despues .antena-hora { color: var(--tinta); }
+.antena-vacia { margin: 0; font-weight: 600; }
+.guia-progreso { position: relative; display: block; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+.guia-progreso.grande { height: 8px; margin-top: 8px; }
+.guia-barra { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--avance, 0) * 100%); border-radius: inherit; background: linear-gradient(90deg, var(--coral), var(--mostaza)); transition: width 1s linear; }
+.guia-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.guia-fila {
+  width: 100%; min-height: 60px; display: grid; grid-template-columns: 190px minmax(0, 1fr) minmax(0, 0.7fr); align-items: center; gap: 16px; padding: 10px 16px; border-radius: 8px; cursor: pointer;
+  text-align: left; color: var(--texto); font: inherit; border: 2px solid rgba(155, 133, 190, 0.25);
+  background: linear-gradient(180deg, #33264c, #281d3c); transition: background 0.2s, transform 0.15s, border-color 0.2s;
+}
+.guia-fila:hover { background: linear-gradient(180deg, #403060, #30234a); transform: translateX(4px); }
+.guia-fila[aria-current='true'] { border-color: var(--mostaza); background: linear-gradient(90deg, rgba(252, 188, 10, 0.2), #281d3c 40%); }
+.guia-canal { display: flex; align-items: center; gap: 10px; font: 700 0.95rem var(--f-cond); font-stretch: condensed; letter-spacing: 0.04em; text-transform: uppercase; }
+.guia-canal b { display: grid; place-items: center; min-width: 2.6em; height: 2.2em; border-radius: 5px; font: 700 0.95rem var(--f-mono); color: var(--osd); background: #070608; box-shadow: inset 0 2px 4px #000; }
+.guia-fila[aria-current='true'] .guia-canal b { color: var(--mostaza); }
+.guia-programa { display: grid; gap: 3px; min-width: 0; }
+.guia-hora { font: 700 0.8rem var(--f-cond); font-stretch: condensed; font-variant-numeric: tabular-nums; color: var(--osd); }
+.guia-ahora { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.guia-sigue { font-size: 0.82rem; color: var(--texto-suave); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.guia-sigue:not(:empty)::before { content: 'Después · '; font: 700 0.75rem var(--f-cond); font-stretch: condensed; letter-spacing: 0.08em; text-transform: uppercase; color: var(--lavanda); }
+
+/* ===== Canales: botonera de presintonías ===== */
+.canales-lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; }
+.tecla-canal {
+  position: relative; width: 100%; height: 100%; min-height: 140px; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto 1fr; gap: 6px 12px; align-content: start;
+  padding: 14px; border-radius: 12px; cursor: pointer; text-align: left; color: var(--texto); font: inherit;
+  background: linear-gradient(180deg, #4b3870, #2c1f45); border: 2px solid #8f7ab6;
+  box-shadow: 0 0 0 2px #1a1128, 0 6px 0 #0f0918, 0 14px 20px -8px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.2s;
+}
+.tecla-canal:hover { transform: translateY(-3px); }
+.tecla-canal:active { transform: translateY(5px); box-shadow: 0 0 0 2px #1a1128, 0 1px 0 #0f0918, inset 0 2px 6px rgba(0, 0, 0, 0.4); }
+.tecla-numero {
+  grid-row: span 2; display: grid; place-items: center; width: 64px; height: 56px; border-radius: 6px;
+  font: 400 2.1rem var(--f-cond); font-stretch: condensed; font-variant-numeric: tabular-nums; color: #8ff1ff; text-shadow: 0 0 10px rgba(99, 220, 240, 0.8); background: #070608; box-shadow: inset 0 3px 8px #000, 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+.tecla-tipo { justify-self: start; align-self: end; padding: 2px 8px; border-radius: 999px; font: 700 0.72rem var(--f-cond); font-stretch: condensed; letter-spacing: 0.1em; text-transform: uppercase; color: var(--tinta); background: var(--turquesa); }
+.tecla-fandom .tecla-tipo { background: var(--lavanda); }
+.tecla-parrilla .tecla-tipo { background: var(--coral); color: #fff; }
+.tecla-nombre { font: 700 1.1rem / 1.15 var(--f-cond); font-stretch: condensed; }
+.tecla-ahora { grid-column: 1 / -1; align-self: end; font-size: 0.82rem; color: var(--texto-suave); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tecla-canal[aria-current='true'] { border-color: var(--mostaza); }
+.tecla-canal[aria-current='true'] .tecla-numero { color: var(--mostaza); text-shadow: 0 0 10px rgba(252, 188, 10, 0.8); }
+.tecla-canal.en-aire::after { content: ''; position: absolute; top: 14px; right: 14px; width: 10px; height: 10px; border-radius: 50%; background: var(--coral); box-shadow: 0 0 10px var(--coral); animation: latido 1.6s infinite; }
+
+/* Título del disco como etiqueta de estantería; artista y año debajo */
+.disco-titulo {
+  justify-self: center; max-width: 100%; padding: 3px 12px 4px; border-radius: 999px; text-align: center;
+  font: 700 0.88rem / 1.15 var(--f-cond); letter-spacing: 0.02em; text-transform: none; color: #fff;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0 46%, rgba(255, 255, 255, 0) 52%), var(--ciruela);
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.65), 0 3px 4px rgba(0, 0, 0, 0.35);
+}
+.disco-artista { text-align: center; font: 400 0.74rem / 1.3 var(--f-mono); color: var(--texto-suave); }
+.disco[aria-current='true'] .disco-titulo { color: var(--ciruela); background: linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0 46%, rgba(255, 255, 255, 0) 52%), var(--mostaza); }
+.disco[aria-current='true']::before { font: 700 0.74rem var(--f-cond); letter-spacing: 0.1em; border-radius: 0; transform: translateX(-50%) rotate(-3deg); }
+
+/* Guía completa: listado de periódico con la hora en mono y el canal en un visor */
+.en-antena { border-radius: 0; color: var(--ciruela); background: var(--marfil); box-shadow: 8px 8px 0 var(--coral); }
+.antena-cabecera { font: 600 0.76rem var(--f-mono); letter-spacing: 0.14em; }
+.antena-cabecera b { font: 400 1.7rem / 1 var(--f-titulo); letter-spacing: 0.01em; text-transform: uppercase; }
+.antena-actual { border-radius: 0; background: var(--ciruela); }
+.antena-hora { font: 600 0.85rem var(--f-mono); }
+.antena-titulo { font: 400 1.6rem / 1.05 var(--f-titulo); text-transform: uppercase; }
+.antena-artista { font-family: var(--f-cond); font-size: 1rem; }
+.antena-etiqueta { font: 600 0.72rem var(--f-mono); letter-spacing: 0.18em; }
+.antena-despues li { border-radius: 0; background: transparent; border-bottom: 1px dotted rgba(38, 27, 53, 0.45); font: 600 0.95rem var(--f-cond); }
+.guia-fila { border-radius: 0; border: 0; border-left: 4px solid transparent; background: #2a1e3c; }
+.guia-fila:nth-child(odd) { background: #2f2244; }
+.guia-fila:hover { background: #3a2b52; }
+.guia-fila[aria-current='true'] { border-left-color: var(--coral); background: linear-gradient(90deg, rgba(236, 97, 70, 0.22), #2a1e3c 45%); }
+.guia-canal { font: 700 1.02rem var(--f-cond); }
+.guia-canal b { border-radius: 0; font: 600 0.92rem var(--f-mono); }
+.guia-hora { font: 600 0.8rem var(--f-mono); }
+.guia-ahora { font: 600 1.05rem var(--f-cond); }
+.guia-sigue { font-family: var(--f-cond); font-size: 0.92rem; }
+.guia-sigue:not(:empty)::before { font: 600 0.7rem var(--f-mono); letter-spacing: 0.1em; color: var(--coral); }
+.guia-barra { background: var(--coral); }
+
+/* Canales: teclas de presintonía con visor LCD */
+.tecla-canal { border-radius: 4px; background: #2c2040; border: 2px solid #4a3a66; box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.4); }
+.tecla-canal:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.4); }
+.tecla-canal:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.4); }
+.tecla-numero { border-radius: 2px; font: 600 1.9rem var(--f-mono); }
+.tecla-tipo { border-radius: 0; font: 700 0.74rem var(--f-cond); }
+.tecla-nombre { font: 400 1.3rem / 1.05 var(--f-titulo); text-transform: uppercase; letter-spacing: 0.01em; }
+.tecla-ahora { font-family: var(--f-cond); font-size: 0.92rem; }
+
+/* ===== Guía de controles: ventana de sistema de la época, con barra de título ===== */
+.guia { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 16px; background: rgba(18, 12, 26, 0.82); }
+.guia[hidden] { display: none; }
+.guia-caja {
+  position: relative; width: min(680px, 100%); max-height: 88vh; overflow-y: auto; padding: 0 0 22px; color: var(--ciruela);
+  background: var(--marfil); border: 3px solid var(--ciruela-0); box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.55);
+}
+.guia-caja h2 {
+  margin: 0 0 14px; padding: 12px 60px 10px 18px; font: 400 1.6rem / 1 var(--f-titulo); letter-spacing: 0.04em; text-transform: uppercase; color: #fff;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0 40%, rgba(255, 255, 255, 0) 55%), linear-gradient(90deg, var(--lavanda), var(--turquesa));
+  border-bottom: 3px solid var(--ciruela-0); text-shadow: 2px 2px 0 var(--ciruela);
+}
+.guia-intro, .teclas { margin-left: 22px !important; margin-right: 22px !important; }
+.guia-intro { margin: 0 0 16px; font: 600 1.05rem var(--f-cond); color: #b2412c; }
+.guia-cerrar {
+  position: absolute; top: 4px; right: 6px; min-width: 44px; min-height: 44px; border: 2px solid var(--ciruela-0); border-radius: 4px; cursor: pointer;
+  font: 700 1.1rem var(--f-cond); color: #fff; background: linear-gradient(180deg, #ff9a86, var(--coral) 55%, #c4442d); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+.teclas { margin: 0; display: grid; gap: 8px; }
+.teclas div { display: grid; grid-template-columns: 150px 1fr; gap: 12px; align-items: center; padding-bottom: 6px; border-bottom: 1px dotted rgba(38, 27, 53, 0.3); }
+.teclas dt { font: 700 1rem var(--f-cond); text-transform: uppercase; color: var(--ciruela); }
+.teclas dd { margin: 0; font: 500 1.02rem var(--f-cond); }
+kbd { display: inline-block; min-width: 28px; padding: 2px 6px; text-align: center; border: 2px solid var(--ciruela); border-bottom-width: 4px; border-radius: 4px; color: var(--ciruela); background: #fff6ee; font: 600 0.88rem var(--f-mono); }
+
+.pie { position: relative; margin-top: 80px; padding-top: 28px; text-align: center; color: var(--texto-suave); font: 400 0.82rem / 1.5 var(--f-mono); border-top: 1px solid #3a2b52; }
+.pie-logo { width: 170px; height: auto; overflow: visible; --logo-placa: var(--coral); --logo-sombra: var(--lavanda); --logo-tv-fondo: var(--mostaza); }
+.ayuda-pie { margin: 10px 0 6px; font: 600 1rem var(--f-cond); color: var(--marfil); }
+
+/* ===== Responsive =====
+   Desde 1100 px: cartel, tele y monitores en una fila. Por debajo, la tele ocupa todo el ancho y
+   los monitores pasan a una fila debajo; en el teléfono, el panel de controles sale bajo la tele. */
+@media (max-width: 1099px) {
+  .cabecera-interior { height: auto; grid-template-columns: auto 1fr; padding: 10px 18px 14px; row-gap: 8px; }
+  .logotipo { width: 170px; }
+  .emision { justify-self: end; }
+  .menu { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; overflow-x: auto; scrollbar-width: none; transform: none; }
+  .menu-item { flex: none; }
+  .escena { --tw: min(calc(100vw - 32px), 900px); grid-template-columns: 1fr; justify-items: center; padding: 22px 0 0; }
+  .pared { bottom: 0; }
+  .lado-izq { display: none; }
+  .mesa { grid-row: 1; padding-bottom: 30px; }
+  .repisa { top: auto; bottom: auto; position: relative; grid-row: 2; width: 100%; height: 34px; margin-top: -34px; }
+  .lado-der { grid-row: 3; justify-self: stretch; width: auto; margin: 0; padding: 20px 16px 0; text-align: center; }
+  .monitores { grid-template-columns: repeat(4, minmax(0, 150px)); justify-content: center; }
+  .monitores li:nth-child(n) { transform: none; }
+  .nota-mano { display: none; }
+  .modulos { grid-template-columns: 1fr 1fr; margin-top: 30px; padding: 0 16px; row-gap: 30px; }
+  .modulo-guia { grid-column: 1 / -1; grid-row: 1; transform: rotate(0.4deg); }
+  .franja { padding: 0 16px; }
+  .franja::before { inset: 0 16px; }
+}
+@media (max-width: 900px) {
+  .guia-fila { grid-template-columns: 150px minmax(0, 1fr); }
+  .guia-sigue { grid-column: 2; }
+}
+/* Teléfono: el panel de la tele pasa debajo del tubo, con piezas a medida del dedo (RNF-03) */
+@media (max-width: 699px) {
+  .cabecera-interior { padding: 8px 12px 12px; }
+  .logotipo { width: 132px; }
+  .on-air { font-size: 1rem; padding: 0 9px; height: 38px; }
+  .reloj { padding: 0 8px; height: 38px; }
+  .reloj time, .reloj-fantasma { font-size: 1.05rem; }
+  .menu-item { padding: 0 12px; font-size: 1rem; }
+  .escena { --tw: calc(100vw - 16px); }
+  .mesa { padding-bottom: 344px; }
+  /* En el teléfono el panel baja: su propia etiqueta POWER basta y la flecha a rotulador sobra */
+  .power-placa { display: none; }
+  .repisa { display: none; }
+  .tele::before, .tele::after { display: none; }
+  .panel-tele {
+    --p: 1px;
+    left: 0; top: calc(100% + 14px); width: 100%; height: 330px;
+    padding: 14px 16px 16px; display: grid; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: auto auto auto; gap: 12px 10px; align-items: start;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.28), transparent 26px),
+      linear-gradient(180deg, #78bfcc, var(--turquesa) 40%, #4f9fb2);
+    border-top: 6px solid var(--mostaza); border-radius: 0 0 14px 14px;
+    box-shadow: inset 0 -4px 10px rgba(16, 56, 68, 0.45), 0 14px 22px -10px rgba(0, 0, 0, 0.7);
+  }
+  .panel-tele > * { position: relative; left: auto !important; top: auto !important; }
+  .boton-power { grid-column: 1; grid-row: 1; width: 100%; height: 92px; display: grid; justify-items: center; align-content: center; gap: 6px; border-radius: 12px; }
+  .luz-encendido { position: relative; left: auto; top: auto; width: 46px; height: 46px; }
+  .power-placa {
+    display: block; padding: 3px 10px; border-radius: 999px; background: #1d3a40; color: #e7f4f2;
+    font: 700 13px / 1 var(--f-cond); letter-spacing: 0.12em; text-transform: uppercase;
+  }
+  .control { position: relative; width: 100%; height: 110px; }
+  .control-canal { grid-column: 2; grid-row: 1; }
+  .control-vol { grid-column: 3; grid-row: 1; }
+  .control .serigrafia { top: 0 !important; font-size: 13px !important; }
+  .esfera { display: none; }
+  .control .perilla { left: 50% !important; top: 22px !important; width: 80px; height: 80px; transform: translateX(-50%); }
+  .teclado { grid-column: 1 / -1; grid-row: 2; width: 100%; gap: 8px; }
+  .pulsador { min-height: 44px; font-size: 12px; justify-content: flex-end; }
+  .pulsador b { height: 26px; }
+  /* PLAY y SINTONÍA: tercera fila, bajo POWER y CANAL, con zona de toque de 52 px */
+  .control-play, .control-sintonia { grid-row: 3; height: 100px; }
+  .control-play { grid-column: 1; }
+  .control-sintonia { grid-column: 2; }
+  .perilla-chica { left: 50% !important; top: 20px !important; width: 52px; height: 52px; transform: translateX(-50%); }
+  .control .serigrafia-baja { top: 80px !important; }
+  .control-sintonia .banda { left: 50%; top: 78px; transform: translateX(-50%); }
+  .lado-der { padding: 18px 8px 0; }
+  .monitores { grid-template-columns: repeat(2, minmax(0, 160px)); }
+  .modulos { grid-template-columns: 1fr; padding: 0 10px; }
+  .modulo-guia { grid-row: auto; transform: none; }
+  .modulo-disco, .modulo-video { transform: none; }
+  .modulo-cabecera { grid-template-columns: 1fr; }
+  .ver-todo { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 10px; }
+  .sello { display: none; }
+  .carrusel-pista { grid-auto-columns: calc((100% - var(--hueco)) / 2); }
+  .franja { grid-template-columns: minmax(0, 1fr) auto; padding: 0 10px; }
+  .franja::before { inset: 0 10px; border-radius: 14px; }
+  .franja-texto { white-space: normal; padding: 12px 0 12px 18px; line-height: 1.4; }
+  .vumetro { display: none; }
+  .estante { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 46px 18px; padding: 30px 16px; }
+  .guia-fila { grid-template-columns: 1fr; gap: 6px; }
+  .guia-sigue { grid-column: auto; }
+  .teclas div { grid-template-columns: 1fr; gap: 2px; }
+  .seccion { margin-top: 50px; }
+  .contenido { padding: 50px 14px 40px; }
+}
+/* En pantallas táctiles la zona de toque de las teclas del panel crece hasta 44 px (RNF-03) */
+@media (pointer: coarse) {
+  .pulsador::after { inset: -12px -3px; }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .crt, .rotulo, .centro, .rueda, .cd-etiqueta, .cd-brillo { animation: none !important; }
-  .cd, .estuche { transition: none; }
-  body::after { display: none; }
-  .tele { transition: none; }
-  * { scroll-behavior: auto; }
+  html { scroll-behavior: auto; }
+  .carrusel-pista { scroll-behavior: auto; }
+  .rotulo, .centro, .rueda, .cd-etiqueta, .cd-brillo, .apagada p, .pausa, .on-air-luz, .punto-vivo, .tecla-canal::after, .vumetro i,
+  .pantalla.encendiendo::before, .pantalla.apagando::before, .pantalla.encendiendo > .reproductor-host, .pantalla.cambiando > .reproductor-host { animation: none !important; }
+  .pantalla.encendiendo .cortinilla, .pantalla.intro .cortinilla, .pantalla.cambio-av .pantalla-av { display: none; }
+  .cd, .estuche, .perilla-cara, .perilla-chica-cara, .logo, .menu-item, .tecla-canal, .guia-fila, .funda, .monitor, .cartel { transition: none; }
 }

@@ -58,11 +58,25 @@ test('RNF-04: el reproductor usa el dominio sin cookies y no hay analítica', ()
   assert.doesNotMatch(todoElCodigo, /document\.cookie/);
 });
 
-test('RNF-05: no hay logotipos ni imágenes en la página', () => {
-  assert.doesNotMatch(html, /<img\b|<picture\b|<svg\b/i);
-  assert.doesNotMatch(css, /url\(/i);
-  const archivos = readdirSync(new URL('../css', import.meta.url));
-  assert.deepEqual(archivos.filter((f) => /\.(png|jpe?g|gif|svg|webp|ico)$/i.test(f)), []);
+test('RNF-05: sin logotipos ajenos; la única imagen propia es la foto original de la tele', () => {
+  assert.doesNotMatch(html, /<img\b|<picture\b/i);
+  // El CSS solo enlaza la foto de la tele (css/img/tele.webp) y fuentes alojadas en el proyecto (css/fonts/*.woff2)
+  const enlaces = [...css.matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)/gi)].map((m) => m[1]);
+  const imagenes = enlaces.filter((u) => u.startsWith('img/'));
+  const fuentes = enlaces.filter((u) => u.startsWith('fonts/'));
+  assert.ok(imagenes.length > 0);
+  for (const u of enlaces) assert.match(u, /^(img\/[a-z0-9-]+\.webp|fonts\/[a-z0-9-]+\.woff2)$/, `recurso no permitido en el CSS: ${u}`);
+  // css/ no tiene imágenes sueltas y css/img solo tiene la tele en webp, sin nombres de marca
+  const sueltas = readdirSync(new URL('../css', import.meta.url)).filter((f) => /\.(png|jpe?g|gif|svg|webp|avif|ico)$/i.test(f));
+  assert.deepEqual(sueltas, []);
+  const propias = readdirSync(new URL('../css/img', import.meta.url));
+  assert.deepEqual(propias, ['tele.webp']);
+  for (const u of imagenes) assert.ok(propias.includes(u.slice(4)), `no existe css/${u}`);
+  // css/fonts: solo woff2, con su licencia libre al lado
+  const archivosFuentes = readdirSync(new URL('../css/fonts', import.meta.url));
+  for (const f of archivosFuentes) assert.match(f, /\.woff2$|^(OFL|LICENSE)-[A-Za-z]+\.txt$/, `archivo no permitido en css/fonts: ${f}`);
+  for (const u of fuentes) assert.ok(archivosFuentes.includes(u.slice(6)), `no existe css/${u}`);
+  assert.ok(archivosFuentes.some((f) => f.endsWith('.txt')), 'faltan las licencias de las fuentes');
 });
 
 test('RNF-06: todo video del catálogo figura en la tabla de validación', () => {
@@ -74,9 +88,9 @@ test('el texto del usuario nunca se inserta como HTML', () => {
   assert.doesNotMatch(todoElCodigo, /innerHTML|outerHTML|insertAdjacentHTML|document\.write/);
 });
 
-test('RNF-05: las únicas imágenes son portadas del servidor de Apple Music y se piden sin referrer', () => {
+test('RNF-05: las únicas imágenes son portadas de Apple Music o TMDB y se piden sin referrer', () => {
   for (const v of CATALOGO.videos) {
-    if (v.portada !== undefined) assert.match(v.portada, /^https:\/\/is[1-5]-ssl\.mzstatic\.com\/image\/thumb\//, `${v.title}: portada fuera de Apple Music`);
+    if (v.portada !== undefined) assert.match(v.portada, /^https:\/\/(?:is[1-5]-ssl\.mzstatic\.com\/image\/thumb\/|image\.tmdb\.org\/t\/p\/w\d+\/)/, `${v.title}: portada fuera de Apple Music o TMDB`);
   }
   assert.match(leer('src/ui/discoteca.js'), /referrerpolicy: 'no-referrer'/);
 });
@@ -86,4 +100,14 @@ test('REQ-19: la tele tiene POWER, CH, VOL, MUTE, MENU y FAV, y la guía es un d
     assert.match(html, new RegExp(`data-accion="${accion}"`));
   }
   assert.match(html, /id="guia"[^>]*role="dialog"[^>]*aria-modal="true"/);
+});
+
+test('REQ-22: menú de secciones, ON AIR, reloj, consola, ruleta de sintonía y PLAY en la tele', () => {
+  for (const id of ['inicio', 'discoteca', 'videoteca', 'programacion', 'canales']) {
+    assert.match(html, new RegExp(`id="${id}"`));
+    assert.match(html, new RegExp(`href="#${id}"`));
+  }
+  for (const id of ['on-air', 'reloj', 'consola-canal', 'consola-ahora', 'consola-sigue', 'guia-lista', 'canales-lista']) assert.match(html, new RegExp(`id="${id}"`));
+  assert.match(html, /id="ruleta"[^>]*role="slider"/);
+  assert.match(html, /data-accion="pausa"/);
 });

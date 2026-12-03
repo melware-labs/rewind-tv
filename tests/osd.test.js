@@ -8,7 +8,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  ajustarVolumen, cabeceraCanal, duracionEstatica, lineaVideo, MS_ESTATICA, MS_OSD, textoVolumen,
+  ajustarVolumen, cabeceraCanal, cabeceraFuente, nombreFuente, duracionEstatica, lineaVideo, MS_ESTATICA, MS_OSD, textoVolumen,
 } from '../src/domain/osd.js';
 import { estadoInicial } from '../src/domain/estado.js';
 
@@ -36,6 +36,13 @@ test('REQ-04: el OSD muestra número, nombre del canal, título y artista', () =
   assert.equal(cabeceraCanal(3, 'Marvel'), 'CH 03  MARVEL');
   assert.equal(cabeceraCanal(8, 'Mi parrilla'), 'CH 08  MI PARRILLA');
   assert.equal(lineaVideo({ title: 'Umbrella', artist: 'Rihanna' }), 'Umbrella · Rihanna');
+});
+
+test('REQ-04: lo elegido en la Discoteca o la Videoteca entra por AV con su aparato', () => {
+  assert.equal(cabeceraFuente('vhs'), 'AV  CINTA VHS');
+  assert.equal(cabeceraFuente('cd'), 'AV  VIDEO CD');
+  assert.equal(nombreFuente('casete'), 'Casete');
+  assert.equal(nombreFuente('otro'), 'Vídeo');
 });
 
 test('REQ-04: el OSD dura 3 segundos', () => {
