@@ -10,6 +10,7 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 ## [Sin publicar]
 
 ### Cambiado
+- Se quitaron todos los tráilers. Series y películas se reparten en 5 canales (Multiverso Marvel, Cartoon Club, Teen Zone, Cine en Casa y Soundtrack FM de canciones). Mi parrilla pasa al canal 12.
 - Catálogo solo con contenido completo: se quitaron todas las escenas. 11 canales con nombre propio y 40 videoclips oficiales de la época MTV repartidos por género (REQ-17).
 - El reproductor se recorta para que no se vea el título de YouTube,.
 - Canales de dos cifras: un 1 espera un momento por si sigue otro dígito.

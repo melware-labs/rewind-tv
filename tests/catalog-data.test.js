@@ -16,10 +16,10 @@ test('REQ-08, REQ-09: el catálogo real es válido y no descarta ninguna entrada
   assert.deepEqual(r.value.descartados, []);
 });
 
-test('REQ-02: hay 11 canales y el 11 es la parrilla', () => {
+test('REQ-02: hay 12 canales y el 12 es la parrilla', () => {
   const r = validarCatalogo(CATALOGO);
-  assert.equal(r.value.canales.length, 11);
-  assert.equal(r.value.canales[10].tipo, 'parrilla');
+  assert.equal(r.value.canales.length, 12);
+  assert.equal(r.value.canales[11].tipo, 'parrilla');
 });
 
 test('REQ-02: cada canal con programación fija tiene al menos un video', () => {
@@ -40,17 +40,25 @@ test('REQ-14: todos los videos tienen duración, necesaria para la emisión en d
   for (const v of r.value.videos) assert.ok(Number.isInteger(v.duration) && v.duration >= 10, v.title);
 });
 
-test('REQ-16: los canales de fandom con canciones llevan nota y tienen tráilers como anuncios', () => {
+test('REQ-16: las canciones ligadas a una obra llevan nota', () => {
   const r = validarCatalogo(CATALOGO);
-  for (const n of [7, 8]) assert.ok(r.value.videos.some((v) => v.channel === n && v.kind === 'anuncio'), `canal ${n} sin anuncios`);
   const canciones = r.value.videos.filter((x) => x.kind === 'cancion');
   assert.ok(canciones.length >= 6);
   for (const v of canciones) assert.ok(v.nota, `falta la nota de ${v.title}`);
 });
 
-test('REQ-18: los tráilers solo van como anuncios en los canales 7 y 8', () => {
+test('REQ-17: no hay tráilers en el catálogo', () => {
   const r = validarCatalogo(CATALOGO);
-  for (const v of r.value.videos.filter((x) => x.kind === 'anuncio')) assert.ok(v.channel === 7 || v.channel === 8, v.title);
+  assert.equal(r.value.videos.filter((v) => v.kind === 'anuncio').length, 0);
+});
+
+test('REQ-17: hay varios canales de series y películas, no solo uno', () => {
+  const r = validarCatalogo(CATALOGO);
+  for (const n of [7, 9, 10, 11]) {
+    const del = r.value.videos.filter((v) => v.channel === n && (v.kind === 'episodio' || v.kind === 'pelicula'));
+    assert.ok(del.length >= 3, `el canal ${n} tiene pocos programas`);
+  }
+  assert.ok(r.value.videos.filter((v) => v.kind === 'pelicula').every((v) => v.channel === 11 || v.channel === 7));
 });
 
 test('REQ-17: solo hay contenido completo, sin escenas ni recortes', () => {
