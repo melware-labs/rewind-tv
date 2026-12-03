@@ -68,3 +68,46 @@ export function textoVolumen(volumen, silencio) {
 export function duracionEstatica(reducirMovimiento, ms = MS_ESTATICA) {
   return reducirMovimiento ? 0 : ms;
 }
+
+/** Milisegundos que se muestra el rótulo al empezar un video (REQ-15). */
+export const MS_ROTULO = 8000;
+
+const ETIQUETA_TIPO = { videoclip: 'VIDEOCLIP', cancion: 'CANCIÓN', trailer: 'TRÁILER', clip: 'ESCENA' };
+
+/**
+ * Etiqueta del tipo de video para el rótulo.
+ * @spec REQ-15
+ * @param {string} kind
+ * @returns {string}
+ */
+export function etiquetaTipo(kind) {
+  return ETIQUETA_TIPO[kind] ?? '';
+}
+
+/**
+ * Texto del modo de emisión.
+ * @spec REQ-14
+ * @param {boolean} directo
+ * @returns {string}
+ */
+export function textoModo(directo) {
+  return directo ? 'EN DIRECTO' : 'A LA CARTA';
+}
+
+/**
+ * Líneas del rótulo estilo canal de música.
+ * @spec REQ-15, REQ-16
+ * @param {import('./catalog.js').Video} video
+ * @param {import('./catalog.js').Video | null} siguiente
+ * @returns {{ etiqueta: string, artista: string, titulo: string, detalle: string, nota: string, continuacion: string }}
+ */
+export function textoRotulo(video, siguiente) {
+  return {
+    etiqueta: 'AHORA SUENA',
+    artista: video.artist,
+    titulo: video.title,
+    detalle: `${video.year} · ${etiquetaTipo(video.kind)}`,
+    nota: video.nota ?? '',
+    continuacion: siguiente ? `A CONTINUACIÓN: ${siguiente.artist} · ${siguiente.title}` : 'A CONTINUACIÓN: fin de la lista',
+  };
+}

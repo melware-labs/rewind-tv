@@ -9,6 +9,13 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
 ## [Sin publicar]
 
+### Agregado
+- Tele en directo según el reloj, con botón EN VIVO (tecla L) y modo a la carta (REQ-14).
+- Rótulo AHORA SUENA / A CONTINUACIÓN de 8 s, tecla I (REQ-15).
+- Canciones ligadas a cada fandom, con nota verificada (REQ-16).
+- Canal 8 de series de los 90 y 2000 (REQ-17). Mi parrilla pasa al canal 9.
+- El reproductor ya no muestra controles de pausa ni avance.
+
 ### Added
 - Bootstrap del proyecto: configuración, archivos de activación, licencia MIT y README.
 - Especificaciones (REQ-01 a REQ-13, RNF-01 a RNF-07) y sistema de diseño.

@@ -16,10 +16,10 @@ test('REQ-08, REQ-09: el catálogo real es válido y no descarta ninguna entrada
   assert.deepEqual(r.value.descartados, []);
 });
 
-test('REQ-02: hay 8 canales y el 8 es la parrilla', () => {
+test('REQ-02: hay 9 canales y el 9 es la parrilla', () => {
   const r = validarCatalogo(CATALOGO);
-  assert.equal(r.value.canales.length, 8);
-  assert.equal(r.value.canales[7].tipo, 'parrilla');
+  assert.equal(r.value.canales.length, 9);
+  assert.equal(r.value.canales[8].tipo, 'parrilla');
 });
 
 test('REQ-02: cada canal con programación fija tiene al menos un video', () => {
@@ -33,4 +33,25 @@ test('REQ-02: cada canal con programación fija tiene al menos un video', () => 
 test('REQ-08: los videoclips son de antes de 2010', () => {
   const r = validarCatalogo(CATALOGO);
   for (const v of r.value.videos.filter((x) => x.channel <= 2)) assert.ok(v.year < 2010, v.title);
+});
+
+test('REQ-14: todos los videos tienen duración, necesaria para la emisión en directo', () => {
+  const r = validarCatalogo(CATALOGO);
+  for (const v of r.value.videos) assert.ok(Number.isInteger(v.duration) && v.duration >= 10, v.title);
+});
+
+test('REQ-16: los canales de fandom mezclan tráilers con canciones que llevan nota', () => {
+  const r = validarCatalogo(CATALOGO);
+  for (const n of [4, 5, 7]) {
+    const del = r.value.videos.filter((v) => v.channel === n);
+    assert.ok(del.some((v) => v.kind === 'trailer'), `canal ${n} sin tráilers`);
+    assert.ok(del.some((v) => v.kind === 'cancion'), `canal ${n} sin canciones`);
+  }
+  for (const v of r.value.videos.filter((x) => x.kind === 'cancion')) assert.ok(v.nota, `falta la nota de ${v.title}`);
+});
+
+test('REQ-17: el canal 8 de series tiene Daria, Friends, La niñera, Malcolm y Celebrity Deathmatch', () => {
+  const r = validarCatalogo(CATALOGO);
+  const series = new Set(r.value.videos.filter((v) => v.channel === 8 && v.kind === 'clip').map((v) => v.artist));
+  for (const s of ['Daria', 'Friends', 'La niñera', 'Malcolm el de en medio', 'Celebrity Deathmatch']) assert.ok(series.has(s), s);
 });

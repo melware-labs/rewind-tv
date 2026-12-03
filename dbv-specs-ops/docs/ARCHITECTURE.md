@@ -37,6 +37,9 @@
 │   │   ├── channels.js       # zapping y reproducción continua (REQ-02, REQ-03, REQ-06)
 │   │   ├── search.js         # normalización y búsqueda (REQ-10)
 │   │   ├── playlist.js       # favoritos y parrilla (REQ-11)
+│   │   ├── directo.js        # posición en directo según el reloj (REQ-14)
+│   │   ├── osd.js            # textos del OSD y de los rótulos (REQ-04, REQ-05, REQ-15)
+│   │   ├── estado.js         # estado inicial de la tele (REQ-01)
 │   │   └── storage.js        # guardar y leer con validación (REQ-12)
 │   └── ui/                   # DOM y efectos
 │       ├── player.js         # envoltorio de YouTube + errores (REQ-01, REQ-13)
@@ -65,6 +68,10 @@
 - **Un solo `return`** al final de cada función tras las Guard Clauses, y **patrón Result** (`{ ok: true, value } | { ok: false, error }`) en las operaciones que pueden fallar (validación, almacenamiento). Sin `any`: tipos JSDoc (`@typedef`).
 - **Excepciones:** se capturan solo las concretas (`SyntaxError` al leer JSON, `DOMException` al guardar).
 - **Cabecera** de `project.config.md` en todo archivo nuevo y `@spec REQ-NN` en lo que implementa un requisito.
+
+### Tele en directo (REQ-14)
+- `posicionEnDirecto(videos, ahoraMs)` es una función pura: suma las duraciones del canal, toma `ahora mod ciclo` y devuelve el índice y el segundo. Sin servidor ni sincronización: el reloj es la única fuente. El reproductor se carga con `loadVideoById({ videoId, startSeconds })`.
+- El reproductor se muestra sin controles (`controls: 0`) y con `pointer-events: none`: en directo no se pausa ni se avanza.
 
 ### Gestión de Estado
 - Un único objeto de estado inmutable (`{ canal, indice, encendida, volumen, silencio, favoritos }`) y funciones que devuelven un estado nuevo; `main.js` lo guarda y repinta. Las funciones de `domain/` no tocan el DOM, por eso se prueban con `node:test`.

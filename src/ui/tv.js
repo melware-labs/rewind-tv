@@ -5,16 +5,17 @@
 // Built with dbv-specs-ops · https://github.com/davidbuenov/dbv-specs-ops
 // =============================================================================
 
-import { duracionEstatica, MS_OSD } from '../domain/osd.js';
+import { duracionEstatica, MS_OSD, MS_ROTULO } from '../domain/osd.js';
 
 /**
  * Pantalla de la tele: OSD, estática entre canales, avisos y estado apagado.
- * @spec REQ-04, REQ-07, REQ-13
+ * @spec REQ-04, REQ-07, REQ-13, REQ-15
  * @param {Record<string, HTMLElement>} refs
  */
 export function crearTele(refs) {
-  const { osd, estatica, apagada, aviso, avisoTexto, avisoEnlace, sinPrograma, luz } = refs;
+  const { rotulo, osd, estatica, apagada, aviso, avisoTexto, avisoEnlace, sinPrograma, luz } = refs;
   let temporizadorOsd = null;
+  let temporizadorRotulo = null;
 
   const reducirMovimiento = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -23,6 +24,23 @@ export function crearTele(refs) {
     osd.hidden = false;
     clearTimeout(temporizadorOsd);
     temporizadorOsd = setTimeout(() => { osd.hidden = true; }, MS_OSD);
+  }
+
+  /** Rótulo inferior estilo canal de música (REQ-15). Sin animación si se pide reducir movimiento. */
+  function mostrarRotulo(texto) {
+    for (const [clave, valor] of Object.entries(texto)) {
+      const nodo = rotulo.querySelector(`[data-campo="${clave}"]`);
+      if (nodo) { nodo.textContent = valor; nodo.hidden = valor === ''; }
+    }
+    rotulo.classList.toggle('sin-animacion', reducirMovimiento());
+    rotulo.hidden = false;
+    clearTimeout(temporizadorRotulo);
+    temporizadorRotulo = setTimeout(() => { rotulo.hidden = true; }, MS_ROTULO);
+  }
+
+  function ocultarRotulo() {
+    clearTimeout(temporizadorRotulo);
+    rotulo.hidden = true;
   }
 
   function ocultarOsd() {
@@ -68,6 +86,7 @@ export function crearTele(refs) {
     luz.classList.toggle('on', encendida);
     if (!encendida) {
       ocultarOsd();
+      ocultarRotulo();
       aviso.hidden = true;
       sinPrograma.hidden = true;
     }
@@ -89,5 +108,5 @@ export function crearTele(refs) {
     sinPrograma.hidden = texto === null;
   }
 
-  return { mostrarOsd, ocultarOsd, pasarEstatica, encender, mostrarAviso, ocultarAviso, mostrarSinPrograma };
+  return { mostrarRotulo, ocultarRotulo, mostrarOsd, ocultarOsd, pasarEstatica, encender, mostrarAviso, ocultarAviso, mostrarSinPrograma };
 }

@@ -30,7 +30,8 @@ export function crearPanelBusqueda(refs, acciones) {
         el('li', { class: 'fila' },
           el('button', { type: 'button', class: 'fila-texto', onclick: () => acciones.reproducir(video) },
             el('strong', {}, video.title),
-            el('span', {}, `${video.artist} · ${video.year} · Canal ${video.channel}: ${acciones.nombreCanal(video.channel)}`)),
+            el('span', {}, `${video.artist} · ${video.year} · Canal ${video.channel}: ${acciones.nombreCanal(video.channel)}`),
+            ...(video.nota ? [el('span', { class: 'nota' }, video.nota)] : [])),
           el('button', {
             type: 'button', class: 'mini fav', 'aria-pressed': String(fav), 'data-clave': `fav:${video.id}`,
             'aria-label': `${fav ? 'Quitar de' : 'Añadir a'} favoritos: ${video.title}`,

@@ -23,6 +23,12 @@
 - [x] **T10** — Paneles de buscador, favoritos y parrilla (REQ-10, REQ-11)
 - [~] **T11** — /test hecho (60 tests, todos los REQ y RNF verificables con test); faltan /code-simplify, /ship, video y entrega
 
+- [x] **T12** — Catálogo con tipo, duración y nota; 6 canciones verificadas (REQ-08, REQ-09, REQ-16)
+- [x] **T13** — Posición en directo (REQ-14)
+- [x] **T14** — Textos de rótulo y búsqueda por nota (REQ-15, REQ-16)
+- [x] **T15** — Interfaz: directo, EN VIVO y rótulos (REQ-14, REQ-15)
+- [x] **T16** — Tests de trazabilidad y tabla del catálogo
+
 ## Deuda Técnica
 *Mejoras detectadas fuera del foco de la tarea actual, para abordarlas después.*
 

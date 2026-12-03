@@ -32,10 +32,10 @@ export function cargarApiYouTube() {
 
 /**
  * Envoltorio del reproductor de YouTube (dominio sin cookies, RNF-04).
- * @spec REQ-01, REQ-06, REQ-13
+ * @spec REQ-01, REQ-06, REQ-13, REQ-14
  * @param {string} idElemento
  * @param {{ volumen: number, onFin: () => void, onError: (codigo: number) => void, onReproduciendo: () => void }} opciones
- * @returns {Promise<{ cargar: (id: string) => void, volumen: (n: number) => void, silenciar: (s: boolean) => void, detener: () => void }>}
+ * @returns {Promise<{ cargar: (id: string, segundos?: number) => void, volumen: (n: number) => void, silenciar: (s: boolean) => void, detener: () => void }>}
  */
 export async function crearReproductor(idElemento, opciones) {
   const YT = await cargarApiYouTube();
@@ -46,7 +46,7 @@ export async function crearReproductor(idElemento, opciones) {
       host: 'https://www.youtube-nocookie.com',
       width: '100%',
       height: '100%',
-      playerVars: { autoplay: 1, rel: 0, modestbranding: 1, playsinline: 1, origin: window.location.origin },
+      playerVars: { autoplay: 1, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3, rel: 0, modestbranding: 1, playsinline: 1, origin: window.location.origin },
       events: {
         onReady: () => {
           listo = true;
@@ -54,7 +54,11 @@ export async function crearReproductor(idElemento, opciones) {
           if (pendiente !== null) jugador.loadVideoById(pendiente);
           pendiente = null;
           resolver({
-            cargar: (id) => (listo ? jugador.loadVideoById(id) : (pendiente = id)),
+            cargar: (id, segundos = 0) => {
+              const datos = { videoId: id, startSeconds: Math.max(0, Math.floor(segundos)) };
+              if (listo) jugador.loadVideoById(datos);
+              else pendiente = datos;
+            },
             volumen: (n) => jugador.setVolume(n),
             silenciar: (s) => (s ? jugador.mute() : jugador.unMute()),
             detener: () => jugador.stopVideo(),

@@ -9,8 +9,9 @@ import { CATALOGO } from './data/catalog.js';
 import { validarCatalogo } from './domain/catalog.js';
 import { canalAnterior, canalDesdeTexto, canalSiguiente, indiceSiguiente, videosDelCanal } from './domain/channels.js';
 import { clasificarErrorReproductor, SEGUNDOS_AVISO, urlDeYouTube } from './domain/playback.js';
+import { posicionEnDirecto, siguienteEnDirecto } from './domain/directo.js';
 import { estadoInicial } from './domain/estado.js';
-import { ajustarVolumen, cabeceraCanal, lineaVideo, textoVolumen } from './domain/osd.js';
+import { ajustarVolumen, cabeceraCanal, lineaVideo, textoModo, textoRotulo, textoVolumen } from './domain/osd.js';
 import { alternarFavorito, esFavorito, moverFavorito } from './domain/playlist.js';
 import { buscarVideos } from './domain/search.js';
 import { cargarPreferencias, guardarPreferencias, preferenciasPorDefecto } from './domain/storage.js';
@@ -35,7 +36,7 @@ function obtenerAlmacen() {
 
 function iniciar() {
   const tele = crearTele({
-    osd: $('osd'), estatica: $('estatica'), apagada: $('apagada'), aviso: $('aviso'),
+    rotulo: $('rotulo'), osd: $('osd'), estatica: $('estatica'), apagada: $('apagada'), aviso: $('aviso'),
     avisoTexto: $('aviso-texto'), avisoEnlace: $('aviso-enlace'), sinPrograma: $('sin-programa'), luz: $('luz'),
   });
   const catalogo = validarCatalogo(CATALOGO);
@@ -53,6 +54,7 @@ function iniciar() {
   const canalParrilla = canales.find((c) => c.tipo === 'parrilla')?.numero ?? total;
   const estado = estadoInicial(prefs, total);
   let reproductor = null;
+  let segundos = 0;
   let temporizadorAviso = null;
   let fallos = 0;
   let digitos = '';
@@ -69,7 +71,20 @@ function iniciar() {
     $('btn-fav').setAttribute('aria-label', marcado ? 'Quitar de favoritos' : 'Marcar como favorito');
   }
 
-  /** @spec REQ-01, REQ-04, REQ-07 */
+  /** El video que viene después del actual, o null si no hay (último de la parrilla). */
+  function siguienteVideo() {
+    const videosCanal = lista();
+    if (estado.canal === canalParrilla) return videosCanal[estado.indice + 1] ?? null;
+    return videosCanal.length > 1 ? videosCanal[(estado.indice + 1) % videosCanal.length] : null;
+  }
+
+  /** @spec REQ-15, REQ-16 */
+  function mostrarRotuloActual() {
+    const video = lista()[estado.indice];
+    if (estado.encendida && video) tele.mostrarRotulo(textoRotulo(video, siguienteVideo()));
+  }
+
+  /** @spec REQ-01, REQ-04, REQ-07, REQ-14, REQ-15 */
   function reproducirActual(conEstatica) {
     clearTimeout(temporizadorAviso);
     tele.ocultarAviso();
@@ -78,20 +93,55 @@ function iniciar() {
     if (conEstatica) tele.pasarEstatica();
     if (video) {
       tele.mostrarSinPrograma(null);
-      if (reproductor) reproductor.cargar(video.id);
-      tele.mostrarOsd([cabecera, lineaVideo(video)]);
+      if (reproductor) reproductor.cargar(video.id, segundos);
+      tele.mostrarOsd([cabecera, lineaVideo(video), textoModo(estado.directo)]);
+      mostrarRotuloActual();
     } else {
       tele.mostrarSinPrograma('SIN PROGRAMACIÓN');
+      tele.ocultarRotulo();
       if (reproductor) reproductor.detener();
       tele.mostrarOsd([cabecera]);
     }
     actualizarBotonFavorito();
   }
 
-  /** @spec REQ-06 */
-  function alFinDeVideo() {
+  /** Coloca el canal en la posición que marca el reloj (REQ-14). */
+  function sintonizarDirecto() {
+    const posicion = posicionEnDirecto(lista(), Date.now());
+    estado.directo = posicion !== null;
+    estado.indice = posicion?.indice ?? 0;
+    segundos = posicion?.segundos ?? 0;
+  }
+
+  /** Pasa al siguiente video desde el segundo 0 (REQ-06, y tras un error REQ-13). */
+  function avanzarDesdeElInicio() {
     estado.indice = indiceSiguiente(estado.indice, lista().length);
+    segundos = 0;
     reproducirActual(false);
+  }
+
+  /** @spec REQ-06, REQ-14 */
+  function alFinDeVideo() {
+    if (estado.directo) {
+      const siguiente = siguienteEnDirecto(lista(), estado.indice, Date.now());
+      estado.indice = siguiente.indice;
+      segundos = siguiente.segundos;
+      reproducirActual(false);
+    } else {
+      avanzarDesdeElInicio();
+    }
+  }
+
+  /** Vuelve a la emisión en directo del canal actual. @spec REQ-14 */
+  function volverAlDirecto() {
+    if (!estado.encendida) return;
+    if (estado.canal === canalParrilla) {
+      tele.mostrarOsd(['Mi parrilla no tiene directo', 'Cambia a otro canal']);
+      return;
+    }
+    fallos = 0;
+    sintonizarDirecto();
+    reproducirActual(true);
   }
 
   /** @spec REQ-13 */
@@ -105,11 +155,12 @@ function iniciar() {
       tele.mostrarAviso(`${info.mensaje} Ningún video de este canal se puede ver ahora.`, enlace);
     } else {
       tele.mostrarAviso(`${info.mensaje} Pasando al siguiente en ${SEGUNDOS_AVISO} s.`, enlace);
-      temporizadorAviso = setTimeout(alFinDeVideo, SEGUNDOS_AVISO * 1000);
+      temporizadorAviso = setTimeout(avanzarDesdeElInicio, SEGUNDOS_AVISO * 1000);
     }
   }
 
-  async function alternarEnergia() {
+  /** @param {boolean} conservar Si es true se respeta el video ya elegido (a la carta). */
+  async function alternarEnergia(conservar = false) {
     estado.encendida = !estado.encendida;
     tele.encender(estado.encendida);
     clearTimeout(temporizadorAviso);
@@ -129,7 +180,14 @@ function iniciar() {
           tele.mostrarAviso('No se pudo cargar el reproductor de YouTube. Revisa tu conexión y abre la página con start.cmd, no con doble clic.', null);
         }
       }
-      if (estado.encendida) reproducirActual(true);
+      if (estado.encendida) {
+        if (!conservar) {
+          estado.directo = false;
+          segundos = 0;
+          if (estado.canal !== canalParrilla) sintonizarDirecto();
+        }
+        reproducirActual(true);
+      }
     }
   }
 
@@ -138,6 +196,9 @@ function iniciar() {
     if (!estado.encendida) return;
     estado.canal = numero;
     estado.indice = 0;
+    segundos = 0;
+    estado.directo = false;
+    if (numero !== canalParrilla) sintonizarDirecto();
     fallos = 0;
     guardar();
     reproducirActual(true);
@@ -207,10 +268,12 @@ function iniciar() {
   function verVideo(canal, indice) {
     estado.canal = canal;
     estado.indice = indice;
+    estado.directo = false;
+    segundos = 0;
     fallos = 0;
     guardar();
     if (estado.encendida) reproducirActual(true);
-    else alternarEnergia();
+    else alternarEnergia(true);
   }
 
   const panelBusqueda = crearPanelBusqueda(
@@ -235,7 +298,7 @@ function iniciar() {
   );
 
   conectarMando($('mando'), {
-    energia: alternarEnergia,
+    energia: () => alternarEnergia(false),
     'canal-mas': () => irACanal(canalSiguiente(estado.canal, total)),
     'canal-menos': () => irACanal(canalAnterior(estado.canal, total)),
     'vol-mas': () => cambiarVolumen(10),
@@ -243,6 +306,8 @@ function iniciar() {
     silencio: alternarSilencio,
     digito: teclearDigito,
     favorito: alternarFavoritoActual,
+    directo: volverAlDirecto,
+    rotulo: mostrarRotuloActual,
   });
 
   tele.encender(false);

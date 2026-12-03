@@ -2,7 +2,7 @@
 
 > **Fase:** `/spec` (Especificación)
 > **Estado:** Validado por Melany (2026-12-03); los IDs de video se validan en /build (RNF-06)
-> **Última Revisión:** 2026-12-03
+> **Última Revisión:** 2026-12-03 (v2: REQ-14, REQ-15 y REQ-16)
 
 ---
 
@@ -34,12 +34,18 @@
 - [ ] **REQ-07 · Efectos retro:** La pantalla tiene líneas de barrido y viñeteado tipo tubo, y entre canales se ve estática durante 0,5 s. Con la preferencia del sistema `prefers-reduced-motion` la estática y el parpadeo se sustituyen por un cambio inmediato.
 
 ### Contenido
-- [ ] **REQ-08 · Catálogo de datos:** Los videos viven en un archivo de datos propio, separado de la lógica. Cada entrada tiene: ID de video de YouTube (11 caracteres), título, artista o serie, año y canal. No hay ningún video en el catálogo que Melany no haya validado (RNF-06).
-- [ ] **REQ-09 · Validación del catálogo:** Al cargar, el catálogo se valida: se descartan las entradas con ID mal formado, campos vacíos, canal inexistente o, en los canales 1 y 2, un año fuera de su rango; se avisa en consola de cuáles y la tele sigue funcionando con las válidas.
+- [ ] **REQ-08 · Catálogo de datos:** Los videos viven en un archivo de datos propio, separado de la lógica. Cada entrada tiene: ID de video de YouTube (11 caracteres), título, artista o serie, año, canal, tipo (`videoclip`, `cancion` o `trailer`), duración en segundos y, opcionalmente, una nota. No hay ningún video en el catálogo que Melany no haya validado (RNF-06).
+- [ ] **REQ-09 · Validación del catálogo:** Al cargar, el catálogo se valida: se descartan las entradas con ID mal formado, campos vacíos, tipo desconocido, duración que no sea un entero entre 10 y 7200 segundos, nota de más de 120 caracteres, canal inexistente o, en los canales 1 y 2, un año fuera de su rango; se avisa en consola de cuáles y la tele sigue funcionando con las válidas.
 - [ ] **REQ-10 · Buscador global:** Un campo de búsqueda filtra todo el catálogo por título, artista o serie y año, sin distinguir mayúsculas ni acentos. Elegir un resultado cambia al canal del video y lo reproduce. Sin resultados, muestra un mensaje claro.
 - [ ] **REQ-11 · Favoritos y Mi parrilla:** Cada video se puede marcar o desmarcar como favorito. Los favoritos forman el canal 8, Mi parrilla, que se puede reordenar y de la que se puede quitar videos. Si está vacía, el canal 8 muestra una pantalla de "sin programación".
 - [ ] **REQ-12 · Persistencia local:** Favoritos, orden de la parrilla, volumen y último canal se guardan en el navegador y se recuperan al volver. Si los datos guardados están corruptos o el navegador no permite guardar, la tele arranca con los valores por defecto sin errores visibles.
 - [ ] **REQ-13 · Video no disponible:** Si YouTube informa de que un video no se puede reproducir o incrustar, la tele muestra un aviso con un enlace "Abrir en YouTube", y pasa al siguiente video tras 5 segundos sin quedarse en negro.
+
+### Tele en directo, rótulos y mezclas
+- [ ] **REQ-14 · Televisión en directo:** Los canales 1 a 8 emiten según el reloj: cada canal repite su lista en bucle y la posición (qué video y en qué segundo) se calcula con la hora, así que a la misma hora todos ven lo mismo. Al cambiar de canal se entra a mitad del video, como en una tele real. Mi parrilla (canal 9) empieza siempre desde el principio. Un video elegido en el buscador o en la parrilla se ve desde el principio ("a la carta"), y el botón EN VIVO (tecla L) vuelve a la emisión. El OSD indica EN DIRECTO o A LA CARTA. Si un video falla, el siguiente empieza en el segundo 0. El reproductor no muestra controles de pausa ni de avance, porque la tele en directo no se pausa.
+- [ ] **REQ-15 · Rótulos de canal de música:** Al empezar cada video aparece durante 8 segundos una barra inferior con AHORA SUENA (artista, título, año y tipo) y A CONTINUACIÓN (el siguiente del canal, o ninguno si es el último de la parrilla). La tecla I la vuelve a mostrar. Con la preferencia de reducir movimiento aparece sin animación.
+- [ ] **REQ-16 · Mezclas con sentido:** Los canales de fandom mezclan tráilers con canciones ligadas a la obra (que suenan en ella o son de su banda sonora). Cada canción lleva una nota con el vínculo, que se ve en el rótulo y en el buscador, y la búsqueda por el nombre de la serie también encuentra sus canciones. Solo se incluyen vínculos comprobados en una fuente y validados por Melany.
+- [ ] **REQ-17 · Canal de series de los 90 y 2000:** El canal 8 emite escenas e intros oficiales de La niñera, Friends, Daria, Malcolm el de en medio y Celebrity Deathmatch, solo de canales oficiales de YouTube. El año de cada escena es el de estreno de la serie. Las canciones de las intros (I'll Be There for You y Boss of Me) están en el canal 1 y en este, con su nota. Mi parrilla pasa a ser el canal 9.
 
 ### No funcionales
 - [ ] **RNF-01 · Sin dependencias ni compilación:** Solo HTML, CSS y JavaScript propios, sin librerías externas ni paso de build. La única llamada externa es el reproductor de YouTube.
@@ -71,9 +77,14 @@ No aplica: `Desktop AI Assistant: No`.
 - [x] Descargar o copiar videos: solo se incrustan desde YouTube.
 - [x] App móvil o de escritorio nativa.
 - [x] Subir videos propios.
+- [x] Cine y series clásicos de dominio público (canal extra): se estudiará después, verificando título por título.
 
 ## ⚠️ 6. Riesgos y Mitigación
 
+- **Riesgo:** Los relojes de los dispositivos pueden estar desajustados, así que la emisión en directo no coincidiría exactamente entre dos personas.
+  - **Mitigación:** Se usa `Date.now()` del dispositivo; unos segundos de diferencia no se notan, y se documenta. Las duraciones del catálogo son las que devuelve YouTube; si un video termina antes de lo previsto, se pasa al siguiente sin repetir el final.
+- **Riesgo:** Un vínculo entre canción y obra que no sea cierto.
+  - **Mitigación:** REQ-16 y RNF-06: cada nota se comprobó en Wikipedia y se muestra en `docs/CATALOGO.md` para que Melany la valide.
 - **Riesgo:** Muchos videoclips, sobre todo de discográficas, tienen la incrustación desactivada y no se reproducen dentro de la tele.
   - **Mitigación:** Al construir el catálogo se comprueba cada video; REQ-13 cubre los que fallen después, con enlace a YouTube y salto al siguiente.
 - **Riesgo:** Un video puede ser eliminado o hacerse privado con el tiempo.

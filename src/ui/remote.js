@@ -15,12 +15,14 @@ const TECLAS = {
   m: 'silencio',
   f: 'favorito',
   p: 'energia',
+  l: 'directo',
+  i: 'rotulo',
 };
 
 /**
  * Conecta el control remoto en pantalla y el teclado con las acciones de la tele.
  * Las teclas se ignoran mientras se escribe en un campo de texto.
- * @spec REQ-03, REQ-05, RNF-02
+ * @spec REQ-03, REQ-05, REQ-14, REQ-15, RNF-02
  * @param {HTMLElement} mando
  * @param {Record<string, (valor?: string) => void>} acciones
  */

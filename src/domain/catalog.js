@@ -9,10 +9,16 @@ import { ok, err } from './result.js';
 import { ID_VIDEO } from './storage.js';
 
 const TIPOS = ['musica', 'fandom', 'parrilla'];
+/** Tipos de video (REQ-08). */
+export const KINDS = ['videoclip', 'cancion', 'trailer', 'clip'];
+const DURACION_MIN = 10;
+const DURACION_MAX = 7200;
+const NOTA_MAX = 120;
 
 /**
  * @typedef {{ numero: number, nombre: string, tipo: 'musica' | 'fandom' | 'parrilla', desde?: number, hasta?: number }} Canal
- * @typedef {{ id: string, title: string, artist: string, year: number, channel: number }} Video
+ * @typedef {'videoclip' | 'cancion' | 'trailer' | 'clip'} Kind
+ * @typedef {{ id: string, title: string, artist: string, year: number, channel: number, kind: Kind, duration: number, nota?: string }} Video
  */
 
 function esTextoNoVacio(valor) {
@@ -33,6 +39,9 @@ function motivoDescarte(v, canales, idsVistos) {
   if (idsVistos.has(v.id)) return 'ID de video repetido';
   if (!esTextoNoVacio(v.title) || !esTextoNoVacio(v.artist)) return 'título o artista vacío';
   if (!Number.isInteger(v.year) || v.year < 1900 || v.year > 2100) return 'año no válido';
+  if (!KINDS.includes(v.kind)) return 'tipo no válido';
+  if (!Number.isInteger(v.duration) || v.duration < DURACION_MIN || v.duration > DURACION_MAX) return 'duración no válida';
+  if (v.nota !== undefined && (!esTextoNoVacio(v.nota) || v.nota.trim().length > NOTA_MAX)) return 'nota no válida';
   const canal = canales.get(v.channel);
   if (!canal) return 'canal inexistente';
   if (canal.tipo === 'parrilla') return 'el canal de la parrilla no admite videos fijos';
@@ -44,7 +53,7 @@ function motivoDescarte(v, canales, idsVistos) {
 
 /**
  * Valida el catálogo: descarta las entradas inválidas (y dice cuáles) y conserva el resto.
- * @spec REQ-08, REQ-09
+ * @spec REQ-08, REQ-09, REQ-16
  * @param {unknown} bruto
  * @returns {import('./result.js').Result<{ canales: Canal[], videos: Video[], descartados: { indice: number, motivo: string }[] }>}
  */
@@ -68,7 +77,8 @@ export function validarCatalogo(bruto) {
     const motivo = motivoDescarte(v, porNumero, ids);
     if (motivo === null) {
       ids.add(v.id);
-      videos.push({ id: v.id, title: v.title.trim(), artist: v.artist.trim(), year: v.year, channel: v.channel });
+      const limpio = { id: v.id, title: v.title.trim(), artist: v.artist.trim(), year: v.year, channel: v.channel, kind: v.kind, duration: v.duration };
+      videos.push(v.nota === undefined ? limpio : { ...limpio, nota: v.nota.trim() });
     } else {
       descartados.push({ indice, motivo });
     }

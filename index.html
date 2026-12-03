@@ -30,6 +30,14 @@
             <p id="aviso-texto"></p>
             <a id="aviso-enlace" href="#" target="_blank" rel="noopener noreferrer">Abrir en YouTube</a>
           </div>
+          <div class="rotulo" id="rotulo" hidden role="status">
+            <p class="rotulo-etiqueta" data-campo="etiqueta"></p>
+            <p class="rotulo-artista" data-campo="artista"></p>
+            <p class="rotulo-titulo" data-campo="titulo"></p>
+            <p class="rotulo-detalle" data-campo="detalle"></p>
+            <p class="rotulo-nota" data-campo="nota"></p>
+            <p class="rotulo-sigue" data-campo="continuacion"></p>
+          </div>
           <p class="osd" id="osd" hidden role="status" aria-live="polite"></p>
           <div class="crt" aria-hidden="true"></div>
         </div>
@@ -59,8 +67,10 @@
           <button type="button" class="btn" data-accion="digito" data-valor="9">9</button>
           <button type="button" class="btn" data-accion="digito" data-valor="0">0</button>
         </div>
+        <button type="button" class="btn btn-vivo" data-accion="directo" aria-label="Volver a la emisión en directo">&#9679; EN VIVO</button>
+        <button type="button" class="btn" data-accion="rotulo" aria-label="Mostrar el rótulo de este video">INFO</button>
         <button type="button" class="btn btn-fav" id="btn-fav" data-accion="favorito" aria-pressed="false" aria-label="Marcar como favorito">&#9733; FAV</button>
-        <p class="ayuda">Teclado: flechas arriba y abajo cambian de canal, izquierda y derecha el volumen, M silencio, F favorito, P encender.</p>
+        <p class="ayuda">Teclado: flechas arriba y abajo cambian de canal, izquierda y derecha el volumen, M silencio, F favorito, L volver al directo, I ver el rótulo, P encender.</p>
       </section>
     </div>
 

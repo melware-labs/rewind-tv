@@ -15,7 +15,7 @@ const canales = [
   { numero: 3, nombre: 'Marvel', tipo: 'fandom' },
   { numero: 8, nombre: 'Mi parrilla', tipo: 'parrilla' },
 ];
-const video = (extra = {}) => ({ id: 'abcdefghijk', title: 'Canción', artist: 'Artista', year: 1999, channel: 1, ...extra });
+const video = (extra = {}) => ({ id: 'abcdefghijk', title: 'Canción', artist: 'Artista', year: 1999, channel: 1, kind: 'videoclip', duration: 200, ...extra });
 
 test('REQ-09: un catálogo válido pasa entero', () => {
   const r = validarCatalogo({ channels: canales, videos: [video(), video({ id: 'bcdefghijkl', year: 2003, channel: 2 })] });
@@ -72,4 +72,21 @@ test('REQ-02: números de canal repetidos o con rango invertido se descartan', (
     videos: [],
   });
   assert.equal(r.value.canales.length, 1);
+});
+
+test('REQ-08, REQ-16: tipo, duración y nota se validan', () => {
+  const r = validarCatalogo({
+    channels: canales,
+    videos: [
+      video({ kind: 'otro' }),
+      video({ id: 'bcdefghijkl', duration: 5 }),
+      video({ id: 'cdefghijklm', duration: 90.5 }),
+      video({ id: 'defghijklmn', nota: '  ' }),
+      video({ id: 'efghijklmno', nota: 'x'.repeat(121) }),
+      video({ id: 'fghijklmnop', nota: '  Suena en una serie.  ', kind: 'cancion' }),
+    ],
+  });
+  assert.equal(r.value.videos.length, 1);
+  assert.equal(r.value.videos[0].nota, 'Suena en una serie.');
+  assert.equal(r.value.descartados.length, 5);
 });
