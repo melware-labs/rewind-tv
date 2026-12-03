@@ -15,12 +15,16 @@
 </head>
 <body>
   <main class="sala">
-    <h1 class="logo">Retro<span>Zap</span></h1>
+    <header class="cabecera">
+      <h1 class="logo">Retro<span>Zap</span></h1>
+      <p class="eslogan">Tele retro 24/7</p>
+    </header>
 
     <div class="aparato">
       <section class="tele" aria-label="Televisor">
         <div class="pantalla" id="pantalla">
           <div class="reproductor-host"><div id="reproductor"></div></div>
+          <div class="banda-titulo" aria-hidden="true"></div>
           <canvas class="estatica" id="estatica" hidden aria-hidden="true"></canvas>
           <div class="apagada" id="apagada">
             <p>Pulsa el botón de encendido</p>
@@ -41,37 +45,42 @@
           <p class="osd" id="osd" hidden role="status" aria-live="polite"></p>
           <div class="crt" aria-hidden="true"></div>
         </div>
-        <div class="luz-encendido" id="luz" aria-hidden="true"></div>
+        <section class="mando" id="mando" aria-label="Controles de la tele">
+          <button type="button" class="btn btn-power" data-accion="energia" aria-label="Encender o apagar">&#9211;</button>
+          <div class="grupo">
+            <button type="button" class="btn" data-accion="canal-mas" aria-label="Canal siguiente">CH &#9650;</button>
+            <button type="button" class="btn" data-accion="canal-menos" aria-label="Canal anterior">CH &#9660;</button>
+          </div>
+          <div class="grupo">
+            <button type="button" class="btn" data-accion="vol-mas" aria-label="Subir volumen">VOL +</button>
+            <button type="button" class="btn" data-accion="vol-menos" aria-label="Bajar volumen">VOL &minus;</button>
+            <button type="button" class="btn" data-accion="silencio" aria-label="Silenciar" aria-pressed="false">MUTE</button>
+          </div>
+          <div class="teclado" role="group" aria-label="Teclado numérico">
+            <button type="button" class="btn" data-accion="digito" data-valor="1">1</button>
+            <button type="button" class="btn" data-accion="digito" data-valor="2">2</button>
+            <button type="button" class="btn" data-accion="digito" data-valor="3">3</button>
+            <button type="button" class="btn" data-accion="digito" data-valor="4">4</button>
+            <button type="button" class="btn" data-accion="digito" data-valor="5">5</button>
+            <button type="button" class="btn" data-accion="digito" data-valor="6">6</button>
+            <button type="button" class="btn" data-accion="digito" data-valor="7">7</button>
+            <button type="button" class="btn" data-accion="digito" data-valor="8">8</button>
+            <button type="button" class="btn" data-accion="digito" data-valor="9">9</button>
+            <button type="button" class="btn" data-accion="digito" data-valor="0">0</button>
+          </div>
+          <button type="button" class="btn btn-vivo" data-accion="directo" aria-label="Volver a la emisión en directo">&#9679; EN VIVO</button>
+          <button type="button" class="btn" data-accion="rotulo" aria-label="Mostrar el rótulo de este video">INFO</button>
+          <button type="button" class="btn btn-fav" id="btn-fav" data-accion="favorito" aria-pressed="false" aria-label="Marcar como favorito">&#9733; FAV</button>
+          <p class="ayuda">Teclado: flechas arriba y abajo cambian de canal, izquierda y derecha el volumen, M silencio, F favorito, L volver al directo, I ver el rótulo, P encender.</p>
+          <div class="rejilla" aria-hidden="true"></div>
+        </section>
+        <div class="frente" aria-hidden="true">
+          <div class="luz-encendido" id="luz"></div>
+          <div class="ranura"><i></i></div>
+          <div class="entradas"><b></b><b></b></div>
+        </div>
       </section>
 
-      <section class="mando" id="mando" aria-label="Control remoto">
-        <button type="button" class="btn btn-power" data-accion="energia" aria-label="Encender o apagar">&#9211;</button>
-        <div class="grupo">
-          <button type="button" class="btn" data-accion="canal-mas" aria-label="Canal siguiente">CH &#9650;</button>
-          <button type="button" class="btn" data-accion="canal-menos" aria-label="Canal anterior">CH &#9660;</button>
-        </div>
-        <div class="grupo">
-          <button type="button" class="btn" data-accion="vol-mas" aria-label="Subir volumen">VOL +</button>
-          <button type="button" class="btn" data-accion="vol-menos" aria-label="Bajar volumen">VOL &minus;</button>
-          <button type="button" class="btn" data-accion="silencio" aria-label="Silenciar" aria-pressed="false">MUTE</button>
-        </div>
-        <div class="teclado" role="group" aria-label="Teclado numérico">
-          <button type="button" class="btn" data-accion="digito" data-valor="1">1</button>
-          <button type="button" class="btn" data-accion="digito" data-valor="2">2</button>
-          <button type="button" class="btn" data-accion="digito" data-valor="3">3</button>
-          <button type="button" class="btn" data-accion="digito" data-valor="4">4</button>
-          <button type="button" class="btn" data-accion="digito" data-valor="5">5</button>
-          <button type="button" class="btn" data-accion="digito" data-valor="6">6</button>
-          <button type="button" class="btn" data-accion="digito" data-valor="7">7</button>
-          <button type="button" class="btn" data-accion="digito" data-valor="8">8</button>
-          <button type="button" class="btn" data-accion="digito" data-valor="9">9</button>
-          <button type="button" class="btn" data-accion="digito" data-valor="0">0</button>
-        </div>
-        <button type="button" class="btn btn-vivo" data-accion="directo" aria-label="Volver a la emisión en directo">&#9679; EN VIVO</button>
-        <button type="button" class="btn" data-accion="rotulo" aria-label="Mostrar el rótulo de este video">INFO</button>
-        <button type="button" class="btn btn-fav" id="btn-fav" data-accion="favorito" aria-pressed="false" aria-label="Marcar como favorito">&#9733; FAV</button>
-        <p class="ayuda">Teclado: flechas arriba y abajo cambian de canal, izquierda y derecha el volumen, M silencio, F favorito, L volver al directo, I ver el rótulo, P encender.</p>
-      </section>
     </div>
 
     <div class="paneles">
@@ -86,7 +95,7 @@
       </section>
 
       <section class="panel" aria-labelledby="t-parrilla">
-        <h2 id="t-parrilla">Mi parrilla (canal 8)</h2>
+        <h2 id="t-parrilla">Mi parrilla (canal 9)</h2>
         <p class="vacio" id="parrilla-vacia">Todavía no tienes favoritos. Marca videos con la estrella y aparecerán aquí.</p>
         <ol class="lista" id="parrilla"></ol>
       </section>

@@ -32,6 +32,9 @@ Cada video se buscó en YouTube y se comprobó con oEmbed (2026-12-03) que exist
 | 3 | Escena | Los Vengadores contra los Guardianes de la Galaxia | Marvel | 2018 | `EvA-9MGFlnI` | 3:23 | LuisClipsHD |  Canal de fans (doblaje latino según el título, sin confirmar el audio). | Pendiente |
 | 3 | Escena | Avengers: Endgame, la batalla final | Marvel | 2019 | `b7Roaw7r9XM` | 4:40 | Oscar Alexander |  Canal de fans (doblaje latino según el título, sin confirmar el audio). | Pendiente |
 | 3 | Escena | Los Vengadores contra el ejército Chitauri | Marvel | 2012 | `SEeLqALKt7s` | 3:12 | GTMovies MX |  Canal de fans (doblaje latino según el título, sin confirmar el audio). | Pendiente |
+| 3 | Película | Ultimate Avengers: la película | Marvel | 2006 | `IJY-uYkqf9I` | 71:21 | Ever Campos Maravilla |  Canal de fans (doblaje latino según el título, sin confirmar el audio). | Pendiente |
+| 3 | Película | Ultimate Avengers 2: la película | Marvel | 2006 | `nQ80FOBpjX8` | 72:45 | MartinMijaresTv |  Canal de fans (doblaje latino según el título, sin confirmar el audio). | Pendiente |
+| 3 | Película | Iron Man y Capitán América: héroes unidos | Marvel | 2014 | `2TwgUoGOUtw` | 71:07 | Odinson |  Canal de fans (doblaje latino según el título, sin confirmar el audio). | Pendiente |
 | 4 | Anuncio (tráiler) | Stranger Things: temporada 1, tráiler oficial | Stranger Things | 2016 | `b9EkMc79ZSU` | 2:11 | Netflix |  | Pendiente |
 | 4 | Anuncio (tráiler) | Stranger Things 2: tráiler oficial | Stranger Things | 2017 | `R1ZXOOLMJ8s` | 2:48 | Netflix |  | Pendiente |
 | 4 | Anuncio (tráiler) | Stranger Things 3: tráiler oficial | Stranger Things | 2019 | `e4XvO7DItmc` | 2:52 | Netflix Indonesia | Publicado por Netflix Indonesia. | Pendiente |
@@ -104,6 +107,13 @@ Cada video se buscó en YouTube y se comprobó con oEmbed (2026-12-03) que exist
 | 8 | Escena | Malcolm el de en medio: cortaron el árbol que tapaba su casa | Malcolm el de en medio | 2000 | `sYGNRB0XQy0` | 4:07 | Clips Epicos |  Canal de fans (doblaje latino según el título, sin confirmar el audio). | Pendiente |
 | 8 | Escena | Sabrina, la bruja adolescente: el piloto, parte 1 | Sabrina, la bruja adolescente | 1996 | `vQDi_mr-RYg` | 4:17 | Mouse |  Canal de fans (doblaje latino según el título, sin confirmar el audio). | Pendiente |
 | 8 | Escena | Sabrina, la bruja adolescente: el piloto, parte 2 | Sabrina, la bruja adolescente | 1996 | `3IZkLqNVJhY` | 4:19 | Mouse |  Canal de fans (doblaje latino según el título, sin confirmar el audio). | Pendiente |
+| 8 | Película | Phineas y Ferb: a través de la segunda dimensión | Phineas y Ferb | 2011 | `rSqd6Ayypj0` | 76:09 | Phineas y Ferb Latino |  Canal de fans (doblaje latino según el título, sin confirmar el audio). | Pendiente |
+| 8 | Película | Los Padrinos Mágicos: Abra-Catástrofe | Los Padrinos Mágicos | 2003 | `nzzyGuJ9UzI` | 76:45 | majin vegeta  |  Canal de fans (doblaje latino según el título, sin confirmar el audio). | Pendiente |
+| 8 | Película | Los Padrinos Mágicos: cazadores de canales | Los Padrinos Mágicos | 2004 | `K_efeyw3GdA` | 70:16 | Duglas Restrepo |  Canal de fans (doblaje latino según el título, sin confirmar el audio). | Pendiente |
+| 8 | Película | Rugrats en París: la película | Rugrats | 2000 | `poPxneFlFYY` | 64:37 | Virgna13* |  Canal de fans (doblaje latino según el título, sin confirmar el audio). | Pendiente |
+| 8 | Película | Chicas materiales | Chicas materiales | 2006 | `lkLD8lj_1jI` | 98:05 | Gabriela Segura |  Canal de fans (doblaje latino según el título, sin confirmar el audio). | Pendiente |
+| 8 | Película | Spectacular!, la película de Nickelodeon | Spectacular! | 2009 | `ASI4i-IF_pQ` | 93:23 | MattyDark :D |  Canal de fans (doblaje latino según el título, sin confirmar el audio). | Pendiente |
+| 8 | Película | Bratz: la película | Bratz | 2007 | `tq6UQNANt_Y` | 101:48 | Portal del Ensueño |  Canal de fans (doblaje latino según el título, sin confirmar el audio). | Pendiente |
 
 ## Fuera del catálogo
 

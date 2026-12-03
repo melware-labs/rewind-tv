@@ -14,6 +14,8 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 - Rótulo AHORA SUENA / A CONTINUACIÓN de 8 s, tecla I (REQ-15).
 - Canciones ligadas a cada fandom, con nota verificada (REQ-16).
 - Canal 8 de series de los 90 y 2000 en español latino, con canales oficiales y de fans (REQ-17). Mi parrilla pasa al canal 9.
+- Escenas en español latino para cada fandom y películas en el canal 8 (renombrado Series y películas) y en Marvel.
+- Rediseño Y2K: tele CRT con controles integrados (perillas, panel y rejilla), OSD verde, grano de película y tono retro sobre el video.
 - Los tráilers pasan a ser anuncios entre programas, con rótulo EN BREVE (REQ-18).
 - El reproductor ya no muestra controles de pausa ni avance.
 
