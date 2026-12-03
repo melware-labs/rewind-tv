@@ -16,7 +16,7 @@
 
 - **Bugs:** no se reportó un hallazgo crítico durante la revisión acotada.
 - **Seguridad:** la búsqueda estática no encontró usos de `innerHTML`, `outerHTML`, `eval` o `new Function`. El catálogo valida el esquema de carátulas por host y extensión. No se encontraron secretos en las rutas revisadas.
-- **Cumplimiento:** se corrigieron las contradicciones documentales más visibles. `dbv-lint.py --changed` no se ejecutó porque Python no está disponible en el entorno.
+- **Cumplimiento:** se corrigieron las contradicciones documentales más visibles. `dbv-lint.py --changed` se ejecutó con Python 3.14.10: 0 errores y avisos de IDs repetidos y trazabilidad Spec-to-Test.
 - **Refactor:** no se cambió código de la aplicación; no había una simplificación aislada que pudiera comprobarse con bajo riesgo sin ejecutar la suite.
 
 ## Aprobación del catálogo
@@ -26,7 +26,7 @@ Melany autorizó todas las entradas actuales. Las 337 filas de `docs/CATALOGO.md
 ## Verificación
 
 - No se ejecutó `npm test` en este cierre.
-- No se ejecutó el linter de SDD.
+- El linter de SDD terminó con 0 errores; informó avisos de trazabilidad heredada.
 - Los cambios se publicaron en `origin/main` con el commit `b36dbdd`.
 - No se creó tag ni release.
 

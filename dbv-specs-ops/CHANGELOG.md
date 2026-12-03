@@ -16,7 +16,7 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 - Las 337 filas del catálogo quedaron en estado "Validado" tras la aprobación explícita de Melany.
 
 ### Revisión
-- Revisión documental y de seguridad sin hallazgos críticos reportados. No se ejecutaron tests ni linter durante este cambio.
+- Revisión documental y de seguridad sin hallazgos críticos reportados. `dbv-lint.py --changed` se ejecutó con Python 3.14.10 y terminó con 0 errores; mantiene avisos de IDs repetidos y trazabilidad Spec-to-Test. No se ejecutaron tests.
 
 ### Añadido
 - REQ-22: cabecera con logo recreado en CSS, menú de secciones, cartel ON AIR y reloj; consola CANAL / NOW PLAYING / NEXT; secciones Programación (guía en directo con horarios) y Canales (botonera de presintonías); ruleta de sintonía y botón PLAY (pausa solo a la carta).

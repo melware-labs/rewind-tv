@@ -82,7 +82,7 @@ El proyecto se organizó con el ciclo de `dbv-specs-ops`: especificar, planifica
 | Plan | Arquitectura y plan de implementación ya describen los módulos actuales. |
 | Build | Aplicación implementada; Melany aprobó las 337 entradas actuales del catálogo. |
 | Test | Hay suite automatizada en `tests/`. La última ejecución registrada no se repitió en esta actualización. |
-| Code simplify | Cierre pendiente: falta la verificación del linter, que requiere Python en el entorno. |
+| Code simplify | `dbv-lint.py --changed` ejecutado con Python 3.14.10: 0 errores y avisos de IDs repetidos y trazabilidad Spec-to-Test. |
 | Ship | README y resumen de trabajo preparados; el video de entrega sigue pendiente. |
 
 Consulta el [backlog](dbv-specs-ops/task.md), la [arquitectura](dbv-specs-ops/docs/ARCHITECTURE.md), el [plan](dbv-specs-ops/implementation_plan.md) y el [resumen de entrega](dbv-specs-ops/walkthrough.md).
