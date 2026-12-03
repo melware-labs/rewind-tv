@@ -5,7 +5,7 @@
 // Built with dbv-specs-ops · https://github.com/davidbuenov/dbv-specs-ops
 // =============================================================================
 
-import { formatoDisco } from '../domain/anios.js';
+import { formatoDisco } from '../domain/formatos.js';
 import { el } from './dom.js';
 
 const ESTANTES = [

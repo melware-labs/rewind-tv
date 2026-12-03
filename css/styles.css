@@ -79,80 +79,92 @@ body::before {
   text-shadow: 0 0 6px var(--neon-rosa), 0 0 16px var(--neon-rosa);
 }
 
-/* Aparato: tele de tubo plateada de los 90 con bocinas de rejilla, sobre una base negra rugosa */
+/* Aparato: copia del televisor plateado de los 90 de My90sTV (myretrotvs.com), hecho solo con CSS:
+   bocinas de rejilla a los lados, pantalla 4:3 con bisel fino y marco gris claro, franja de botones
+   abajo y base de granito negro más ancha que la tele con la barra de texto verde. */
 .aparato { position: relative; display: flex; flex-direction: column; gap: 22px; align-items: center; }
 @media (min-width: 900px) { .aparato { flex-direction: row; align-items: flex-start; justify-content: center; } }
-.mueble { position: relative; flex: 1 1 auto; width: 100%; max-width: 860px; }
+.mueble { position: relative; flex: 1 1 auto; width: 100%; max-width: 760px; padding: 0 22px; }
 
 .tele {
-  position: relative; display: grid; grid-template-columns: clamp(36px, 8%, 70px) minmax(0, 1fr) clamp(36px, 8%, 70px); gap: 0 0;
-  padding: 14px 10px 10px; border-radius: 10px 10px 4px 4px;
+  position: relative; display: grid; grid-template-columns: 9% minmax(0, 1fr) 9%; padding: 8px 6px 0; border-radius: 5px 5px 0 0;
   background:
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 1px, rgba(0, 0, 0, 0.04) 1px 3px),
-    linear-gradient(180deg, #d9d9db 0%, #b9b9bd 45%, #9a9a9f 100%);
-  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.7), inset 0 -4px 8px rgba(0, 0, 0, 0.35), 0 0 0 1px #444, 0 14px 30px rgba(0, 0, 0, 0.8);
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.06) 0 1px, rgba(0, 0, 0, 0.035) 1px 2px),
+    linear-gradient(180deg, #e2e2e4 0%, #c4c4c8 18%, #b2b2b6 60%, #a2a2a7 100%);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.85), inset 2px 0 0 rgba(255, 255, 255, 0.4), inset -2px 0 0 rgba(0, 0, 0, 0.18), 0 0 0 1px #5a5a5f, 0 18px 30px rgba(0, 0, 0, 0.7);
   transition: box-shadow 0.6s;
 }
 .tele:has(.luz-encendido.on) {
-  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.7), inset 0 -4px 8px rgba(0, 0, 0, 0.35), 0 0 0 1px #444, 0 14px 30px rgba(0, 0, 0, 0.8), 0 0 60px rgba(0, 240, 255, 0.28), 0 0 130px rgba(255, 92, 168, 0.22);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.85), inset 2px 0 0 rgba(255, 255, 255, 0.4), inset -2px 0 0 rgba(0, 0, 0, 0.18), 0 0 0 1px #5a5a5f, 0 18px 30px rgba(0, 0, 0, 0.7),
+    0 0 60px rgba(0, 240, 255, 0.22), 0 0 130px rgba(255, 92, 168, 0.18);
 }
-/* Bocinas laterales: malla fina en relieve */
+/* Bocinas: panel de malla cuadrada fina con marco claro, casi de toda la altura */
 .bocina {
-  display: block; margin: 8px 6px 6px; border-radius: 3px;
+  display: block; margin: 4px 3px 10px; border-radius: 2px;
   background:
-    repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 3px),
-    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.35) 0 1px, transparent 1px 3px),
-    linear-gradient(90deg, #a8a8ad, #c6c6ca 50%, #a2a2a7);
-  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.5), inset 0 -1px 0 rgba(255, 255, 255, 0.6), 0 0 0 1px rgba(0, 0, 0, 0.25);
+    repeating-linear-gradient(0deg, rgba(40, 40, 46, 0.32) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(40, 40, 46, 0.32) 0 1px, transparent 1px 3px),
+    linear-gradient(90deg, #a3a3a8, #bdbdc1 50%, #9e9ea3);
+  box-shadow: inset 0 0 0 2px #d2d2d5, inset 0 0 0 3px #86868b, inset 0 4px 8px rgba(0, 0, 0, 0.3), 0 1px 0 rgba(255, 255, 255, 0.6);
 }
 
-/* Pantalla: cristal casi plano dentro de un bisel negro, enmarcado en plateado */
+/* Pantalla 4:3 con bisel negro fino y marco gris claro */
 .pantalla {
-  position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #000; border-radius: 10px / 8px; margin: 14px 8px;
+  position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #000; border-radius: 7px / 6px; margin: 36px 26px 30px;
   box-shadow:
-    0 0 0 10px #17171a, 0 0 0 12px #050506, 0 0 0 15px #d6d6d9, 0 0 0 16px #7d7d82,
-    inset 0 0 40px rgba(0, 0, 0, 0.85), inset 0 0 6px rgba(255, 255, 255, 0.1);
+    0 0 0 4px #161618, 0 0 0 5px #3a3a3e, 0 0 0 13px #cdcdd0, 0 0 0 14px #8c8c91, 0 0 0 15px #ececee,
+    inset 0 0 50px rgba(0, 0, 0, 0.8), inset 0 0 6px rgba(255, 255, 255, 0.1);
 }
 .reproductor-host, .reproductor-host iframe, .reproductor-host > div { width: 100%; height: 100%; border: 0; }
 /* La tele en directo no se pausa ni se adelanta: el video no recibe clics (REQ-14). */
 .reproductor-host { pointer-events: none; filter: saturate(1.15) contrast(1.05); }
-/* El reproductor es 160 px más alto que la pantalla y está subido 80 px: el video (16:9) queda
-   centrado y la franja donde YouTube muestra el título cae fuera del área visible. */
-.pantalla > .reproductor-host { position: absolute; left: 0; right: 0; top: -80px; height: calc(100% + 160px); }
+/* El reproductor es más ancho y más alto que la pantalla: el video 16:9 llena la pantalla 4:3 de alto
+   (los lados se recortan, como en una tele de tubo) y la franja donde YouTube muestra el título
+   queda 80 px por encima, fuera del área visible. */
+.pantalla > .reproductor-host { position: absolute; left: -16.667%; width: 133.333%; top: -80px; height: calc(100% + 160px); }
 .banda-titulo { display: none; }
 /* Reflejo del cristal */
 .pantalla::after {
   content: ''; position: absolute; inset: 0; z-index: 8; pointer-events: none; border-radius: inherit;
   background:
-    linear-gradient(118deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0) 32%),
-    radial-gradient(ellipse at center, transparent 68%, rgba(0, 0, 0, 0.4) 100%);
+    linear-gradient(118deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 30%),
+    radial-gradient(ellipse at center, transparent 66%, rgba(0, 0, 0, 0.42) 100%);
 }
 
-/* Fila de botoncitos redondos bajo la pantalla, luz de encendido e interruptor */
-.botonera { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 6px 0 4px 18%; }
+/* Franja inferior: botoncitos redondos, botón negro y el interruptor de encendido */
+.botonera {
+  grid-column: 1 / -1; display: flex; align-items: center; gap: 9px; margin: 0 -6px; padding: 9px 0 10px 44%;
+  background: linear-gradient(180deg, #9d9da2 0, #d0d0d3 3px, #bdbdc1 55%, #a5a5aa 100%); border-top: 1px solid #77777c;
+  box-shadow: inset 0 -2px 3px rgba(0, 0, 0, 0.2);
+}
 .botonera b {
-  width: 14px; height: 14px; border-radius: 50%;
-  background: radial-gradient(circle at 40% 35%, #f0f0f2 0 25%, #8d8d93 60%, #3b3b40 100%); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+  width: 13px; height: 13px; border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #f4f4f6 0 22%, #9a9aa0 58%, #4a4a50 100%); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.6), 0 0 0 1px #6c6c71;
 }
 .interruptor {
-  width: 46px; height: 12px; border-radius: 7px; margin-left: 6px; background: linear-gradient(180deg, #4b4b50, #111);
+  position: relative; width: 52px; height: 12px; border-radius: 7px; margin-left: 4px; background: linear-gradient(180deg, #55555a, #18181b);
   box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 255, 255, 0.7);
 }
-.luz-encendido { width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #555, #0a0a0a); box-shadow: inset 0 0 3px #000, 0 0 0 2px #707075; }
-.luz-encendido.on { background: radial-gradient(circle at 35% 30%, #d7ffe4, var(--success)); box-shadow: 0 0 10px var(--success), 0 0 0 2px #707075; }
+.interruptor::after {
+  content: ''; position: absolute; right: -4px; top: -7px; width: 26px; height: 26px; border-radius: 50%;
+  background: radial-gradient(circle at 40% 30%, #ffffff, #c7c7cb 45%, #8a8a90 100%); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.55), 0 0 0 1px #6a6a70;
+}
+.luz-encendido { width: 17px; height: 17px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #4a4a4e, #050505); box-shadow: inset 0 0 3px #000, 0 0 0 1px #6c6c71; }
+.luz-encendido.on { background: radial-gradient(circle at 35% 30%, #f0ffd0, var(--success)); box-shadow: 0 0 10px var(--success), 0 0 0 1px #6c6c71; }
 
-/* Base negra rugosa con la barra de texto verde */
+/* Base de granito negro, más ancha que la tele, con la barra de texto verde */
 .base {
-  margin: 0 -4px; padding: 14px 18px 16px; border-radius: 2px 2px 8px 8px;
+  margin: 0 -22px; padding: 30px 12px 12px; border-radius: 3px 3px 8px 8px;
   background:
-    repeating-radial-gradient(circle at 22% 38%, rgba(255, 255, 255, 0.1) 0 0.7px, transparent 0.7px 3px),
-    linear-gradient(180deg, #2c2c2e, #0c0c0d);
-  box-shadow: 0 16px 26px rgba(0, 0, 0, 0.9), inset 0 2px 0 rgba(255, 255, 255, 0.14);
+    repeating-radial-gradient(circle at 23% 41%, rgba(255, 255, 255, 0.13) 0 0.6px, transparent 0.6px 2.6px),
+    repeating-radial-gradient(circle at 71% 63%, rgba(0, 0, 0, 0.5) 0 0.8px, transparent 0.8px 3.4px),
+    linear-gradient(180deg, #3a3a3d 0, #232325 18%, #121213 100%);
+  box-shadow: 0 18px 26px rgba(0, 0, 0, 0.9), inset 0 2px 0 rgba(255, 255, 255, 0.12), inset 0 -3px 6px rgba(0, 0, 0, 0.8);
 }
 .barra-lcd {
-  margin: 0; height: 34px; padding: 0 14px; display: flex; align-items: center; border-radius: 4px;
-  font: 15px/1 'Consolas', 'Courier New', monospace; letter-spacing: 0.12em; color: var(--neon-cian); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  background: var(--noche); box-shadow: inset 0 3px 8px rgba(0, 0, 0, 1), 0 0 0 1px #2a2a2c; text-shadow: 0 0 7px rgba(0, 240, 255, 0.85);
+  margin: 0; height: 30px; padding: 0 14px; display: flex; align-items: center; justify-content: center; border-radius: 2px;
+  font: 15px/1 'Consolas', 'Courier New', monospace; letter-spacing: 0.14em; color: var(--citrico); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  background: #050605; box-shadow: inset 0 3px 8px rgba(0, 0, 0, 1), 0 1px 0 rgba(255, 255, 255, 0.08); text-shadow: 0 0 7px rgba(200, 240, 40, 0.8);
 }
 
 .estatica, .apagada, .sin-programa, .aviso { position: absolute; inset: 0; }
@@ -161,7 +173,13 @@ body::before {
   display: grid; place-items: center; text-align: center; padding: 16px; font-family: var(--font-osd); letter-spacing: 0.08em; color: #8f86a8; z-index: 3;
   background: radial-gradient(ellipse at 50% 45%, #141a4a, #04061a 75%);
 }
-.sin-programa { color: var(--neon-cian); font-size: clamp(1rem, 3vw, 1.6rem); text-shadow: 0 0 10px var(--neon-cian); }
+/* Sin señal: barras de colores de carta de ajuste con el aviso encima */
+.sin-programa {
+  color: #fff; font: 900 clamp(1rem, 3vw, 1.6rem) var(--font-neon); text-shadow: 0 2px 0 #000, 0 0 10px #000;
+  background:
+    linear-gradient(180deg, transparent 0 72%, #111 72% 78%, transparent 78%),
+    linear-gradient(90deg, #c0c0c0 0 14.28%, #c0c000 0 28.57%, #00c0c0 0 42.85%, #00c000 0 57.14%, #c000c0 0 71.42%, #c00000 0 85.71%, #0000c0 0);
+}
 .apagada[hidden], .sin-programa[hidden], .aviso[hidden], .osd[hidden], .estatica[hidden], .rotulo[hidden] { display: none; }
 
 .aviso {
@@ -221,15 +239,8 @@ body::before {
 }
 @keyframes parpadeo { 0%, 100% { opacity: 1; } 50% { opacity: 0.93; } }
 
-/* Columna derecha: categorías y control remoto pequeño de plástico azul noche */
+/* Columna derecha: control remoto pequeño de plástico azul noche */
 .columna { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 14px; }
-.categorias {
-  margin: 0; padding: 8px 14px 10px; border: 1px solid rgba(0, 240, 255, 0.45); border-radius: 12px; min-width: 170px;
-  background: rgba(11, 15, 43, 0.75); box-shadow: 0 0 14px rgba(0, 240, 255, 0.2);
-}
-.categorias legend { padding: 0 6px; font: 900 0.72rem var(--font-neon); letter-spacing: 0.14em; text-transform: uppercase; color: var(--neon-cian); }
-.categoria { display: flex; align-items: center; gap: 8px; min-height: 30px; cursor: pointer; font-size: 0.85rem; color: var(--citrico); }
-.categoria input { width: 18px; height: 18px; accent-color: var(--neon-rosa); }
 
 .mando {
   position: relative; width: 176px; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 18px 14px 14px;
@@ -288,16 +299,6 @@ body::before {
 .btn-vivo { --bg: var(--rosa-intenso); --fg: #fff; width: 100%; }
 .ayuda-pie { margin: 0 0 6px; font-size: 0.8rem; opacity: 0.8; }
 
-/* Fila de años en la base, como en las teles de MyRetroTVs (REQ-20) */
-.anios { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 4px; margin-bottom: 10px; }
-.anio {
-  min-height: 44px; min-width: 44px; padding: 0 4px; border: 0; background: none; cursor: pointer;
-  font: 900 clamp(0.85rem, 1.6vw, 1.15rem) var(--font-neon); color: #f2f2f2; text-shadow: 0 2px 0 #000, 0 0 6px rgba(255, 255, 255, 0.25);
-}
-.anio:hover:not(:disabled) { color: var(--neon-cian); text-shadow: 0 0 8px var(--neon-cian); }
-.anio[aria-pressed='true'] { color: var(--citrico); text-shadow: 0 0 10px var(--citrico), 0 0 22px rgba(200, 240, 40, 0.6); }
-.anio:disabled { color: #4a4a50; cursor: default; text-shadow: none; }
-
 /* Stickers retro pegados a la tele: papel brillante con borde blanco y sombra, un poco torcidos */
 .stickers { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
 .sticker {
@@ -323,7 +324,7 @@ body::before {
   background: var(--naranja); clip-path: polygon(55% 0, 20% 55%, 45% 55%, 30% 100%, 85% 38%, 58% 38%, 75% 0);
 }
 .sticker-marca {
-  right: 13%; bottom: 3px; padding: 3px 10px 3px 12px; border-radius: 14px 4px 14px 4px; border-width: 2px; font-size: 0.85rem; color: #fff;
+  right: 2%; bottom: 6px; padding: 3px 10px 3px 12px; border-radius: 14px 4px 14px 4px; border-width: 2px; font-size: 0.85rem; color: #fff;
   background: linear-gradient(90deg, var(--neon-violeta), var(--neon-rosa)); transform: rotate(-4deg); display: flex; gap: 4px; align-items: baseline;
 }
 .sticker-marca small { font-size: 0.6rem; color: var(--amarillo); }
