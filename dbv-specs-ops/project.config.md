@@ -12,7 +12,7 @@
 - **Author / Company:** Melany Martínez Pineda
 - **License:** MIT
 - **Languages:** JavaScript, HTML, CSS
-- **Technologies / Stack:** HTML, CSS y JavaScript sin dependencias ni servidor; YouTube IFrame Player API (solo enlazado); tests con node:test
+- **Technologies / Stack:** HTML, CSS y JavaScript sin dependencias; servidor estático local sin dependencias (YouTube exige HTTP); YouTube IFrame Player API (solo enlazado); tests con node:test
 - **Agent Readiness (Web):** No
 - **Desktop AI Assistant (Local/Cloud/ACP):** No
 - **Framework Version:** 3.2.0

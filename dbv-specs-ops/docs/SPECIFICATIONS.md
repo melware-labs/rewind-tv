@@ -1,83 +1,101 @@
-# 📋 Especificaciones: [Nombre del Proyecto]
+# 📋 Especificaciones: Zapping MTV
 
 > **Fase:** `/spec` (Especificación)
-> **Estado:** En Definición / Validado
-> **Última Revisión:** [Fecha]
+> **Estado:** En Definición (pendiente de validar el catálogo de videos, ver sección 7)
+> **Última Revisión:** 2026-12-03
 
 ---
 
 ## 🎯 1. Contexto y Objetivos
-*Basado en la filosofía de "entender el problema antes de proponer la solución".*
 
-- **Problema:** [Describe el dolor o necesidad que motiva este proyecto. ¿Qué está roto o qué falta?]
-- **Objetivo (Éxito):** [¿Cómo sabremos que este proyecto ha tenido éxito? Define un resultado tangible.]
+- **Problema:** La música y las series que a Melany le gustan están repartidas entre YouTube, playlists y recuerdos. Buscar un videoclip de los 2000 o el tráiler de una saga implica abrir muchas pestañas, y no hay una forma divertida de "ponerse a ver algo" sin decidir.
+- **Objetivo (Éxito):** Una página web que se vea y se maneje como una tele retro de los 2000: encender, cambiar de canal con un control remoto, encontrar cualquier video con un buscador y guardar una parrilla propia. Se considera conseguido si, en un video de 1 a 2 minutos, se enciende la tele, se hace zapping por todos los canales, se busca un video, se marca como favorito y se reproduce la parrilla propia.
 
 ## 👥 2. Usuarios y Escenarios
-*Identifica para quién construimos y en qué situaciones usarán el sistema.*
 
-- **Perfil de Usuario:** [Ej: Desarrollador, Administrador de Hospital, Usuario final].
+- **Perfil de Usuario:** Una fan de series y de la música pre-2010 (Melany) y cualquiera que abra la página: sin cuenta ni instalación.
 - **Escenarios Clave:**
-  - *Escenario A:* [Ej: "El usuario necesita consultar el historial médico en menos de 2 segundos"].
-  - *Escenario B:* [Ej: "El sistema debe alertar si hay una colisión de horarios"].
+  - *Escenario A:* "Enciendo la tele, pulso canal arriba varias veces y voy viendo qué hay en cada canal, con estática entre uno y otro."
+  - *Escenario B:* "Escribo 'Linkin Park' o '2003' en el buscador y salto al video."
+  - *Escenario C:* "Marco cinco videos como favoritos, los ordeno y los pongo en el canal de mi parrilla para que se reproduzcan seguidos."
+  - *Escenario D:* "Un video no se puede incrustar: la tele me avisa, me ofrece abrirlo en YouTube y pasa al siguiente sin quedarse en negro."
 
 ## ✨ 3. Funcionalidades Principales (Requisitos)
-*El "Qué" del sistema. Estas tareas se trasladarán luego a `task.md`.*
 
-*Cada requisito lleva un ID único e inmutable al inicio de su línea (`REQ-01`, `REQ-02`…; `RNF-01`… para los no funcionales). Se cita en el código y en los tests con la etiqueta `@spec REQ-01`, y `scripts/dbv-lint.py` avisa de los requisitos sin implementar o sin test. Reglas para evitar conflictos: el siguiente ID es el máximo + 1, nunca se renumera ni se reutiliza (un requisito retirado se tacha: `~~REQ-07~~`) y, en trabajo paralelo, cada rama reserva su rango de IDs.*
+*Cada requisito lleva un ID único e inmutable. Se cita en el código y en los tests con `@spec REQ-NN`.*
 
-- [ ] **REQ-01 · Funcionalidad A:** [Descripción breve y criterio de aceptación].
-- [ ] **REQ-02 · Funcionalidad B:** [Descripción breve y criterio de aceptación].
-- [ ] **RNF-01 · Requisito no funcional:** [Ej: tiempo de respuesta, accesibilidad, privacidad].
+### Tele y canales
+- [ ] **REQ-01 · Tele con pantalla de video:** La página muestra una tele con marco y una pantalla donde se reproduce el video del canal actual, mediante el reproductor oficial incrustado de YouTube. Criterio: al cargar, la tele está apagada y un botón de encendido la enciende y reproduce el canal 1.
+- [ ] **REQ-02 · Canales:** Hay 8 canales numerados. Canal 1: videoclips de los 90. Canal 2: videoclips de 2000 a 2009. Canales 3 a 7: Marvel, Stranger Things, Los Juegos del Hambre, Invincible y Harry Potter. Canal 8: Mi parrilla (REQ-11). Cada canal tiene un nombre visible y una lista de videos.
+- [ ] **REQ-03 · Zapping:** Se cambia de canal con los botones de canal arriba y abajo del control remoto en pantalla, con las flechas del teclado y tecleando el número. Al pasar del último canal se vuelve al primero y viceversa. Un número de canal inexistente se ignora.
+- [ ] **REQ-04 · OSD (información en pantalla):** Al cambiar de canal o de volumen se muestra durante 3 segundos el número y nombre del canal, o el nivel de volumen, y después desaparece. Muestra también el título y artista o serie del video actual.
+- [ ] **REQ-05 · Volumen y silencio:** El control remoto sube y baja el volumen (0 a 100, de 10 en 10) y tiene botón de silencio. El estado se refleja en el OSD.
+- [ ] **REQ-06 · Reproducción continua:** Al terminar un video empieza el siguiente del mismo canal; al terminar el último se vuelve al primero.
+- [ ] **REQ-07 · Efectos retro:** La pantalla tiene líneas de barrido y viñeteado tipo tubo, y entre canales se ve estática durante 0,5 s. Con la preferencia del sistema `prefers-reduced-motion` la estática y el parpadeo se sustituyen por un cambio inmediato.
+
+### Contenido
+- [ ] **REQ-08 · Catálogo de datos:** Los videos viven en un archivo de datos propio, separado de la lógica. Cada entrada tiene: ID de video de YouTube (11 caracteres), título, artista o serie, año y canal. No hay ningún video en el catálogo que Melany no haya validado (RNF-06).
+- [ ] **REQ-09 · Validación del catálogo:** Al cargar, el catálogo se valida: se descartan las entradas con ID mal formado, campos vacíos, canal inexistente o, en los canales 1 y 2, un año fuera de su rango; se avisa en consola de cuáles y la tele sigue funcionando con las válidas.
+- [ ] **REQ-10 · Buscador global:** Un campo de búsqueda filtra todo el catálogo por título, artista o serie y año, sin distinguir mayúsculas ni acentos. Elegir un resultado cambia al canal del video y lo reproduce. Sin resultados, muestra un mensaje claro.
+- [ ] **REQ-11 · Favoritos y Mi parrilla:** Cada video se puede marcar o desmarcar como favorito. Los favoritos forman el canal 8, Mi parrilla, que se puede reordenar y de la que se puede quitar videos. Si está vacía, el canal 8 muestra una pantalla de "sin programación".
+- [ ] **REQ-12 · Persistencia local:** Favoritos, orden de la parrilla, volumen y último canal se guardan en el navegador y se recuperan al volver. Si los datos guardados están corruptos o el navegador no permite guardar, la tele arranca con los valores por defecto sin errores visibles.
+- [ ] **REQ-13 · Video no disponible:** Si YouTube informa de que un video no se puede reproducir o incrustar, la tele muestra un aviso con un enlace "Abrir en YouTube", y pasa al siguiente video tras 5 segundos sin quedarse en negro.
+
+### No funcionales
+- [ ] **RNF-01 · Sin dependencias ni compilación:** Solo HTML, CSS y JavaScript propios, sin librerías externas ni paso de build. La única llamada externa es el reproductor de YouTube.
+- [ ] **RNF-02 · Accesibilidad:** Todo se puede manejar solo con teclado, los botones tienen nombre accesible, el foco es visible y el texto del OSD cumple contraste WCAG AA.
+- [ ] **RNF-03 · Responsive:** Se usa en escritorio y en pantalla de teléfono: la tele se adapta al ancho y el control remoto pasa debajo.
+- [ ] **RNF-04 · Privacidad:** Sin cuentas, sin analítica y sin cookies propias; solo almacenamiento local del navegador. Se usa el dominio `youtube-nocookie.com` para el reproductor.
+- [ ] **RNF-05 · Marcas:** No se usan logotipos ni imágenes oficiales de MTV ni de ninguna serie o saga. La estética es retro genérica; los nombres aparecen solo como texto.
+- [ ] **RNF-06 · Datos validados:** Ningún dato (título, artista, año, serie) entra en el catálogo sin que Melany lo haya revisado; no se escribe nada de memoria sin comprobarlo.
+- [ ] **RNF-07 · Servido por HTTP:** La página debe funcionar servida por HTTP(S), con un servidor local sin dependencias y en GitHub Pages, porque YouTube rechaza la incrustación desde `file://`.
 
 ## 🏗️ 4. Propuesta de Solución Técnica (Resumen)
-*Enlace directo con `ARCHITECTURE.md`.*
 
-- **Enfoque:** [Breve descripción de la solución técnica elegida].
-- **Dependencias Críticas:** [Ej: API externa, Servidor MCP específico].
-- **Oportunidades de Skills y MCPs**: [Analizar si el proyecto se beneficia de la creación de un servidor MCP local para conectar con la lógica interna, o de paquetes de habilidades dinámicas (skills/) para facilitar la orquestación del agente].
-- **Sistema de Diseño:** Si el proyecto tiene interfaz de usuario, ver `docs/DESIGN.md` para tokens de color, tipografía y componentes. Se puede enriquecer opcionalmente mediante **Impeccable** (auditorías y critique de diseño) y **SkillUI** (ingeniería inversa de paletas y estilos). Ver `docs/DESIGN_ENRICHMENT.md` para más información.
+- **Enfoque:** Página estática. La lógica pura (validación del catálogo, búsqueda, cambio de canal, parrilla) va en módulos de JavaScript sin dependencias del navegador, para poder probarla con `node:test`; la interfaz (tele, control remoto, OSD) los consume. Detalle en `ARCHITECTURE.md` (fase `/plan`).
+- **Dependencias Críticas:** YouTube IFrame Player API (reproductor). Node.js solo para tests y para el servidor estático local.
+- **Oportunidades de Skills y MCPs:** No aplica: no hay lógica interna que exponer a agentes.
+- **Sistema de Diseño:** Ver `docs/DESIGN.md`.
 
 ### 4.1. Agent Readiness Checklist (Proyectos Web)
-*Si la configuración de Agent Readiness (Web) está activa, documentar las tareas de descubrimiento e integración para agentes inteligentes:*
-- [ ] **robots.txt**: Configurar con directiva `Content-Signal: ai-train=no, search=yes, ai-input=yes` y ruta al sitemap. Exponer el directorio del plugin.
-- [ ] **llms.txt**: Crear mapa de contenidos en Markdown para agilizar la lectura semántica de la IA.
-- [ ] **auth.md**: Describir los procesos de registro y acceso para los bots.
-- [ ] **Metadatos en `.well-known/`**: Crear `api-catalog`, `oauth-protected-resource`, `oauth-authorization-server` y `http-message-signatures-directory`.
-- [ ] **Agent Plugin**: Crear el paquete universal de herramientas y habilidades en `.well-known/agent-plugin/` (con manifiesto `plugin.json` y config `mcp.json` válidos según el estándar 1.0.0).
-- [ ] **Negociación de Markdown y Links**: Configurar el enrutamiento para retornar texto plano Markdown con la cabecera `Accept: text/markdown` y definir la cabecera HTTP `Link` apuntando al plugin (`Link: </.well-known/agent-plugin/plugin.json>; rel="agent-plugin"; type="application/json"`).
+No aplica: `Agent Readiness (Web): No` en `project.config.md` (página local de un solo usuario). Si se publica en GitHub Pages se puede reabrir.
 
-### 4.2. Subsistema de IA Generativa de Escritorio (Proyectos Nativos / Híbridos)
-*Solo si `project.config.md` declara `Desktop AI Assistant: Yes` (app de escritorio o híbrida con un copiloto de IA integrado). Si el campo no existe, se asume `No`.*
-- [ ] **Arquitectura**: Adoptar el motor de 3 niveles (modelos locales, nube con clave en el llavero nativo del SO y agentes de suscripción vía ACP) descrito en `docs/AI_DESKTOP_ARCHITECTURE.md`.
-- [ ] **Requisitos**: Incorporar a este documento el catálogo `RNF-IA.1..4` y `RF-IA-01..04` de `docs/templates/AI_SPECIFICATIONS.template.md` y adaptarlo al producto.
-- [ ] **Ayuda al usuario**: Generar `docs/IA.md` y `docs/IA.en.md` a partir de `docs/templates/IA.template.md` e `IA.en.template.md` (en `/ship`).
+### 4.2. Subsistema de IA Generativa de Escritorio
+No aplica: `Desktop AI Assistant: No`.
 
 ## 🚫 5. Fuera de Alcance (Out of Scope)
-*Vital para evitar el "scope creep" (crecimiento descontrolado del proyecto).*
 
-- [ ] [Funcionalidad o aspecto que NO se abordará en esta fase/versión].
+- [x] Asistente o recomendador con IA (decidido: se deja en No).
+- [x] Cuentas de usuario, backend, base de datos y sincronización entre dispositivos.
+- [x] Buscar videos en YouTube desde la app (requeriría clave de API).
+- [x] Descargar o copiar videos: solo se incrustan desde YouTube.
+- [x] App móvil o de escritorio nativa.
+- [x] Subir videos propios.
 
 ## ⚠️ 6. Riesgos y Mitigación
-*Anticipar problemas es de ingenieros senior.*
 
-- **Riesgo:** [Ej: La API externa tiene límites de tasa (Rate limiting)].
-  - **Mitigación:** [Ej: Implementar un sistema de caché local].
-- **Riesgo de Seguridad y Privacidad (IA/Datos):** [Ej: Fuga de secretos, inyección de código vulnerable por parte del agente, o alucinación de paquetes dependientes].
-  - **Mitigación:** [Ej: Implementar hooks deterministas de pre-commit con escaneo de secrets como gitleaks, o auditoría obligatoria de dependencias en /code-simplify].
-- **Riesgo de Consumo de Contexto de IA / Mal Rastreo de Bots:** [Ej: Los agentes inteligentes consumen demasiados tokens interpretando código HTML complejo o se pierden en los formularios de registro].
-  - **Mitigación:** [Ej: Implementar un archivo llms.txt con el mapa web en Markdown y configurar la negociación dinámica de contenido en formato text/markdown].
+- **Riesgo:** Muchos videoclips, sobre todo de discográficas, tienen la incrustación desactivada y no se reproducen dentro de la tele.
+  - **Mitigación:** Al construir el catálogo se comprueba cada video; REQ-13 cubre los que fallen después, con enlace a YouTube y salto al siguiente.
+- **Riesgo:** Un video puede ser eliminado o hacerse privado con el tiempo.
+  - **Mitigación:** REQ-13 y REQ-09; el catálogo es un archivo de datos fácil de corregir.
+- **Riesgo:** El reproductor no arranca desde `file://`.
+  - **Mitigación:** RNF-07: servidor estático local (`start.cmd` / `start.sh`) y publicación en GitHub Pages; el README lo explica.
+- **Riesgo de Seguridad y Privacidad:** Entradas del catálogo o datos de `localStorage` manipulados que inyecten HTML.
+  - **Mitigación:** Todo texto del catálogo y del buscador se inserta como texto (`textContent`), nunca como HTML; se valida en REQ-09 y REQ-12.
+- **Riesgo de contenido:** Datos inventados o erróneos sobre canciones y series.
+  - **Mitigación:** RNF-06; los datos se validan con Melany antes de entrar.
+- **Riesgo de marcas y derechos:** Usar logos de MTV o de las sagas.
+  - **Mitigación:** RNF-05. Los videos se incrustan desde el canal oficial de YouTube sin copiarlos.
 
 ## ❓ 7. Preguntas Abiertas
-*Cosas que aún no sabemos o decisiones que dependen del usuario.*
 
-- [ ] ¿Necesitamos soporte offline desde el primer día?
-- [ ] ¿Qué volumen de datos esperamos manejar en el primer mes?
+- [ ] **(Crítica) Catálogo:** Melany debe validar la lista de videos. Candidatos de videoclips propuestos (artista y canción, sin IDs aún; los IDs se buscarán y se comprobará que se pueden incrustar en `/build`): Spice Girls, "Wannabe"; Backstreet Boys, "I Want It That Way"; Nirvana, "Smells Like Teen Spirit"; Britney Spears, "...Baby One More Time"; Avril Lavigne, "Complicated"; Linkin Park, "In the End"; Beyoncé, "Crazy in Love"; OutKast, "Hey Ya!"; Green Day, "Boulevard of Broken Dreams"; Gorillaz, "Feel Good Inc."; My Chemical Romance, "Welcome to the Black Parade"; Rihanna, "Umbrella". Falta que diga cuáles quedan, cuáles quita y qué añade.
+- [ ] **(Crítica) Canales de fandom:** Qué se pone en cada uno (tráilers oficiales, bandas sonoras, escenas), y qué títulos concretos, para Marvel, Stranger Things, Los Juegos del Hambre, Invincible y Harry Potter.
+- [ ] El nombre "Zapping MTV" evoca una marca. Por ser un trabajo académico se mantiene, pero conviene confirmarlo (RNF-05).
 
 ## 🧪 8. Criterios de Evaluación y Evals (No Deterministas)
-*Define las rúbricas y métricas de calidad para evaluar la salida de componentes no deterministas (IA, prompts, etc.) integrados en la fase /test.*
 
-- [ ] **Métricas de Output:** [Ej: Precisión de respuesta, conformidad de formato JSON, ausencia de alucinaciones].
-- [ ] **Métricas de Trayectoria:** [Ej: Eficiencia en el uso de herramientas MCP, límite de llamadas a la API].
+No aplica: no hay componentes de IA ni prompts. La validación se hace con tests deterministas con `node:test` (ver `/test`).
 
 ---
 **Instrucción para la IA:** No pases a la fase `/plan` hasta que las "Preguntas Abiertas" críticas hayan sido resueltas o tengan un camino de solución definido.

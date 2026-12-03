@@ -1,17 +1,17 @@
 # Backlog - Zapping MTV
 
-> *Plantilla limpia de `task.md`. El bootstrap (`MASTER_PROMPT.md`) la copia a `dbv-specs-ops/task.md` cuando el fichero actual contiene el historial del propio framework en vez del de tu proyecto.*
-
 ## Contexto del Proyecto (Context Snapshot)
 * **Objetivo**: Una tele retro interactiva en el navegador donde se hace zapping entre videoclips pre-2010 y canales de fandoms (Marvel, Stranger Things, Los Juegos del Hambre, Invincible, Harry Potter), con buscador y programación propia.
-* **Estado actual**: Bootstrap completado (2026-12-03). Siguiente fase: /spec.
+* **Estado actual**: /spec redactada (2026-12-03); falta validar el catálogo con Melany antes de /plan.
 * **Última decisión técnica**: HTML, CSS y JS sin dependencias ni servidor; videos solo enlazados vía YouTube.
-* **Próximo paso**: Ejecutar /spec y acordar con Melany qué canales, videos y datos van en la tele (no inventar datos de series ni clips).
+* **Próximo paso**: Melany valida los videoclips candidatos y define el contenido de cada canal de fandom; después /plan.
 
 ## Checklist de Tareas
 
 - [x] **Bootstrap del framework** — configuración, activadores, git, licencia y README
-- [ ] **/spec** — requisitos con ID (REQ-NN) en SPECIFICATIONS.md
+- [x] **/spec** — REQ-01..REQ-13 y RNF-01..RNF-07 en SPECIFICATIONS.md; DESIGN.md creado
+- [ ] **Validar catálogo con Melany** — videoclips y contenido de los 5 fandoms (bloquea /plan)
+- [ ] **/plan**
 
 ## Deuda Técnica
 *Mejoras detectadas fuera del foco de la tarea actual, para abordarlas después.*

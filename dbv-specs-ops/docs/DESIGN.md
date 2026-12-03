@@ -1,194 +1,68 @@
-# 🎨 Sistema de Diseño: [Nombre del Proyecto]
+# 🎨 Sistema de Diseño: Zapping MTV
 
 > **Fase:** `/spec` (Especificación Visual)
-> **Estado:** Borrador / Validado
-> **Última Revisión:** [Fecha]
-> **Aplica a:** Proyectos con interfaz de usuario (web, móvil, desktop). Opcional para proyectos sin UI.
-
----
-
-> 📐 Inspirado en el estándar **[design.md](https://github.com/google-labs-code/design.md)** de Google Labs — un formato abierto para describir identidades visuales a agentes de codificación.
+> **Estado:** Borrador
+> **Última Revisión:** 2026-12-03
 
 ---
 
 ```yaml
-# ────────────────────────────────────────────────
-# DESIGN TOKENS — Legibles por la IA y por máquina
-# ────────────────────────────────────────────────
 version: alpha
-name: "[Nombre del Proyecto]"
-description: "[Breve descripción del estilo visual. Ej: Minimalismo editorial con acento en la claridad y el contraste.]"
+name: "Zapping MTV"
+description: "Tele de tubo de los 2000 en un cuarto oscuro: plástico negro, pantalla con curvatura y líneas de barrido, y colores de neón (rosa, cian y amarillo) para el OSD y el control remoto."
 
-# COLORES
-# Usa códigos HEX. El campo "on-X" es el color de texto que va sobre el color "X".
 colors:
-  primary:      "#[hex]"   # Color principal de marca
-  secondary:    "#[hex]"   # Color secundario / complementario
-  accent:       "#[hex]"   # Color de llamada a la acción (CTAs, highlights)
-  neutral:      "#[hex]"   # Fondo base neutro
-  surface:      "#[hex]"   # Fondo de tarjetas y contenedores
-  on-primary:   "#[hex]"   # Texto sobre "primary" (suele ser blanco o muy claro)
-  on-surface:   "#[hex]"   # Texto principal sobre "surface"
-  on-neutral:   "#[hex]"   # Texto secundario / mutado
-  error:        "#[hex]"   # Rojo para errores y alertas destructivas
-  success:      "#[hex]"   # Verde para confirmaciones y éxito
-  warning:      "#[hex]"   # Amarillo/naranja para advertencias
+  primary:      "#ff2d95"   # Rosa neón: botón de encendido, canal activo
+  secondary:    "#19e3ff"   # Cian: OSD, números de canal
+  accent:       "#ffe600"   # Amarillo: favoritos, avisos
+  neutral:      "#0b0b10"   # Fondo del cuarto
+  surface:      "#1a1a22"   # Carcasa de la tele y del control remoto
+  on-primary:   "#0b0b10"
+  on-surface:   "#f4f4f8"
+  on-neutral:   "#a9a9b8"
+  error:        "#ff5a5a"
+  success:      "#3dff8b"
+  warning:      "#ffb020"
 
-# MODO OSCURO (Dark Mode) — Opcional pero recomendado
-# Define los overrides de color. Los tokens no listados aquí heredan los valores de luz.
-dark:
-  primary:      "#[hex]"
-  secondary:    "#[hex]"
-  accent:       "#[hex]"
-  neutral:      "#[hex]"   # Ej: "#111111" — fondo oscuro principal
-  surface:      "#[hex]"   # Ej: "#1E1E1E" — tarjetas sobre fondo oscuro
-  on-primary:   "#[hex]"
-  on-surface:   "#[hex]"
-  on-neutral:   "#[hex]"
-
-# TIPOGRAFÍA
-# fontFamily: nombre exacto de Google Fonts o fuente del sistema.
 typography:
   heading:
-    fontFamily: "[Ej: Inter]"
+    fontFamily: "'Arial Black', Impact, system-ui, sans-serif"
+    fontSize:   1.75rem
+    fontWeight: 900
+    letterSpacing: "0.04em"
+  osd:
+    fontFamily: "'Courier New', ui-monospace, monospace"
     fontSize:   2rem
     fontWeight: 700
-    lineHeight: 1.2
-    letterSpacing: "-0.02em"
-  subheading:
-    fontFamily: "[Ej: Inter]"
-    fontSize:   1.25rem
-    fontWeight: 600
-    lineHeight: 1.3
+    letterSpacing: "0.08em"
   body:
-    fontFamily: "[Ej: Inter]"
+    fontFamily: "system-ui, -apple-system, 'Segoe UI', sans-serif"
     fontSize:   1rem
-    fontWeight: 400
-    lineHeight: 1.6
-  label:
-    fontFamily: "[Ej: Inter]"
-    fontSize:   0.875rem
-    fontWeight: 500
-    letterSpacing: "0.01em"
-  caption:
-    fontFamily: "[Ej: Inter]"
-    fontSize:   0.75rem
-    fontWeight: 400
+    lineHeight: 1.5
 
-# BORDES Y RADIOS
-rounded:
-  none: 0px
-  sm:   4px
-  md:   8px
-  lg:   16px
-  xl:   24px
-  full: 9999px
-
-# ESPACIADO (escala base 4px)
-spacing:
-  xs:  4px
-  sm:  8px
-  md:  16px
-  lg:  24px
-  xl:  48px
-  xxl: 96px
-
-# COMPONENTES — Mapeo de tokens a elementos de UI concretos
-# Usa referencias {ruta.al.token} para garantizar coherencia.
-components:
-  button-primary:
-    backgroundColor: "{colors.accent}"
-    textColor:       "{colors.on-primary}"
-    typography:      "{typography.label}"
-    rounded:         "{rounded.md}"
-    padding:         "12px 24px"
-  button-primary-hover:
-    backgroundColor: "{colors.primary}"
-  button-secondary:
-    backgroundColor: "transparent"
-    textColor:       "{colors.accent}"
-    rounded:         "{rounded.md}"
-    padding:         "12px 24px"
-    border:          "1.5px solid {colors.accent}"
-  card:
-    backgroundColor: "{colors.surface}"
-    rounded:         "{rounded.lg}"
-    padding:         "{spacing.lg}"
-  input:
-    backgroundColor: "{colors.surface}"
-    textColor:       "{colors.on-surface}"
-    rounded:         "{rounded.md}"
-    padding:         "10px 14px"
-    border:          "1px solid {colors.on-neutral}"
-  input-focus:
-    border:          "2px solid {colors.accent}"
+spacing:     { xs: 4px, sm: 8px, md: 16px, lg: 24px, xl: 40px }
+rounded:     { screen: 28px, button: 10px, control: 18px }
 ```
 
----
+## Filosofía
 
-## Visión General
+- **Nostalgia con humor, no con copia:** evoca la tele de los 2000 sin usar logos ni imágenes de marcas (RNF-05).
+- **El contenido manda:** el video ocupa la mayor parte de la pantalla; el OSD es breve (3 s) y desaparece.
+- **Sin dependencias:** fuentes del sistema (RNF-01); el aspecto "pixel" del OSD sale de la fuente monoespaciada y de efectos CSS.
 
-*[2-3 frases que describan la filosofía visual del proyecto. ¿Qué emoción o sensación debe evocar la interfaz? ¿Qué referentes de diseño lo inspiran?]*
+## Componentes
 
-> Ejemplo: *"La interfaz combina minimalismo editorial con toques de calidez. Cada elemento comunica claridad y confianza, evocando las mejores herramientas SaaS profesionales. El usuario debe sentir que está usando algo construido para durar."*
+| Componente | Descripción |
+|---|---|
+| Tele | Carcasa `surface`, pantalla 16:9 con `rounded.screen`, líneas de barrido (CSS) y viñeteado. |
+| OSD | Texto `osd` en `secondary` con sombra negra, arriba a la izquierda; volumen como barra de bloques. |
+| Estática | Ruido animado de 0,5 s entre canales; sin animación con `prefers-reduced-motion` (REQ-07). |
+| Control remoto | Botones grandes `rounded.button`: encendido (`primary`), canal ▲▼, volumen, silencio, teclado numérico, favorito (`accent`). |
+| Buscador | Campo con estilo de pantalla de menú; resultados en lista con foco visible. |
+| Parrilla | Lista reordenable con botones subir y bajar (no solo arrastrar, por accesibilidad). |
 
----
+## Accesibilidad
 
-## 🎨 Colores
-
-*Explica el rol de cada color y cómo debe (y no debe) usarse.*
-
-- **Primary (`[hex]`):** [Ej: Azul profundo. Color de marca principal. Úsalo en headers y elementos clave de navegación. Nunca en fondos de página completa.]
-- **Secondary (`[hex]`):** [Ej: Gris azulado. Para elementos de soporte, bordes y estados secundarios.]
-- **Accent (`[hex]`):** [Ej: Coral. El único motor de interacción — todos los CTAs, enlaces y elementos activos usan este color. Resérvalo para acciones, no decoración.]
-- **Neutral (`[hex]`):** [Ej: Blanco cálido. Base de todas las páginas. Más suave que el blanco puro para reducir la fatiga visual.]
-- **Surface (`[hex]`):** [Ej: Gris muy claro. Para tarjetas, modales y paneles que elevan el contenido del fondo.]
-- **Error / Success / Warning:** [Semánticos. Solo para feedback del sistema, nunca como decoración.]
-
-### Modo Oscuro
-*[Describe la estrategia del modo oscuro. ¿Es una inversión completa, una paleta propia, o solo algunos colores cambian?]*
-
-- **Estrategia:** [Ej: "Los fondos usan grises profundos (no negro puro) para evitar halos. Los colores de marca se mantienen, pero con mayor luminosidad para cumplir contraste WCAG AA sobre fondos oscuros."]
-
----
-
-## ✍️ Tipografía
-
-*Justifica la elección de fuentes y explica la escala.*
-
-- **Fuente principal:** [Ej: `Inter` — Elegida por su excelente legibilidad en pantalla a todos los tamaños y su amplia familia de pesos.]
-- **Fuente alternativa:** [Ej: `System UI` como fallback para carga instantánea sin layout shift.]
-- **Escala:** La escala tipográfica sigue una progresión modular de 1.25. Los headings usan tracking negativo (-0.02em) para aspecto más premium. El body usa lineHeight 1.6 para máxima legibilidad.
-- **No usar:** [Ej: Nunca mezclar más de 2 familias tipográficas. Nunca usar `font-weight: 300` en textos menores de 16px sobre fondo oscuro.]
-
----
-
-## 🧩 Componentes Clave
-
-*Describe las decisiones de diseño de los componentes más importantes.*
-
-### Botones
-- **Primary:** [Ej: "Fondo accent, texto blanco, radio md. Único por pantalla. Es el grito — solo uno debe gritar."]
-- **Secondary:** [Ej: "Contorno transparente con borde accent. Para acciones importantes pero no primarias."]
-- **Ghost / Text:** [Ej: "Sin borde ni fondo. Para acciones terciarias o en contextos densos de información."]
-
-### Tarjetas (Cards)
-- [Ej: "Surface background, radio lg, sombra suave (`box-shadow: 0 2px 8px rgba(0,0,0,0.08)`). Sin borde. El espacio interno mínimo es spacing.lg (24px)."]
-
-### Formularios
-- [Ej: "Inputs con borde de 1px neutral. En focus, el borde aumenta a 2px y cambia a accent. Nunca uses fondos coloreados en campos de formulario."]
-
----
-
-## ✨ Movimiento e Interacción
-
-*Define la "física" de la interfaz: velocidades, curvas de animación y principios.*
-
-- **Duración base:** `200ms` para micro-interacciones (hover, focus). `350ms` para transiciones de página o apertura de modales.
-- **Easing:** `cubic-bezier(0.4, 0, 0.2, 1)` (Material Design Standard) para la mayoría de animaciones. `ease-out` para elementos que "caen" en pantalla. `ease-in` para elementos que "salen".
-- **Principio:** [Ej: "Las animaciones son funcionales, no decorativas. Si eliminar una animación no reduce la comprensión, elimínala."]
-- **Reducción de movimiento:** Siempre respeta `prefers-reduced-motion`. Sustituye transiciones por cambios instantáneos o fundidos muy cortos (50ms).
-
----
-
-**Instrucción para la IA:** Lee y respeta los tokens y decisiones definidos en este fichero. Si necesitas crear un componente no definido aquí, extrapola coherentemente desde los tokens existentes y registra la nueva decisión como "Decisión de Diseño" en este mismo archivo con fecha y justificación. Para proyectos sin UI, este fichero puede omitirse.
+- Contraste mínimo WCAG AA para todo texto (OSD sobre video con sombra y fondo semitransparente).
+- Foco visible: contorno de 3 px en `accent`.
+- Objetivos táctiles de al menos 44 px (RNF-03).

@@ -18,7 +18,7 @@ El proyecto está en fase de especificación, así que esta página se irá comp
 
 ## Cómo ejecutar
 
-Aún no hay código. Cuando exista, bastará con abrir `index.html` en el navegador.
+Aún no hay código. Cuando exista, se servirá con un servidor local sin dependencias (`start.cmd` en Windows, `./start.sh` en macOS y Linux) o desde GitHub Pages. No funciona abriendo `index.html` con doble clic, porque YouTube rechaza la incrustación desde `file://`.
 
 ## Estructura del proyecto
 
