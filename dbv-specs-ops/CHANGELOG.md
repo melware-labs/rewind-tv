@@ -9,7 +9,14 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
 ## [Sin publicar]
 
+### Añadido
+- REQ-19: botón MENU y tecla H con la guía de controles.
+- REQ-21: discoteca con casetes, CDs y VHS con la portada original (Apple Music) y animaciones al pasar el cursor.
+
 ### Cambiado
+- El televisor copia el de My90sTV: pantalla 4:3 con bisel fino y marco gris claro, bocinas de malla, franja de botones con interruptor y base de granito con la barra de texto verde. Los videos 16:9 llenan la pantalla de alto.
+- Control remoto más pequeño con cruceta (CH arriba y abajo, VOL a los lados, MENU al centro), botones de colores de la paleta y stickers retro en la tele.
+- La fila de años y las categorías se probaron y se quitaron porque no gustaron.
 - Tele plateada de tubo con bocinas de rejilla, botoncitos bajo la pantalla, base negra rugosa y panel de control aparte con botones de píldora (look de la tele de los 90 de myretrotvs.com, recreado solo con CSS).
 - Paleta de colores tomada del tablero de Pinterest «paleta de colores MTV» (Vice City, MTV EMA, Klein/Cítrico y arcoíris) y tipografía gruesa en mayúsculas para logo, títulos y rótulo.
 - Barra LCD en el pie de la tele con artista, título y año (idea tomada de myretrotvs.com), panel lateral más compacto y ayuda de teclado movida al pie de la página.

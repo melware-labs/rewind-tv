@@ -48,12 +48,16 @@
 - [ ] **REQ-17 · Solo contenido completo, repartido en canales con nombre propio:** No hay escenas ni recortes: solo videoclips y canciones completos, episodios de 17 minutos o más y películas de 60 minutos o más. Hay 12 canales: música (Hits 90 Replay, Pop Princess, Boy Band Zone, Rock Alterno, Hip Hop Block, Latino Vibes), Multiverso Marvel (series y películas de Marvel), Soundtrack FM (canciones de series y películas), Cartoon Club (series animadas), Teen Zone (series juveniles), Cine en Casa (películas) y Mi parrilla. El doblaje de series y películas es en español latino. Se usan canales oficiales y de fans; la tabla de validación dice quién publicó cada uno. Con más de 9 canales, teclear un 1 espera un momento por si sigue un 0 o un 1.
 - [ ] **REQ-18 · Sin tráilers:** El catálogo no incluye tráilers, ni como programa ni como anuncio. (La función de intercalar anuncios sigue en el código, sin uso, por si más adelante se quiere.)
 
+### Televisor, control y discoteca
+- [ ] **REQ-19 · Botón MENU:** El control remoto tiene POWER, CH ▲/▼, VOL +/−, MUTE y MENU, como la tele de My90sTV. MENU (o la tecla H) abre una guía con todos los controles; se cierra con Esc, con la X o haciendo clic fuera, y el foco vuelve al botón.
+- [ ] **REQ-21 · Discoteca:** Debajo de la tele hay estantes de casetes (música de los 90), CDs (música de los 2000) y VHS (series y películas) con la portada original del álbum o de la obra. Al pasar el cursor el CD sale del estuche y gira, y las ruedas del casete giran; no hay botón de play ni pausa. Al elegir uno se pone en la tele.
+
 ### No funcionales
 - [ ] **RNF-01 · Sin dependencias ni compilación:** Solo HTML, CSS y JavaScript propios, sin librerías externas ni paso de build. La única llamada externa es el reproductor de YouTube.
 - [ ] **RNF-02 · Accesibilidad:** Todo se puede manejar solo con teclado, los botones tienen nombre accesible, el foco es visible y el texto del OSD cumple contraste WCAG AA.
 - [ ] **RNF-03 · Responsive:** Se usa en escritorio y en pantalla de teléfono: la tele se adapta al ancho y el control remoto pasa debajo.
-- [ ] **RNF-04 · Privacidad:** Sin cuentas, sin analítica y sin cookies propias; solo almacenamiento local del navegador. Se usa el dominio `youtube-nocookie.com` para el reproductor.
-- [ ] **RNF-05 · Marcas:** No se usan logotipos ni imágenes oficiales de MTV ni de ninguna serie o saga. La estética es retro genérica; los nombres aparecen solo como texto.
+- [ ] **RNF-04 · Privacidad:** Sin cuentas, sin analítica y sin cookies propias; solo almacenamiento local del navegador. Se usa el dominio `youtube-nocookie.com` para el reproductor. Las portadas se piden a Apple sin enviar la página de origen (`referrerpolicy="no-referrer"`).
+- [ ] **RNF-05 · Marcas e imágenes:** No se usan logotipos de MTV ni de ninguna serie o saga, y la página no incluye imágenes propias (el diseño de la tele, el control y los stickers es solo CSS). La única excepción son las portadas originales de la discoteca (REQ-21), que se cargan desde el servidor de imágenes de Apple Music (`is*-ssl.mzstatic.com`) y solo si el catálogo trae una URL de ese servidor.
 - [ ] **RNF-06 · Datos validados:** Ningún dato (título, artista, año, serie) entra en el catálogo sin que Melany lo haya revisado; no se escribe nada de memoria sin comprobarlo.
 - [ ] **RNF-07 · Servido por HTTP:** La página debe funcionar servida por HTTP(S), con un servidor local sin dependencias y en GitHub Pages, porque YouTube rechaza la incrustación desde `file://`.
 

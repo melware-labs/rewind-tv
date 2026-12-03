@@ -73,3 +73,17 @@ test('RNF-06: todo video del catálogo figura en la tabla de validación', () =>
 test('el texto del usuario nunca se inserta como HTML', () => {
   assert.doesNotMatch(todoElCodigo, /innerHTML|outerHTML|insertAdjacentHTML|document\.write/);
 });
+
+test('RNF-05: las únicas imágenes son portadas del servidor de Apple Music y se piden sin referrer', () => {
+  for (const v of CATALOGO.videos) {
+    if (v.portada !== undefined) assert.match(v.portada, /^https:\/\/is[1-5]-ssl\.mzstatic\.com\/image\/thumb\//, `${v.title}: portada fuera de Apple Music`);
+  }
+  assert.match(leer('src/ui/discoteca.js'), /referrerpolicy: 'no-referrer'/);
+});
+
+test('REQ-19: el control remoto tiene POWER, CH, VOL, MUTE y MENU, y la guía es un diálogo', () => {
+  for (const accion of ['energia', 'canal-mas', 'canal-menos', 'vol-mas', 'vol-menos', 'silencio', 'menu']) {
+    assert.match(html, new RegExp(`data-accion="${accion}"`));
+  }
+  assert.match(html, /id="guia"[^>]*role="dialog"[^>]*aria-modal="true"/);
+});
