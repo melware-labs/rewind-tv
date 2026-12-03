@@ -58,6 +58,21 @@ export function indiceSiguiente(indice, longitud) {
 }
 
 /**
+ * Programación de un canal: los programas en su orden, con un anuncio (tráiler) después de
+ * cada uno, que va rotando. Si el canal no tiene anuncios, solo los programas.
+ * @spec REQ-18
+ * @param {import('./catalog.js').Video[]} delCanal
+ * @returns {import('./catalog.js').Video[]}
+ */
+export function intercalarAnuncios(delCanal) {
+  const programas = delCanal.filter((v) => v.kind !== 'anuncio');
+  const anuncios = delCanal.filter((v) => v.kind === 'anuncio');
+  if (programas.length === 0) return anuncios;
+  if (anuncios.length === 0) return programas;
+  return programas.flatMap((p, i) => [p, anuncios[i % anuncios.length]]);
+}
+
+/**
  * Videos que emite un canal. El canal de la parrilla emite los favoritos, en su orden.
  * @spec REQ-02, REQ-11
  * @param {import('./catalog.js').Canal[]} canales
@@ -69,7 +84,7 @@ export function indiceSiguiente(indice, longitud) {
 export function videosDelCanal(canales, videos, numero, favoritos) {
   const canal = canales.find((c) => c.numero === numero);
   if (!canal) return [];
-  if (canal.tipo !== 'parrilla') return videos.filter((v) => v.channel === numero);
+  if (canal.tipo !== 'parrilla') return intercalarAnuncios(videos.filter((v) => v.channel === numero));
   const porId = new Map(videos.map((v) => [v.id, v]));
   return favoritos.map((id) => porId.get(id)).filter((v) => v !== undefined);
 }

@@ -40,11 +40,11 @@ test('REQ-14: todos los videos tienen duración, necesaria para la emisión en d
   for (const v of r.value.videos) assert.ok(Number.isInteger(v.duration) && v.duration >= 10, v.title);
 });
 
-test('REQ-16: los canales de fandom mezclan tráilers con canciones que llevan nota', () => {
+test('REQ-16: los canales de fandom tienen canciones con nota y tráilers como anuncios', () => {
   const r = validarCatalogo(CATALOGO);
   for (const n of [4, 5, 7]) {
     const del = r.value.videos.filter((v) => v.channel === n);
-    assert.ok(del.some((v) => v.kind === 'trailer'), `canal ${n} sin tráilers`);
+    assert.ok(del.some((v) => v.kind === 'anuncio'), `canal ${n} sin anuncios`);
     assert.ok(del.some((v) => v.kind === 'cancion'), `canal ${n} sin canciones`);
   }
   for (const v of r.value.videos.filter((x) => x.kind === 'cancion')) assert.ok(v.nota, `falta la nota de ${v.title}`);
@@ -52,6 +52,18 @@ test('REQ-16: los canales de fandom mezclan tráilers con canciones que llevan n
 
 test('REQ-17: el canal 8 de series tiene Daria, Friends, La niñera, Malcolm y Celebrity Deathmatch', () => {
   const r = validarCatalogo(CATALOGO);
-  const series = new Set(r.value.videos.filter((v) => v.channel === 8 && v.kind === 'clip').map((v) => v.artist));
+  const series = new Set(r.value.videos.filter((v) => v.channel === 8).map((v) => v.artist));
   for (const s of ['Daria', 'Friends', 'La niñera', 'Malcolm el de en medio', 'Celebrity Deathmatch']) assert.ok(series.has(s), s);
+});
+
+test('REQ-18: ningún tráiler está en el canal de series ni en los canales de música', () => {
+  const r = validarCatalogo(CATALOGO);
+  for (const v of r.value.videos.filter((x) => x.kind === 'anuncio')) assert.ok(v.channel >= 3 && v.channel <= 7, v.title);
+});
+
+test('REQ-17: el canal de series tiene episodios completos de 17 minutos o más', () => {
+  const r = validarCatalogo(CATALOGO);
+  const episodios = r.value.videos.filter((v) => v.channel === 8 && v.kind === 'episodio');
+  assert.ok(episodios.length >= 10);
+  for (const v of episodios.filter((x) => !x.title.startsWith('Daria'))) assert.ok(v.duration >= 17 * 60, v.title);
 });

@@ -72,7 +72,7 @@ export function duracionEstatica(reducirMovimiento, ms = MS_ESTATICA) {
 /** Milisegundos que se muestra el rótulo al empezar un video (REQ-15). */
 export const MS_ROTULO = 8000;
 
-const ETIQUETA_TIPO = { videoclip: 'VIDEOCLIP', cancion: 'CANCIÓN', trailer: 'TRÁILER', clip: 'ESCENA' };
+const ETIQUETA_TIPO = { videoclip: 'VIDEOCLIP', cancion: 'CANCIÓN', anuncio: 'TRÁILER', clip: 'ESCENA', episodio: 'EPISODIO' };
 
 /**
  * Etiqueta del tipo de video para el rótulo.
@@ -103,7 +103,7 @@ export function textoModo(directo) {
  */
 export function textoRotulo(video, siguiente) {
   return {
-    etiqueta: 'AHORA SUENA',
+    etiqueta: video.kind === 'anuncio' ? 'EN BREVE' : video.kind === 'episodio' || video.kind === 'clip' ? 'AHORA EN PANTALLA' : 'AHORA SUENA',
     artista: video.artist,
     titulo: video.title,
     detalle: `${video.year} · ${etiquetaTipo(video.kind)}`,

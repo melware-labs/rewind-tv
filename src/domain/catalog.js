@@ -10,14 +10,14 @@ import { ID_VIDEO } from './storage.js';
 
 const TIPOS = ['musica', 'fandom', 'parrilla'];
 /** Tipos de video (REQ-08). */
-export const KINDS = ['videoclip', 'cancion', 'trailer', 'clip'];
+export const KINDS = ['videoclip', 'cancion', 'anuncio', 'clip', 'episodio'];
 const DURACION_MIN = 10;
 const DURACION_MAX = 7200;
 const NOTA_MAX = 120;
 
 /**
  * @typedef {{ numero: number, nombre: string, tipo: 'musica' | 'fandom' | 'parrilla', desde?: number, hasta?: number }} Canal
- * @typedef {'videoclip' | 'cancion' | 'trailer' | 'clip'} Kind
+ * @typedef {'videoclip' | 'cancion' | 'anuncio' | 'clip' | 'episodio'} Kind
  * @typedef {{ id: string, title: string, artist: string, year: number, channel: number, kind: Kind, duration: number, nota?: string }} Video
  */
 

@@ -2,7 +2,9 @@
 
 Cada video se buscó en YouTube y se comprobó con oEmbed (2026-12-03) que existe y se puede incrustar. La duración es la que informa YouTube y la usa la emisión en directo (REQ-14). El año es el del videoclip o canción, o el de estreno de la obra o serie. Las notas de las canciones se comprobaron en Wikipedia.
 
-**Qué tienes que revisar (RNF-06):** que título, artista, año y nota sean correctos, y que el video sea el que quieres. Cuando lo confirmes, el estado pasa a "Validado".
+**Qué tienes que revisar (RNF-06):** que título, artista, año y nota sean correctos, que el video sea el que quieres y, en el canal 8, que el audio esté de verdad en español latino. Cuando lo confirmes, el estado pasa a "Validado".
+
+**Canales de fans:** varios episodios del canal 8 los subieron canales de fans, no las productoras. Pueden desaparecer. Si YouTube deja de mostrarlos, la tele salta al siguiente (REQ-13). La columna "Publicado por" dice quién subió cada uno.
 
 | Canal | Tipo | Título | Artista o serie | Año | ID de YouTube | Duración | Publicado por | Nota | Estado |
 |---|---|---|---|---|---|---|---|---|---|
@@ -19,43 +21,72 @@ Cada video se buscó en YouTube y se comprobó con oEmbed (2026-12-03) que exist
 | 2 | Videoclip | Feel Good Inc. | Gorillaz | 2005 | `HyHNuVaZJ-k` | 4:15 | Gorillaz |  | Pendiente |
 | 2 | Videoclip | Welcome to the Black Parade | My Chemical Romance | 2006 | `RRKJiM9Njr8` | 5:15 | My Chemical Romance |  | Pendiente |
 | 2 | Videoclip | Umbrella | Rihanna | 2007 | `CvBfHwUxHIk` | 4:14 | RihannaVEVO |  | Pendiente |
-| 3 | Tráiler | Guardians of the Galaxy: tráiler oficial | Marvel | 2014 | `d96cjJhvlMA` | 2:31 | Marvel Entertainment |  | Pendiente |
-| 3 | Tráiler | Black Panther: tráiler oficial | Marvel | 2018 | `xjDjIWPwcPU` | 2:18 | Marvel Entertainment |  | Pendiente |
-| 3 | Tráiler | Avengers: Endgame: tráiler oficial | Marvel | 2019 | `TcMBFSGVi1c` | 2:26 | Marvel Entertainment |  | Pendiente |
-| 3 | Canción | Come and Get Your Love | Redbone | 1974 | `BA4rSO-h9Io` | 3:31 | RedboneVEVO | Suena en Guardianes de la Galaxia (2014). | Pendiente |
-| 4 | Tráiler | Stranger Things: temporada 1, tráiler oficial | Stranger Things | 2016 | `b9EkMc79ZSU` | 2:11 | Netflix | Es el "Official Final Trailer" de la temporada. | Pendiente |
-| 4 | Tráiler | Stranger Things 2: tráiler oficial | Stranger Things | 2017 | `R1ZXOOLMJ8s` | 2:48 | Netflix | Es el "Official Final Trailer" de la temporada. | Pendiente |
-| 4 | Tráiler | Stranger Things 3: tráiler oficial | Stranger Things | 2019 | `e4XvO7DItmc` | 2:52 | Netflix Indonesia |  | Pendiente |
-| 4 | Tráiler | Stranger Things 4: tráiler oficial | Stranger Things | 2022 | `mVsJXiI60a0` | 1:11 | Stranger Things |  | Pendiente |
+| 3 | Anuncio (tráiler) | Guardians of the Galaxy: tráiler oficial | Marvel | 2014 | `d96cjJhvlMA` | 2:31 | Marvel Entertainment |  | Pendiente |
+| 3 | Anuncio (tráiler) | Black Panther: tráiler oficial | Marvel | 2018 | `xjDjIWPwcPU` | 2:18 | Marvel Entertainment |  | Pendiente |
+| 3 | Anuncio (tráiler) | Avengers: Endgame: tráiler oficial | Marvel | 2019 | `TcMBFSGVi1c` | 2:26 | Marvel Entertainment |  | Pendiente |
+| 3 | Canción | Come and Get Your Love | Redbone | 1974 | `BA4rSO-h9Io` | 3:31 | RedboneVEVO | Suena en Guardianes de la Galaxia (2014), de Marvel. | Pendiente |
+| 4 | Anuncio (tráiler) | Stranger Things: temporada 1, tráiler oficial | Stranger Things | 2016 | `b9EkMc79ZSU` | 2:11 | Netflix |  | Pendiente |
+| 4 | Anuncio (tráiler) | Stranger Things 2: tráiler oficial | Stranger Things | 2017 | `R1ZXOOLMJ8s` | 2:48 | Netflix |  | Pendiente |
+| 4 | Anuncio (tráiler) | Stranger Things 3: tráiler oficial | Stranger Things | 2019 | `e4XvO7DItmc` | 2:52 | Netflix Indonesia | Publicado por Netflix Indonesia. | Pendiente |
+| 4 | Anuncio (tráiler) | Stranger Things 4: tráiler oficial | Stranger Things | 2022 | `mVsJXiI60a0` | 1:11 | Stranger Things |  | Pendiente |
 | 4 | Canción | Running Up That Hill | Kate Bush | 1985 | `wp43OdtAAkM` | 4:56 | KateBushMusic | Suena en la temporada 4 de Stranger Things. | Pendiente |
-| 4 | Canción | Master of Puppets (en directo, 2009) | Metallica | 1986 | `2f1Ny74_ou0` | 8:10 | Metallica | Eddie la toca en el final de la temporada 4 de Stranger Things. Es una actuación en directo del canal oficial de Metallica (no hay videoclip oficial del tema). | Pendiente |
+| 4 | Canción | Master of Puppets (en directo, 2009) | Metallica | 1986 | `2f1Ny74_ou0` | 8:10 | Metallica | Eddie la toca en el final de la temporada 4 de Stranger Things. Actuación en directo; no hay videoclip oficial. | Pendiente |
 | 4 | Canción | The NeverEnding Story | Limahl | 1984 | `2WN0T-Ee3q4` | 3:30 | RHINO | Dustin y Suzie la cantan en el final de la temporada 3 de Stranger Things. | Pendiente |
-| 5 | Tráiler | Los Juegos del Hambre: tráiler oficial | Los Juegos del Hambre | 2012 | `mfmrPu43DF8` | 2:37 | Lionsgate Movies |  | Pendiente |
-| 5 | Tráiler | En llamas: tráiler oficial | Los Juegos del Hambre | 2013 | `MkvUNfySGQU` | 2:36 | The Hunger Games |  | Pendiente |
-| 5 | Tráiler | Sinsajo, parte 1: tráiler oficial | Los Juegos del Hambre | 2014 | `C_Tsj_wTJkQ` | 1:47 | The Hunger Games |  | Pendiente |
+| 5 | Anuncio (tráiler) | Los Juegos del Hambre: tráiler oficial | Los Juegos del Hambre | 2012 | `mfmrPu43DF8` | 2:37 | Lionsgate Movies |  | Pendiente |
+| 5 | Anuncio (tráiler) | En llamas: tráiler oficial | Los Juegos del Hambre | 2013 | `MkvUNfySGQU` | 2:36 | The Hunger Games |  | Pendiente |
+| 5 | Anuncio (tráiler) | Sinsajo, parte 1: tráiler oficial | Los Juegos del Hambre | 2014 | `C_Tsj_wTJkQ` | 1:47 | The Hunger Games |  | Pendiente |
 | 5 | Canción | Safe & Sound | Taylor Swift y The Civil Wars | 2011 | `YFEDTtKaFzU` | 4:00 | The Hunger Games | Es de la banda sonora de Los Juegos del Hambre. | Pendiente |
-| 6 | Tráiler | Invincible: tráiler oficial | Invincible | 2021 | `-bfAVpuko5o` | 2:35 | Prime Video |  | Pendiente |
-| 6 | Tráiler | Invincible: temporada 2, tráiler oficial | Invincible | 2023 | `tyqiQWxPz0c` | 2:10 | Prime Video |  | Pendiente |
-| 6 | Tráiler | Invincible: temporada 3, tráiler oficial | Invincible | 2025 | `rbHUhCcSXEM` | 2:23 | Prime Video |  | Pendiente |
-| 7 | Tráiler | Harry Potter y la cámara secreta: tráiler oficial | Harry Potter | 2002 | `nE11U5iBnH0` | 2:07 | Harry Potter |  | Pendiente |
-| 7 | Tráiler | Harry Potter y el prisionero de Azkaban: tráiler oficial | Harry Potter | 2004 | `OgLy1LgSdjM` | 1:56 | Warner Bros. Rewind |  | Pendiente |
-| 7 | Tráiler | Harry Potter y las reliquias de la muerte, parte 2: tráiler oficial | Harry Potter | 2011 | `mObK5XD8udk` | 1:58 | Warner Bros. |  | Pendiente |
-| 7 | Canción | Hedwig's Theme (versión con orquesta) | John Williams | 2001 | `qsCZP3wdF4w` | 6:11 | Deutsche Grammophon - DG | Es el tema principal de las películas de Harry Potter. Versión con orquesta del canal de Deutsche Grammophon. | Pendiente |
-| 8 | Escena o intro | La niñera: intro | La niñera | 1993 | `GGFAlgsZkik` | 1:04 | Shout! Studios | Publicado por Shout! Studios, que distribuye la serie. | Pendiente |
-| 8 | Escena o intro | La niñera: Fran y los consejos de su madre a las 2 a. m. | La niñera | 1993 | `-rT_lBrNMSY` | 3:56 | The Nanny |  | Pendiente |
-| 8 | Escena o intro | Friends: intro | Friends | 1994 | `s2TyVQGoCYo` | 0:55 | Friends |  | Pendiente |
-| 8 | Escena o intro | Friends: el primer Día de Acción de Gracias | Friends | 1994 | `yOZO1IrxTRw` | 5:41 | Warner Bros. TV |  | Pendiente |
-| 8 | Escena o intro | Daria: sus frases más relatables | Daria | 1997 | `O6f6Nh3Fo5k` | 9:01 | Paramount Plus |  | Pendiente |
-| 8 | Escena o intro | Daria: 25 minutos más (temporada 5) | Daria | 1997 | `AiuyLRXkzZs` | 25:57 | Comedy Central UK | Publicado por Comedy Central UK (Paramount). | Pendiente |
-| 8 | Escena o intro | Mariah Carey vs. Jim Carrey | Celebrity Deathmatch | 1998 | `Ne2YuMZ2ZlA` | 3:54 | MTV Vault |  | Pendiente |
-| 8 | Escena o intro | Beavis vs. Butt-Head | Celebrity Deathmatch | 1998 | `3hDNXE0v8kU` | 4:37 | MTV Vault |  | Pendiente |
-| 8 | Escena o intro | Paris Hilton vs. Nicole Richie | Celebrity Deathmatch | 1998 | `iqE3LmB184c` | 5:33 | MTV Vault |  | Pendiente |
-| 8 | Escena o intro | Malcolm el de en medio: la guía de crianza de Lois y Hal | Malcolm el de en medio | 2000 | `KvOqg6ui2Xo` | 3:08 | Channel 4 | Publicado por Channel 4. | Pendiente |
-| 8 | Canción | Boss of Me | They Might Be Giants | 2001 | `XBamqOG92kg` | 2:58 | They Might Be Giants - Topic | Es la canción de la intro de Malcolm el de en medio. Es el audio oficial (canal Topic) con una imagen fija. | Pendiente |
+| 6 | Anuncio (tráiler) | Invincible: tráiler oficial | Invincible | 2021 | `-bfAVpuko5o` | 2:35 | Prime Video |  | Pendiente |
+| 6 | Anuncio (tráiler) | Invincible: temporada 2, tráiler oficial | Invincible | 2023 | `tyqiQWxPz0c` | 2:10 | Prime Video |  | Pendiente |
+| 6 | Anuncio (tráiler) | Invincible: temporada 3, tráiler oficial | Invincible | 2025 | `rbHUhCcSXEM` | 2:23 | Prime Video |  | Pendiente |
+| 7 | Anuncio (tráiler) | Harry Potter y la cámara secreta: tráiler oficial | Harry Potter | 2002 | `nE11U5iBnH0` | 2:07 | Harry Potter |  | Pendiente |
+| 7 | Anuncio (tráiler) | Harry Potter y el prisionero de Azkaban: tráiler oficial | Harry Potter | 2004 | `OgLy1LgSdjM` | 1:56 | Warner Bros. Rewind |  | Pendiente |
+| 7 | Anuncio (tráiler) | Harry Potter y las reliquias de la muerte, parte 2: tráiler oficial | Harry Potter | 2011 | `mObK5XD8udk` | 1:58 | Warner Bros. |  | Pendiente |
+| 7 | Canción | Hedwig's Theme (versión con orquesta) | John Williams | 2001 | `qsCZP3wdF4w` | 6:11 | Deutsche Grammophon - DG | Es el tema principal de las películas de Harry Potter. Versión con orquesta. | Pendiente |
+| 8 | Escena | Mariah Carey vs. Jim Carrey | Celebrity Deathmatch | 1998 | `Ne2YuMZ2ZlA` | 3:54 | MTV Vault | En inglés (no encontré versión oficial en latino). | Pendiente |
+| 8 | Escena | Beavis vs. Butt-Head | Celebrity Deathmatch | 1998 | `3hDNXE0v8kU` | 4:37 | MTV Vault | En inglés. | Pendiente |
+| 8 | Escena | Paris Hilton vs. Nicole Richie | Celebrity Deathmatch | 1998 | `iqE3LmB184c` | 5:33 | MTV Vault | En inglés. | Pendiente |
+| 8 | Canción | Boss of Me | They Might Be Giants | 2001 | `XBamqOG92kg` | 2:58 | They Might Be Giants - Topic | Es la canción de la intro de Malcolm el de en medio. Audio oficial con imagen fija. | Pendiente |
+| 8 | Episodio | Hannah Montana: es una supersoplona | Hannah Montana | 2006 | `EfDEJqm0HkI` | 22:40 | Disney Kids Latinoamérica |  | Pendiente |
+| 8 | Episodio | Hannah Montana: Lilly, ¿quieres saber un secreto? | Hannah Montana | 2006 | `gf8PMo09PjY` | 23:52 | Disney Kids Latinoamérica |  | Pendiente |
+| 8 | Episodio | Phineas y Ferb: temporada 1, episodios 1 y 2 | Phineas y Ferb | 2007 | `2bscfnI4e6k` | 22:34 | Disney Kids Latinoamérica |  | Pendiente |
+| 8 | Episodio | Phineas y Ferb: temporada 1, episodios 3 y 4 | Phineas y Ferb | 2007 | `soP6-6ivrPw` | 22:35 | Disney Kids Latinoamérica |  | Pendiente |
+| 8 | Episodio | Phineas y Ferb: temporada 1, episodios 5 y 6 | Phineas y Ferb | 2007 | `LkpNlMhfB5c` | 22:39 | Disney Kids Latinoamérica |  | Pendiente |
+| 8 | Episodio | Avatar: Momo el lémur | Avatar: la leyenda de Aang | 2005 | `wYnktRvwijs` | 19:33 | Nickelodeon en Español |  | Pendiente |
+| 8 | Episodio | Avatar: 60 minutos con el Equipo Avatar | Avatar: la leyenda de Aang | 2005 | `XHQXB42QHko` | 67:25 | Nickelodeon en Español |  | Pendiente |
+| 8 | Episodio | Daria: el primer día de clases | Daria | 1997 | `E6yIgHjToII` | 7:24 | Comedy Central Latinoamérica |  | Pendiente |
+| 8 | Episodio | Daria: la adolescencia es una estupidez | Daria | 1997 | `927bvFYjhpo` | 6:54 | Comedy Central Latinoamérica |  | Pendiente |
+| 8 | Episodio | Daria: tengo mermelada en la cola | Daria | 1997 | `FryOJMkFln0` | 6:37 | Comedy Central Latinoamérica |  | Pendiente |
+| 8 | Episodio | Daria: Alternapalooza | Daria | 1997 | `I9usRzfkZWs` | 7:10 | Comedy Central Latinoamérica |  | Pendiente |
+| 8 | Episodio | Daria: la niñera favorita | Daria | 1997 | `cCRG1HCPuto` | 6:10 | Comedy Central Latinoamérica |  | Pendiente |
+| 8 | Escena | Drake y Josh: Megan salva a Drake y Josh | Drake y Josh | 2004 | `boFBaX6BuTk` | 6:22 | Comedy Central Latinoamérica |  | Pendiente |
+| 8 | Escena | Drake y Josh: lluvia de billetes | Drake y Josh | 2004 | `Je4_ZF71xco` | 6:09 | Comedy Central Latinoamérica |  | Pendiente |
+| 8 | Escena | iCarly: la escultura de Spencer | iCarly | 2007 | `6Il2mW53ie8` | 1:39 | Nickelodeon en Español |  | Pendiente |
+| 8 | Escena | iCarly en Las Vegas | iCarly | 2007 | `ajccHRfjvXU` | 2:12 | Nickelodeon en Español |  | Pendiente |
+| 8 | Escena | Oye Arnold: Helga pierde la memoria | Oye Arnold | 1996 | `hAs3NHQP_OI` | 3:38 | Paramount+ México |  | Pendiente |
+| 8 | Escena | Oye Arnold: Helga se desenamora de Arnold | Oye Arnold | 1996 | `ML9L_C7N8Ic` | 3:58 | Paramount+ México |  | Pendiente |
+| 8 | Episodio | Drake y Josh: los hermanos Caradura | Drake y Josh | 2004 | `hnx93asqD64` | 23:50 | Canal Cony y Luna |  Canal de fans (doblaje latino según el título, sin confirmar el audio). | Pendiente |
+| 8 | Episodio | Drake y Josh: los asadores de Gary | Drake y Josh | 2004 | `f19S-Po4p3Q` | 23:51 | Mr.Mustache GG |  Canal de fans (doblaje latino según el título, sin confirmar el audio). | Pendiente |
+| 8 | Episodio | Drake y Josh: la fan número uno | Drake y Josh | 2004 | `JoS0cSoxy5s` | 23:48 | Ricardo Gonzalez |  Canal de fans (doblaje latino según el título, sin confirmar el audio). | Pendiente |
+| 8 | Episodio | Zoey 101: fiesta de primavera | Zoey 101 | 2005 | `wghDsApnVos` | 27:11 | Andrick A.G |  Canal de fans (doblaje latino según el título, sin confirmar el audio). | Pendiente |
+| 8 | Episodio | Zoey 101: la prohibición de los carritos de café | Zoey 101 | 2005 | `s-GqkogYXcc` | 21:30 | Andrick A.G |  Canal de fans (doblaje latino según el título, sin confirmar el audio). | Pendiente |
+| 8 | Episodio | Los Padrinos Mágicos: amigos y vecinos mágicos / Solos tú y yo | Los Padrinos Mágicos | 2001 | `t9A3uO3zYj0` | 23:29 | El Tio Timmy |  Canal de fans (doblaje latino según el título, sin confirmar el audio). | Pendiente |
+| 8 | Episodio | Los Padrinos Mágicos: día de mudanzas / Secreto de familia | Los Padrinos Mágicos | 2001 | `wIGTjumhQyA` | 24:01 | El Tio Timmy |  Canal de fans (doblaje latino según el título, sin confirmar el audio). | Pendiente |
+| 8 | Episodio | Oye Arnold: temporada 4, capítulo 7 | Oye Arnold | 1996 | `oSiOzmTYSPE` | 22:50 | Speak slowly and smile |  Canal de fans (doblaje latino según el título, sin confirmar el audio). | Pendiente |
+| 8 | Episodio | Kenan y Kel: temporada 1, capítulo 3 | Kenan y Kel | 1996 | `ofxY4ecX574` | 20:25 | komineko |  Canal de fans (doblaje latino según el título, sin confirmar el audio). | Pendiente |
+| 8 | Episodio | Kenan y Kel: temporada 1, capítulo 6 | Kenan y Kel | 1996 | `RYOEMf7wCqY` | 20:05 | komineko |  Canal de fans (doblaje latino según el título, sin confirmar el audio). | Pendiente |
+| 8 | Escena | Friends: la hermana de Rachel | Friends | 1994 | `TpoTcTFvaFY` | 8:56 | Evelyn Soriano |  Canal de fans (doblaje latino según el título, sin confirmar el audio). | Pendiente |
+| 8 | Escena | La niñera: Maggie vive su primer romance | La niñera | 1993 | `RpsShE0BSfI` | 8:41 | Retro Comedy Classics |  Canal de fans (doblaje latino según el título, sin confirmar el audio). | Pendiente |
+| 8 | Escena | La niñera: Fran empeña el reloj de su abuela en Nochebuena | La niñera | 1993 | `9N5B4pFYz-w` | 9:11 | Retro Comedy Classics |  Canal de fans (doblaje latino según el título, sin confirmar el audio). | Pendiente |
+| 8 | Escena | Malcolm el de en medio: cortaron el árbol que tapaba su casa | Malcolm el de en medio | 2000 | `sYGNRB0XQy0` | 4:07 | Clips Epicos |  Canal de fans (doblaje latino según el título, sin confirmar el audio). | Pendiente |
+| 8 | Escena | Sabrina, la bruja adolescente: el piloto, parte 1 | Sabrina, la bruja adolescente | 1996 | `vQDi_mr-RYg` | 4:17 | Mouse |  Canal de fans (doblaje latino según el título, sin confirmar el audio). | Pendiente |
+| 8 | Escena | Sabrina, la bruja adolescente: el piloto, parte 2 | Sabrina, la bruja adolescente | 1996 | `3IZkLqNVJhY` | 4:19 | Mouse |  Canal de fans (doblaje latino según el título, sin confirmar el audio). | Pendiente |
 
 ## Fuera del catálogo
 
-- Harry Potter y la piedra filosofal (2001): el único tráiler de la película que apareció está en un canal no oficial (Rotten Tomatoes Classic Trailers).
-- Ain't No Mountain High Enough (Marvin Gaye y Tammi Terrell, en Guardianes de la Galaxia): solo se encontró en canales de aficionados.
-- Should I Stay or Should I Go (The Clash) en Stranger Things y Hooked on a Feeling en Guardianes de la Galaxia: no pude comprobar el vínculo en la fuente, así que no se incluyen.
-- Stranger Things 3, tráiler (e4XvO7DItmc): ya no está; ver nota sobre el canal de Netflix Indonesia en la versión anterior de esta tabla. (Se mantiene en el catálogo, publicado por Netflix Indonesia.)
+- Harry Potter y la piedra filosofal (2001): el único tráiler que apareció está en un canal no oficial.
+- Ain't No Mountain High Enough (Marvin Gaye y Tammi Terrell): solo se encontró en canales de aficionados.
+- Should I Stay or Should I Go (The Clash) y Hooked on a Feeling: no pude comprobar el vínculo en la fuente.
+- Episodios en inglés de Friends, La niñera, Daria y Malcolm: se reemplazaron por versiones en español latino.
+- Bob Esponja y los maratones de Avatar de más de 2 horas: superan el máximo de 2 horas por video que acepta el catálogo.
+- Disney Channel España: tiene doblaje castellano, no latino.

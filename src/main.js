@@ -259,7 +259,7 @@ function iniciar() {
 
   function alternarFavoritoActual() {
     const video = lista()[estado.indice];
-    if (!estado.encendida || !video) return;
+    if (!estado.encendida || !video || video.kind === 'anuncio') return;
     const eraFavorito = esFavorito(estado.favoritos, video.id);
     actualizarFavoritos(alternarFavorito(estado.favoritos, video.id), video.id);
     tele.mostrarOsd([eraFavorito ? 'Quitado de favoritos' : '★ Añadido a favoritos']);
@@ -282,7 +282,7 @@ function iniciar() {
       buscar: (texto) => buscarVideos(videos, texto),
       nombreCanal,
       esFavorito: (id) => esFavorito(estado.favoritos, id),
-      reproducir: (video) => verVideo(video.channel, videos.filter((v) => v.channel === video.channel).findIndex((v) => v.id === video.id)),
+      reproducir: (video) => verVideo(video.channel, videosDelCanal(canales, videos, video.channel, estado.favoritos).findIndex((v) => v.id === video.id)),
       alternarFavorito: (id) => actualizarFavoritos(alternarFavorito(estado.favoritos, id), lista()[estado.indice]?.id),
     },
   );

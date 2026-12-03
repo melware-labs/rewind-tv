@@ -17,7 +17,7 @@ export function normalizar(texto) {
 
 /**
  * Busca por título, artista o serie, año y nota (así una canción se encuentra por la serie a la que está ligada). Todas las palabras deben aparecer.
- * @spec REQ-10, REQ-16
+ * @spec REQ-10, REQ-16, REQ-18
  * @param {import('./catalog.js').Video[]} videos
  * @param {string} consulta
  * @param {number} limite
@@ -28,6 +28,7 @@ export function buscarVideos(videos, consulta, limite = 50) {
   if (palabras.length === 0) return [];
   return videos
     .filter((v) => {
+      if (v.kind === 'anuncio') return false;
       const pajar = normalizar(`${v.title} ${v.artist} ${v.year} ${v.nota ?? ''}`);
       return palabras.every((p) => pajar.includes(p));
     })
