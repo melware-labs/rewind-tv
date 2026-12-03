@@ -1,4 +1,4 @@
-# Backlog - RetroZap
+# Backlog - Rewind TV
 
 ## Contexto del Proyecto (Context Snapshot)
 * **Objetivo**: Una tele retro interactiva en el navegador donde se hace zapping entre videoclips pre-2010 y canales de fandoms (Marvel, Stranger Things, Los Juegos del Hambre, Invincible, Harry Potter), con buscador y programación propia.
@@ -33,7 +33,7 @@
 *Mejoras detectadas fuera del foco de la tarea actual, para abordarlas después.*
 
 - Python no está instalado: `dbv-lint.py` no se puede ejecutar; las reglas de un solo `return` y de `@spec` se revisan a mano en `/code-simplify`.
-- Renombrar la carpeta local `zapping-mtv` a `retrozap` cuando no esté en uso.
+- Renombrar la carpeta local `zapping-mtv` a `rewind-tv` cuando no esté en uso.
 
 ---
 

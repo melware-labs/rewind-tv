@@ -1,5 +1,5 @@
 // =============================================================================
-// RetroZap — Tele retro interactiva de videoclips y fandoms
+// Rewind TV — Tele retro interactiva de videoclips y fandoms
 // Copyright (c) 2026 Melany Martínez Pineda
 // Licensed under the MIT License. See LICENSE for details.
 // Built with dbv-specs-ops · https://github.com/davidbuenov/dbv-specs-ops
@@ -45,7 +45,7 @@ function iniciar() {
     return;
   }
   const { canales, videos, descartados } = catalogo.value;
-  if (descartados.length > 0) console.warn('RetroZap: entradas descartadas del catálogo', descartados);
+  if (descartados.length > 0) console.warn('Rewind TV: entradas descartadas del catálogo', descartados);
 
   const almacen = obtenerAlmacen();
   const cargadas = cargarPreferencias(almacen);

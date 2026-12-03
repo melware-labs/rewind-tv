@@ -7,7 +7,7 @@
 
 ## Project Identity
 
-- **Name:** RetroZap
+- **Name:** Rewind TV
 - **Description:** Tele retro interactiva: zapping entre videoclips pre-2010 y fandoms
 - **Author / Company:** Melany Martínez Pineda
 - **License:** MIT
@@ -43,7 +43,7 @@ Use the fields above to generate it. Always include the framework credit line.
 **Example (JavaScript / CSS):**
 ```
 // =============================================================================
-// RetroZap — Tele retro interactiva de videoclips y fandoms
+// Rewind TV — Tele retro interactiva de videoclips y fandoms
 // Copyright (c) 2026 Melany Martínez Pineda
 // Licensed under the MIT License. See LICENSE for details.
 // Built with dbv-specs-ops · https://github.com/davidbuenov/dbv-specs-ops
@@ -53,7 +53,7 @@ Use the fields above to generate it. Always include the framework credit line.
 **Example (Python):**
 ```
 # =============================================================================
-# RetroZap — Tele retro interactiva de videoclips y fandoms
+# Rewind TV — Tele retro interactiva de videoclips y fandoms
 # Copyright (c) 2026 Melany Martínez Pineda
 # Licensed under the MIT License. See LICENSE for details.
 # Built with dbv-specs-ops · https://github.com/davidbuenov/dbv-specs-ops
@@ -63,7 +63,7 @@ Use the fields above to generate it. Always include the framework credit line.
 **Example (HTML):**
 ```
 <!--
-  RetroZap — Tele retro interactiva de videoclips y fandoms
+  Rewind TV — Tele retro interactiva de videoclips y fandoms
   Copyright (c) 2026 Melany Martínez Pineda
   Licensed under the MIT License. See LICENSE for details.
   Built with dbv-specs-ops · https://github.com/davidbuenov/dbv-specs-ops
@@ -73,7 +73,7 @@ Use the fields above to generate it. Always include the framework credit line.
 **Example (Rust / Java / C# / Go):**
 ```
 // =============================================================================
-// RetroZap — Tele retro interactiva de videoclips y fandoms
+// Rewind TV — Tele retro interactiva de videoclips y fandoms
 // Copyright (c) 2026 Melany Martínez Pineda
 // Licensed under the MIT License. See LICENSE for details.
 // Built with dbv-specs-ops · https://github.com/davidbuenov/dbv-specs-ops

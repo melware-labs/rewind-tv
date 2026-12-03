@@ -1,6 +1,6 @@
 # Changelog
 
-Todos los cambios relevantes de RetroZap se documentan en este archivo.
+Todos los cambios relevantes de Rewind TV se documentan en este archivo.
 
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/)
 y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
@@ -14,6 +14,7 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 - REQ-21: discoteca con casetes, CDs y VHS con la portada original (Apple Music) y animaciones al pasar el cursor.
 
 ### Cambiado
+- La app se llama ahora Rewind TV (antes RetroZap). La clave del almacenamiento local no cambia, así que los favoritos guardados se conservan.
 - Se quitó el control remoto: los controles están en la propia tele (se agregó el pulsador FAV). Los números de canal se escriben con el teclado.
 - Se quitaron los paneles de Buscar y Mi parrilla: con la discoteca ya se elige cualquier video. La estrella del control sigue guardando favoritos en el canal 12.
 - La tele pasa a ser una de los 70, más grande, inspirada en el componente "Retro TV" de Framer: gabinete de metal gastado, tubo abombado con marco cromado, rejilla de madera y placa con pulsadores (POWER, MUTE, MENU, INFO, LIVE) y perillas de canal y volumen que funcionan.

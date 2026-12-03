@@ -1,4 +1,4 @@
-# Catálogo de RetroZap: tabla de validación
+# Catálogo de Rewind TV: tabla de validación
 
 Cada video se buscó en YouTube y se comprobó con oEmbed (2026-12-03) que existe y se puede incrustar. La duración es la que informa YouTube y la usa la emisión en directo (REQ-14). El año es el del videoclip o canción, o el de estreno de la obra o serie. Las notas de las canciones se comprobaron en Wikipedia.
 

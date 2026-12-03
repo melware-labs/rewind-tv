@@ -16,7 +16,7 @@
 
 - **2026-12-03 - Sin dependencias y lógica pura separada de la interfaz:** permite probar con node:test sin navegador (RNF-01).
 - **2026-12-03 - Servidor estático local:** YouTube rechaza la incrustación desde file:// (RNF-07).
-- **2026-12-03 - Nombre RetroZap:** sustituye a "Zapping MTV" para no evocar una marca (RNF-05).
+- **2026-12-03 - Nombre Rewind TV:** sustituye a "Zapping MTV" para no evocar una marca (RNF-05).
 
 ## ⚠️ Lecciones Aprendidas / Errores Evitados
 *Notas sobre bugs específicos, configuraciones que fallaron o refactors intentados para no repetirlos.*

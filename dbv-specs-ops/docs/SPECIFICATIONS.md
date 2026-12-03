@@ -1,4 +1,4 @@
-# 📋 Especificaciones: RetroZap
+# 📋 Especificaciones: Rewind TV
 
 > **Fase:** `/spec` (Especificación)
 > **Estado:** Validado por Melany (2026-12-03); los IDs de video se validan en /build (RNF-06)
@@ -107,7 +107,7 @@ No aplica: `Desktop AI Assistant: No`.
 
 - [x] **(Resuelta) Catálogo de videoclips:** Melany aprobó los 12 candidatos (Spice Girls, Backstreet Boys, Nirvana, Britney Spears, Avril Lavigne, Linkin Park, Beyoncé, OutKast, Green Day, Gorillaz, My Chemical Romance y Rihanna). Los IDs se buscan en `/build`, se comprueba que se pueden incrustar y Melany los revisa en una tabla antes de entrar al catálogo (RNF-06).
 - [x] **(Resuelta) Canales de fandom:** Tráilers oficiales publicados en los canales oficiales de YouTube. Los títulos concretos se proponen en `/build` y Melany los valida igual que los videoclips.
-- [x] **(Resuelta) Nombre:** RetroZap (antes "Zapping MTV"), para evitar evocar una marca. Se mantiene la carpeta local `zapping-mtv`, que se puede renombrar después.
+- [x] **(Resuelta) Nombre:** Rewind TV (antes "Zapping MTV"), para evitar evocar una marca. Se mantiene la carpeta local `zapping-mtv`, que se puede renombrar después.
 
 ## 🧪 8. Criterios de Evaluación y Evals (No Deterministas)
 

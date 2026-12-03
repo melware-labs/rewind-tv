@@ -1,5 +1,5 @@
 // =============================================================================
-// RetroZap — Tele retro interactiva de videoclips y fandoms
+// Rewind TV — Tele retro interactiva de videoclips y fandoms
 // Copyright (c) 2026 Melany Martínez Pineda
 // Licensed under the MIT License. See LICENSE for details.
 // Built with dbv-specs-ops · https://github.com/davidbuenov/dbv-specs-ops
@@ -76,7 +76,7 @@ async function arrancar() {
   const pidFile = join(RAIZ, '.retrozap.pid');
   servidor.listen(puerto, '127.0.0.1', async () => {
     await writeFile(pidFile, String(process.pid));
-    console.log(`RetroZap en http://localhost:${puerto}  (Ctrl+C para parar)`);
+    console.log(`Rewind TV en http://localhost:${puerto}  (Ctrl+C para parar)`);
   });
   const cerrar = async () => {
     await rm(pidFile, { force: true });

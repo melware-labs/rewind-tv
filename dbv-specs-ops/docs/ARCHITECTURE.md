@@ -1,4 +1,4 @@
-# 🏗 Arquitectura Técnica: RetroZap
+# 🏗 Arquitectura Técnica: Rewind TV
 
 > **Fase:** `/plan` (Planificación Técnica)
 > **Estado:** Borrador (pendiente de aprobación del plan)

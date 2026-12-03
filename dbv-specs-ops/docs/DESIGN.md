@@ -1,4 +1,4 @@
-# 🎨 Sistema de Diseño: RetroZap
+# 🎨 Sistema de Diseño: Rewind TV
 
 > **Fase:** `/spec` (Especificación Visual)
 > **Estado:** Borrador
@@ -8,7 +8,7 @@
 
 ```yaml
 version: alpha
-name: "RetroZap"
+name: "Rewind TV"
 description: "Tele de tubo de los 2000 en un cuarto oscuro: plástico negro, pantalla con curvatura y líneas de barrido, y colores de neón (rosa, cian y amarillo) para el OSD y el control remoto."
 
 colors:
