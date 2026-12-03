@@ -10,6 +10,7 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 ## [Sin publicar]
 
 ### Cambiado
+- El número del canal se muestra en el centro unos segundos para tapar el botón de pausa que YouTube dibuja al empezar cada video (no demora el cambio de canal).
 - Diseño nuevo inspirado en fotos de teles retro de MTV: cartel de neón, tele de madera con antena, perillas cromadas, panel de marfil con rejilla, cintas VHS para las listas, grano y viñeteado. Sin formas planas.
 - Se quitaron todos los tráilers. Series y películas se reparten en 5 canales (Multiverso Marvel, Cartoon Club, Teen Zone, Cine en Casa y Soundtrack FM de canciones). Mi parrilla pasa al canal 12.
 - Catálogo solo con contenido completo: se quitaron todas las escenas. 11 canales con nombre propio y 40 videoclips oficiales de la época MTV repartidos por género (REQ-17).

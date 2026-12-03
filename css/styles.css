@@ -185,6 +185,17 @@ body::before {
   color: var(--verde-osd); text-shadow: 0 0 8px rgba(98, 255, 130, 0.85), 2px 2px 0 rgba(0, 0, 0, 0.6); pointer-events: none;
 }
 
+/* Número de canal en el centro: tapa el botón de pausa de YouTube durante unos segundos */
+.centro {
+  position: absolute; z-index: 6; left: 50%; top: 50%; width: 210px; height: 210px; margin: -105px 0 0 -105px; pointer-events: none;
+  display: grid; place-items: center; border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.96) 0 34%, rgba(0, 0, 0, 0.7) 52%, transparent 70%);
+  animation: centro-sale 5.4s ease-out forwards;
+}
+.centro[hidden] { display: none; }
+.centro span { font: 700 clamp(2.2rem, 6vw, 3.6rem) var(--font-osd); letter-spacing: 0.08em; color: var(--verde-osd); text-shadow: 0 0 12px rgba(98, 255, 130, 0.9); }
+@keyframes centro-sale { 0%, 85% { opacity: 1; } 100% { opacity: 0; } }
+
 /* Rótulo de canal de música (REQ-15): cristal ahumado con tubo de neón */
 .rotulo {
   position: absolute; z-index: 6; left: 22px; right: 22px; bottom: 22px; padding: 10px 20px 12px; display: grid; gap: 2px; color: #fff; border-radius: 10px;
@@ -317,7 +328,7 @@ body::before {
 .pie { margin-top: 40px; text-align: center; color: var(--texto-suave); text-shadow: 0 1px 3px #000; font-size: 0.85rem; }
 
 @media (prefers-reduced-motion: reduce) {
-  .crt, .rotulo { animation: none; }
+  .crt, .rotulo, .centro { animation: none; }
   body::after { display: none; }
   .tele { transition: none; }
   * { scroll-behavior: auto; }

@@ -11,7 +11,7 @@ import { canalAnterior, canalDesdeTexto, canalSiguiente, indiceSiguiente, puedeS
 import { clasificarErrorReproductor, SEGUNDOS_AVISO, urlDeYouTube } from './domain/playback.js';
 import { posicionEnDirecto, siguienteEnDirecto } from './domain/directo.js';
 import { estadoInicial } from './domain/estado.js';
-import { ajustarVolumen, cabeceraCanal, lineaVideo, textoModo, textoRotulo, textoVolumen } from './domain/osd.js';
+import { ajustarVolumen, MS_CENTRO, cabeceraCanal, lineaVideo, textoModo, textoRotulo, textoVolumen } from './domain/osd.js';
 import { alternarFavorito, esFavorito, moverFavorito } from './domain/playlist.js';
 import { buscarVideos } from './domain/search.js';
 import { cargarPreferencias, guardarPreferencias, preferenciasPorDefecto } from './domain/storage.js';
@@ -36,7 +36,7 @@ function obtenerAlmacen() {
 
 function iniciar() {
   const tele = crearTele({
-    rotulo: $('rotulo'), osd: $('osd'), estatica: $('estatica'), apagada: $('apagada'), aviso: $('aviso'),
+    centro: $('centro'), centroTexto: $('centro-texto'), rotulo: $('rotulo'), osd: $('osd'), estatica: $('estatica'), apagada: $('apagada'), aviso: $('aviso'),
     avisoTexto: $('aviso-texto'), avisoEnlace: $('aviso-enlace'), sinPrograma: $('sin-programa'), luz: $('luz'),
   });
   const catalogo = validarCatalogo(CATALOGO);
@@ -94,9 +94,11 @@ function iniciar() {
     if (video) {
       tele.mostrarSinPrograma(null);
       if (reproductor) reproductor.cargar(video.id, segundos);
+      tele.mostrarCentro(String(estado.canal).padStart(2, '0'), MS_CENTRO + 3000);
       tele.mostrarOsd([cabecera, lineaVideo(video), textoModo(estado.directo)]);
       mostrarRotuloActual();
     } else {
+      tele.ocultarCentro();
       tele.mostrarSinPrograma('SIN PROGRAMACIÓN');
       tele.ocultarRotulo();
       if (reproductor) reproductor.detener();
@@ -173,7 +175,7 @@ function iniciar() {
             volumen: estado.volumen,
             onFin: alFinDeVideo,
             onError: alErrorDeVideo,
-            onReproduciendo: () => { fallos = 0; tele.ocultarAviso(); },
+            onReproduciendo: () => { fallos = 0; tele.ocultarAviso(); tele.mostrarCentro(String(estado.canal).padStart(2, '0')); },
           });
         } catch (e) {
           if (!(e instanceof Error)) throw e;

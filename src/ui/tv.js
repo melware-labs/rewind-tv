@@ -5,7 +5,7 @@
 // Built with dbv-specs-ops · https://github.com/davidbuenov/dbv-specs-ops
 // =============================================================================
 
-import { duracionEstatica, MS_OSD, MS_ROTULO } from '../domain/osd.js';
+import { duracionEstatica, MS_CENTRO, MS_OSD, MS_ROTULO } from '../domain/osd.js';
 
 /**
  * Pantalla de la tele: OSD, estática entre canales, avisos y estado apagado.
@@ -13,9 +13,10 @@ import { duracionEstatica, MS_OSD, MS_ROTULO } from '../domain/osd.js';
  * @param {Record<string, HTMLElement>} refs
  */
 export function crearTele(refs) {
-  const { rotulo, osd, estatica, apagada, aviso, avisoTexto, avisoEnlace, sinPrograma, luz } = refs;
+  const { centro, centroTexto, rotulo, osd, estatica, apagada, aviso, avisoTexto, avisoEnlace, sinPrograma, luz } = refs;
   let temporizadorOsd = null;
   let temporizadorRotulo = null;
+  let temporizadorCentro = null;
 
   const reducirMovimiento = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -41,6 +42,22 @@ export function crearTele(refs) {
   function ocultarRotulo() {
     clearTimeout(temporizadorRotulo);
     rotulo.hidden = true;
+  }
+
+  /** Número de canal en el centro: tapa el botón de pausa que YouTube muestra al empezar el video. */
+  function mostrarCentro(texto, ms = MS_CENTRO) {
+    centroTexto.textContent = texto;
+    centro.hidden = false;
+    centro.style.animation = 'none';
+    void centro.offsetWidth;
+    centro.style.animation = '';
+    clearTimeout(temporizadorCentro);
+    temporizadorCentro = setTimeout(() => { centro.hidden = true; }, ms);
+  }
+
+  function ocultarCentro() {
+    clearTimeout(temporizadorCentro);
+    centro.hidden = true;
   }
 
   function ocultarOsd() {
@@ -87,6 +104,7 @@ export function crearTele(refs) {
     if (!encendida) {
       ocultarOsd();
       ocultarRotulo();
+      ocultarCentro();
       aviso.hidden = true;
       sinPrograma.hidden = true;
     }
@@ -108,5 +126,5 @@ export function crearTele(refs) {
     sinPrograma.hidden = texto === null;
   }
 
-  return { mostrarRotulo, ocultarRotulo, mostrarOsd, ocultarOsd, pasarEstatica, encender, mostrarAviso, ocultarAviso, mostrarSinPrograma };
+  return { mostrarCentro, ocultarCentro, mostrarRotulo, ocultarRotulo, mostrarOsd, ocultarOsd, pasarEstatica, encender, mostrarAviso, ocultarAviso, mostrarSinPrograma };
 }

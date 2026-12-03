@@ -7,6 +7,8 @@
 
 /** Milisegundos que se muestra el OSD (REQ-04). */
 export const MS_OSD = 3000;
+/** Milisegundos que el número de canal tapa el centro de la pantalla, donde YouTube dibuja su botón de pausa. */
+export const MS_CENTRO = 5000;
 /** Milisegundos de estática entre canales (REQ-07). */
 export const MS_ESTATICA = 500;
 
