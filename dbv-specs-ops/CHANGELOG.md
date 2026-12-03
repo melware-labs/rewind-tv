@@ -13,6 +13,7 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 - REQ-19: botón MENU y tecla H con la guía de controles.
 - REQ-21: discoteca con casetes, CDs y VHS con la portada original (Apple Music) y animaciones al pasar el cursor.
 - REQ-19: la perilla de canales tiene impresos los números del 1 al 12 y su aguja apunta al canal actual; la de volumen gira según el volumen.
+- Catálogo ampliado de 88 a 337 videos: 249 videoclips oficiales completos (canales 1 a 6), verificados como incrustables y de entre 90 s y 12 min, con portada cuando Apple Music la tiene. Quedan como "Pendiente" en docs/CATALOGO.md (RNF-06).
 
 ### Cambiado
 - La tele ocupa el hero: logo compacto y tele completa en la primera pantalla. Gabinete de metal gastado, marco cromado, rejilla de madera, placa de aluminio, tubo apagado gris verdoso y sombra en el piso.
