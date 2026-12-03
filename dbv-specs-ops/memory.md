@@ -8,13 +8,15 @@
 > *Instrucción para la IA: Consulta este archivo al inicio de cada sesión para recuperar el hilo técnico. Actualiza las secciones correspondientes cuando el workflow lo indique (triggers en `/plan`, `/build`, `/test` y gate en `/ship`).*
 
 ## 🎯 Contexto Activo
-- **Estado actual del desarrollo:** Solo el bootstrap del framework; sin código aún. Fase siguiente: /spec.
-- **Foco inmediato:** Definir los requisitos de Zapping MTV.
+- **Estado actual del desarrollo:** Spec y plan terminados; sin código. Fase siguiente: /build (T1).
+- **Foco inmediato:** Estructura y servidor local (T1).
 
 ## 🏗️ Log de Decisiones Técnicas (ADR Ligero)
 *Registro de por qué se tomaron ciertas rutas (ej. cambios en librerías, arquitectura o patrones). Formato: `- **AAAA-MM-DD - Título:** decisión y motivo.`*
 
-- [Aún no hay decisiones registradas]
+- **2026-12-03 - Sin dependencias y lógica pura separada de la interfaz:** permite probar con node:test sin navegador (RNF-01).
+- **2026-12-03 - Servidor estático local:** YouTube rechaza la incrustación desde file:// (RNF-07).
+- **2026-12-03 - Nombre RetroZap:** sustituye a "Zapping MTV" para no evocar una marca (RNF-05).
 
 ## ⚠️ Lecciones Aprendidas / Errores Evitados
 *Notas sobre bugs específicos, configuraciones que fallaron o refactors intentados para no repetirlos.*
@@ -24,7 +26,8 @@
 ## 🚫 Rejection Memory (Caminos Descartados)
 *Enfoques probados o evaluados y descartados (una arquitectura que no superó el Architect Review, un arreglo o un refactor que hubo que revertir). La IA la lee antes de proponer un enfoque en `/plan`, `/test`, `/code-simplify` y `/maintain` para no repetirlos. Es evidencia, no una orden: si el contexto cambia, se reabre explicándolo. El número es el máximo + 1 y nunca se reutiliza; una entrada que deja de aplicar se tacha y se anota por qué. Formato: `- **REJECTED-NN** (AAAA-MM-DD) · Ámbito: <dónde aplica> — Intento: <qué se probó> → Motivo: <evidencia del fallo> → En su lugar: <alternativa>`.*
 
-- [Aún no hay enfoques descartados]
+- **REJECTED-01** (2026-12-03) · Ámbito: producto — Intento: asistente de IA integrado (Desktop AI Assistant) → Motivo: pensado para apps de escritorio; en una página sin servidor la clave de API quedaría expuesta → En su lugar: ninguno (Melany lo dejó en No).
+- **REJECTED-02** (2026-12-03) · Ámbito: ejecución — Intento: abrir index.html con doble clic → Motivo: YouTube rechaza la incrustación desde file:// → En su lugar: servidor local sin dependencias o GitHub Pages.
 
 ## 🗺️ Mapa de Relaciones
 *Breve descripción de cómo interactúan los módulos actuales para ayudar a la IA a navegar el código.*

@@ -1,7 +1,7 @@
-# 📋 Especificaciones: Zapping MTV
+# 📋 Especificaciones: RetroZap
 
 > **Fase:** `/spec` (Especificación)
-> **Estado:** En Definición (pendiente de validar el catálogo de videos, ver sección 7)
+> **Estado:** Validado por Melany (2026-12-03); los IDs de video se validan en /build (RNF-06)
 > **Última Revisión:** 2026-12-03
 
 ---
@@ -89,9 +89,9 @@ No aplica: `Desktop AI Assistant: No`.
 
 ## ❓ 7. Preguntas Abiertas
 
-- [ ] **(Crítica) Catálogo:** Melany debe validar la lista de videos. Candidatos de videoclips propuestos (artista y canción, sin IDs aún; los IDs se buscarán y se comprobará que se pueden incrustar en `/build`): Spice Girls, "Wannabe"; Backstreet Boys, "I Want It That Way"; Nirvana, "Smells Like Teen Spirit"; Britney Spears, "...Baby One More Time"; Avril Lavigne, "Complicated"; Linkin Park, "In the End"; Beyoncé, "Crazy in Love"; OutKast, "Hey Ya!"; Green Day, "Boulevard of Broken Dreams"; Gorillaz, "Feel Good Inc."; My Chemical Romance, "Welcome to the Black Parade"; Rihanna, "Umbrella". Falta que diga cuáles quedan, cuáles quita y qué añade.
-- [ ] **(Crítica) Canales de fandom:** Qué se pone en cada uno (tráilers oficiales, bandas sonoras, escenas), y qué títulos concretos, para Marvel, Stranger Things, Los Juegos del Hambre, Invincible y Harry Potter.
-- [ ] El nombre "Zapping MTV" evoca una marca. Por ser un trabajo académico se mantiene, pero conviene confirmarlo (RNF-05).
+- [x] **(Resuelta) Catálogo de videoclips:** Melany aprobó los 12 candidatos (Spice Girls, Backstreet Boys, Nirvana, Britney Spears, Avril Lavigne, Linkin Park, Beyoncé, OutKast, Green Day, Gorillaz, My Chemical Romance y Rihanna). Los IDs se buscan en `/build`, se comprueba que se pueden incrustar y Melany los revisa en una tabla antes de entrar al catálogo (RNF-06).
+- [x] **(Resuelta) Canales de fandom:** Tráilers oficiales publicados en los canales oficiales de YouTube. Los títulos concretos se proponen en `/build` y Melany los valida igual que los videoclips.
+- [x] **(Resuelta) Nombre:** RetroZap (antes "Zapping MTV"), para evitar evocar una marca. Se mantiene la carpeta local `zapping-mtv`, que se puede renombrar después.
 
 ## 🧪 8. Criterios de Evaluación y Evals (No Deterministas)
 

@@ -1,4 +1,4 @@
-# 🎨 Sistema de Diseño: Zapping MTV
+# 🎨 Sistema de Diseño: RetroZap
 
 > **Fase:** `/spec` (Especificación Visual)
 > **Estado:** Borrador
@@ -8,7 +8,7 @@
 
 ```yaml
 version: alpha
-name: "Zapping MTV"
+name: "RetroZap"
 description: "Tele de tubo de los 2000 en un cuarto oscuro: plástico negro, pantalla con curvatura y líneas de barrido, y colores de neón (rosa, cian y amarillo) para el OSD y el control remoto."
 
 colors:
