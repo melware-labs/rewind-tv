@@ -38,6 +38,8 @@ logs/
 *.bak
 implementation_plan.md
 walkthrough.md
+!implementation_plan.md
+!walkthrough.md
 
 # Ficheros de evaluación interna (no versionar)
 docs/EvaluacionChatGPT.md

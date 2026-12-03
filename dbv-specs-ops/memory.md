@@ -8,8 +8,9 @@
 > *Instrucción para la IA: Consulta este archivo al inicio de cada sesión para recuperar el hilo técnico. Actualiza las secciones correspondientes cuando el workflow lo indique (triggers en `/plan`, `/build`, `/test` y gate en `/ship`).*
 
 ## 🎯 Contexto Activo
-- **Estado actual del desarrollo:** Spec y plan terminados; sin código. Fase siguiente: /build (T1).
-- **Foco inmediato:** Estructura y servidor local (T1).
+- **Estado actual:** Rewind TV está implementado y publicado en GitHub Pages. El código vive en `src/`, la interfaz en `src/ui/` y las pruebas en `tests/`.
+- **Foco inmediato:** cerrar la revisión SDD. Melany aprobó las 337 entradas actuales del catálogo; `/code-simplify` necesita el linter cuando Python esté disponible.
+- **No asumir:** la última ejecución documentada de pruebas no se repitió en esta sesión; consultar `task.md` antes de afirmar resultados recientes.
 
 ## 🏗️ Log de Decisiones Técnicas (ADR Ligero)
 *Registro de por qué se tomaron ciertas rutas (ej. cambios en librerías, arquitectura o patrones). Formato: `- **AAAA-MM-DD - Título:** decisión y motivo.`*
@@ -36,8 +37,12 @@
 ## 🗺️ Mapa de Relaciones
 *Breve descripción de cómo interactúan los módulos actuales para ayudar a la IA a navegar el código.*
 
-- **[Módulo/Componente]:** [Responsabilidad y Dependencias]
-- *Ejemplo: `auth_service.js` gestiona el JWT y depende de `api_client.js`. (Borra esta línea de ejemplo al crear la primera entrada real).*
+- `src/main.js` coordina catálogo, estado de reproducción, controles y componentes de `src/ui/`.
+- `src/data/catalog.js` exporta los datos que valida `src/domain/catalog.js`.
+- `src/domain/directo.js` calcula el punto de emisión; `src/domain/parrilla.js` usa ese reloj para construir la guía.
+- `src/domain/playlist.js` y `src/domain/storage.js` mantienen favoritos y preferencias en `localStorage`.
+- `src/ui/player.js` integra el reproductor oficial de YouTube; los componentes restantes de `src/ui/` dibujan la tele y sus secciones.
+- `tests/` cubre reglas de dominio, catálogo, almacenamiento y servidor.
 
 ---
 

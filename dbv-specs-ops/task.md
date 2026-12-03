@@ -1,49 +1,43 @@
-# Backlog - Rewind TV
+# Backlog y estado: Rewind TV
 
-## Contexto del Proyecto (Context Snapshot)
-* **Objetivo**: Una tele retro interactiva en el navegador donde se hace zapping entre videoclips pre-2010 y canales de fandoms (Marvel, Stranger Things, Los Juegos del Hambre, Invincible, Harry Potter), con buscador y programación propia.
-* **Estado actual**: Rewind TV está implementado y publicado en GitHub Pages. El branch local `main` está sincronizado con `origin/main`; el README rediseñado está preparado localmente.
-* **Último hito**: Revisión del historial y del uso de SDD, y actualización visual de README.md (2026-12-03).
-* **Observación de SDD**: Hay especificaciones, arquitectura, diseño, plan, memoria, backlog y comandos de fases. El snapshot anterior estaba obsoleto; ARCHITECTURE.md e implementation_plan.md aún necesitan reflejar el producto actual.
-* **Próximo paso**: Revisar y sincronizar la arquitectura, el plan, la memoria y el estado del backlog con el código actual.
+## Contexto del proyecto
 
-## Checklist de Tareas
+- **Objetivo:** una televisión web retro con canales de música y entretenimiento, reproducción en directo según el reloj, selección a la carta y favoritos locales.
+- **Estado del producto:** implementado y publicado en GitHub Pages.
+- **Estado del ciclo SDD:** Spec, Plan, Build y Test están documentados. Melany aprobó las 337 entradas del catálogo; `/code-simplify` aún necesita el linter de Python; la documentación de `/ship` está preparada, pero el video de entrega y el versionado siguen pendientes.
+- **Estado de este checkout:** documentación actualizada localmente, todavía sin commit ni push.
+- **Fecha de revisión:** 2026-12-03.
 
-- [x] **Bootstrap del framework** — configuración, activadores, git, licencia y README
-- [x] **/spec** — REQ-01..REQ-13 y RNF-01..RNF-07; DESIGN.md
-- [x] **/plan** — ARCHITECTURE.md e implementation_plan.md
-- [x] **T1** — Estructura, `package.json`, `serve.mjs`, `index.html`, `styles.css` (RNF-01, RNF-07)
-- [x] **T2** — `result.js` y `storage.js` (REQ-12)
-- [x] **T3** — Validación del catálogo (REQ-08, REQ-09)
-- [x] **T4** — Canales y zapping (REQ-02, REQ-03, REQ-06)
-- [x] **T5** — Búsqueda (REQ-10)
-- [x] **T6** — Favoritos y Mi parrilla (REQ-11)
-- [x] **T7** — Tele, OSD, estática y control remoto (REQ-01, REQ-04, REQ-05, REQ-07, RNF-02, RNF-03)
-- [x] **T8** — Reproductor YouTube y errores (REQ-01, REQ-06, REQ-13)
-- [~] **T9** — Catálogo generado con 28 videos verificados con oEmbed; falta la revisión de Melany (RNF-06)
-- [x] **T10** — Paneles de buscador, favoritos y parrilla (REQ-10, REQ-11)
-- [~] **T11** — /test hecho (60 tests, todos los REQ y RNF verificables con test); faltan /code-simplify, /ship, video y entrega
+## Progreso
 
-- [x] **T12** — Catálogo con tipo, duración y nota; 6 canciones verificadas (REQ-08, REQ-09, REQ-16)
-- [x] **T13** — Posición en directo (REQ-14)
-- [x] **T14** — Textos de rótulo y búsqueda por nota (REQ-15, REQ-16)
-- [x] **T15** — Interfaz: directo, EN VIVO y rótulos (REQ-14, REQ-15)
-- [x] **T16** — Tests de trazabilidad y tabla del catálogo
-- [x] **T17** — Paleta Friends y efecto de tubo realista en la pantalla (REQ-19, RNF-05)
-- [x] **T18** — Rediseño de identidad: tele, cabecera, Discoteca, Videoteca, Programación y Canales (REQ-19, REQ-21, REQ-22)
-- [x] **T19** — README de Rewind TV con cabecera visual, insignias, enlaces destacados y secciones breves
+- [x] **Bootstrap** — configuración del proyecto y activadores SDD.
+- [x] **/spec** — especificaciones y diseño visual creados. Se añadió una nota de alcance porque los requisitos antiguos conviven con requisitos posteriores.
+- [x] **/plan** — arquitectura as-built y plan reconciliados con los módulos actuales.
+- [x] **/build** — aplicación, servidor local, catálogo e interfaz implementados.
+- [x] **/test** — suite `node:test` registrada en el historial del proyecto. No se repitió durante esta actualización.
+- [ ] **/code-simplify** — falta ejecutar `dbv-lint.py --changed`; Python no está disponible en este entorno. Se hizo una revisión documental y de seguridad acotada, sin cambios de código ni refactor que no pudiera comprobarse.
+- [ ] **/ship** — README y walkthrough preparados. No se creó tag ni se publicó una nueva versión.
 
-## Deuda Técnica
-*Mejoras detectadas fuera del foco de la tarea actual, para abordarlas después.*
+## Tareas del proyecto
 
-- Python no está instalado: `dbv-lint.py` no se puede ejecutar; las reglas de un solo `return` y de `@spec` se revisan a mano en `/code-simplify`.
-- Renombrar la carpeta local `zapping-mtv` a `rewind-tv` cuando no esté en uso.
+- [x] T1–T8 — estructura, servidor, dominio, canales, reproductor y preferencias según el alcance inicial.
+- [x] T9 — Melany aprobó las 337 entradas del catálogo según RNF-06; `docs/CATALOGO.md` refleja el estado Validado.
+- [x] T10–T18 — paneles iniciales, emisión por reloj, rótulos, diseño e interfaz actuales. Los cambios posteriores de alcance quedan descritos en los requisitos nuevos.
+- [x] T19 — README con presentación del producto, mapa de funciones, ejecución y enlaces al SDD.
+- [x] T20 — arquitectura, plan y memoria contrastados con el código.
+- [x] T21 — revisión de Bugs, Seguridad y Cumplimiento sin hallazgos críticos reportados; quedan pendientes la validación completa de los requisitos y el linter.
+- [ ] T22 — preparar el video demostrativo y el archivo de texto con nombre, apellidos y enlace a GitHub para la carpeta de la asignatura.
+- [ ] T23 — elegir el tipo de versión antes de crear tag o release.
 
----
+## Pendientes para cerrar la entrega
 
-## 🔄 Context Snapshot / Snapshot de Contexto
+1. Ejecutar `npm test` y registrar el resultado actualizado.
+2. Ejecutar `python dbv-specs-ops/scripts/dbv-lint.py --changed` cuando haya Python disponible.
+3. Completar el video y el archivo de identificación/enlace solicitados por la asignatura.
+4. Definir si esta entrega documental necesita versión/tag. El push no está incluido.
 
-> **Last update / Última actualización:** 2026-12-03
-> **Exact point / Punto exacto:** README rediseñado en el checkout local; auditoría de SDD completada.
-> **Pending / Pendiente:** Sincronizar ARCHITECTURE.md, implementation_plan.md, memory.md y el resto del backlog con la implementación actual.
-> **Next step / Próximo paso:** Actualizar los artefactos SDD obsoletos en una tarea aparte, después de revisar este snapshot.
+## Snapshot de contexto
+
+> **Última actualización:** 2026-12-03
+> **Punto actual:** README y artefactos SDD locales actualizados; sin ejecución de tests, linter, commit ni push en este cierre.
+> **Siguiente paso:** ejecutar tests y linter, completar los materiales de entrega y cerrar `/ship`.

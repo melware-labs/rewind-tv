@@ -9,6 +9,15 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
 ## [Sin publicar]
 
+### Cambiado
+- README ampliado con el mapa de secciones, el flujo de uso y el estado del ciclo SDD.
+- Arquitectura y plan de implementación reconciliados con los módulos actuales; se conservaron los IDs de requisitos y se documentó la validación manual pendiente del catálogo.
+- Snapshot de tareas y mapa de módulos de memoria actualizados para retirar el estado obsoleto "sin código".
+- Las 337 filas del catálogo quedaron en estado "Validado" tras la aprobación explícita de Melany.
+
+### Revisión
+- Revisión documental y de seguridad sin hallazgos críticos reportados. No se ejecutaron tests ni linter durante este cambio.
+
 ### Añadido
 - REQ-22: cabecera con logo recreado en CSS, menú de secciones, cartel ON AIR y reloj; consola CANAL / NOW PLAYING / NEXT; secciones Programación (guía en directo con horarios) y Canales (botonera de presintonías); ruleta de sintonía y botón PLAY (pausa solo a la carta).
 - REQ-21: Videoteca con los VHS agrupados por canal; el disco que suena en la tele se marca como "En la tele".

@@ -6,6 +6,19 @@
 
 ---
 
+## Estado actual de las especificaciones
+
+El proyecto cambió después de la primera versión de esta especificación. Los identificadores son inmutables, así que se conservan los requisitos antiguos y se registra su relación con el alcance actual en vez de renumerarlos.
+
+- Las secciones de canales 1 a 16 conservan el alcance inicial. Cuando contradicen los requisitos posteriores de catálogo, canales y controles, manda el alcance posterior de REQ-17, REQ-18, REQ-19, REQ-21 y REQ-22.
+- REQ-10 fue retirado; no debe interpretarse como una función pendiente.
+- REQ-11 conserva el concepto de favoritos y Mi parrilla; los detalles del canal y los controles se rigen por el alcance actual.
+- La aplicación incluye el canal de música, la Videoteca, la Discoteca, la guía y los controles descritos en REQ-17 a REQ-22. Esto confirma implementación, no validación manual de todo el contenido.
+- **RNF-06 aprobado por Melany (2026-12-03):** Melany autorizó el catálogo completo tal como está. Las 337 entradas de `docs/CATALOGO.md` se marcaron como "Validado".
+- Las casillas de las secciones heredadas no son una medida fiable del estado actual. El estado operativo se mantiene en `task.md` y el plan as-built.
+
+---
+
 ## 🎯 1. Contexto y Objetivos
 
 - **Problema:** La música y las series que a Melany le gustan están repartidas entre YouTube, playlists y recuerdos. Buscar un videoclip de los 2000 o el tráiler de una saga implica abrir muchas pestañas, y no hay una forma divertida de "ponerse a ver algo" sin decidir.

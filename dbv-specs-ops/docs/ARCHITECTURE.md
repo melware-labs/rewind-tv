@@ -1,77 +1,63 @@
-# 🏗 Arquitectura Técnica: Rewind TV
+# Arquitectura actual: Rewind TV
 
-> **Fase:** `/plan` (Planificación Técnica)
-> **Estado:** Borrador (pendiente de aprobación del plan)
-> **Última Revisión:** 2026-12-03
+> **Fase:** `/plan`
+> **Estado:** As-built, contrastada con el código del repositorio
+> **Revisión:** 2026-12-03
 
----
+## Resumen
 
-## 🛠 Stack Tecnológico
+Rewind TV es una aplicación web estática. `index.html` carga los módulos ES de `src/`; `src/main.js` prepara el catálogo, crea el estado inicial y conecta las reglas del dominio con los componentes de interfaz. No hay backend de producto ni dependencias de npm. `scripts/serve.mjs` solo sirve los archivos locales para desarrollo; GitHub Pages publica la versión web.
 
-| Capa | Tecnología | Justificación |
-| --- | --- | --- |
-| **Lenguaje** | JavaScript (ES modules) con tipos en JSDoc | Sin compilar (RNF-01); los tipos en JSDoc dan documentación y comprobación opcional |
-| **Interfaz** | HTML + CSS + JS sin framework | Una sola pantalla; un framework sería peso sin beneficio |
-| **Reproductor** | YouTube IFrame Player API (`youtube-nocookie.com`) | Única llamada externa; privacidad (RNF-04) |
-| **Persistencia** | `localStorage` del navegador | Sin backend (fuera de alcance); REQ-12 |
-| **Servidor local** | `scripts/serve.mjs` con `node:http`, sin dependencias | YouTube exige HTTP(S) (RNF-07) |
-| **Testing** | `node:test` + `node:assert` | Integrado en Node 20+, cero dependencias |
-| **CI/CD** | Ninguno al inicio; GitHub Pages opcional en `/ship` | Proyecto pequeño |
-
----
-
-## 📂 Estructura de Directorios
-
-```text
-/
-├── index.html
-├── css/
-│   └── styles.css            # Tokens de DESIGN.md como variables CSS
-├── src/
-│   ├── main.js               # Arranque: une dominio e interfaz
-│   ├── data/
-│   │   └── catalog.js        # Datos: canales y videos (REQ-02, REQ-08)
-│   ├── domain/               # Lógica pura, sin DOM, probable con node:test
-│   │   ├── result.js         # ok() / err()
-│   │   ├── catalog.js        # validateCatalog (REQ-09)
-│   │   ├── channels.js       # zapping y reproducción continua (REQ-02, REQ-03, REQ-06)
-│   │   ├── search.js         # normalización y búsqueda (REQ-10)
-│   │   ├── playlist.js       # favoritos y parrilla (REQ-11)
-│   │   ├── directo.js        # posición en directo según el reloj (REQ-14)
-│   │   ├── osd.js            # textos del OSD y de los rótulos (REQ-04, REQ-05, REQ-15)
-│   │   ├── estado.js         # estado inicial de la tele (REQ-01)
-│   │   └── storage.js        # guardar y leer con validación (REQ-12)
-│   └── ui/                   # DOM y efectos
-│       ├── player.js         # envoltorio de YouTube + errores (REQ-01, REQ-13)
-│       ├── tv.js             # pantalla, OSD, estática (REQ-04, REQ-07)
-│       ├── remote.js         # control remoto y teclado (REQ-03, REQ-05)
-│       ├── search-panel.js   # buscador (REQ-10)
-│       └── playlist-panel.js # favoritos y parrilla (REQ-11)
-├── tests/                    # *.test.js, uno por módulo de dominio
-├── scripts/serve.mjs         # servidor estático local
-├── package.json              # "type": "module"; scripts start y test
-└── start.cmd / stop.cmd / start.sh / stop.sh
+```mermaid
+flowchart LR
+    A[index.html] --> B[src/main.js]
+    B --> C[src/data/catalog.js]
+    B --> D[src/domain]
+    B --> E[src/ui]
+    D --> F[Reglas: canales, directo, parrilla y almacenamiento]
+    E --> G[Tele, cabecera, discoteca, programación y canales]
+    E --> H[YouTube IFrame Player]
+    D --> I[localStorage del navegador]
+    J[Apple Music / TMDB] --> E
 ```
 
----
+## Módulos
 
-## 🔑 Decisiones Técnicas Clave
+| Ruta | Responsabilidad |
+|---|---|
+| `src/main.js` | Arranque y coordinación: estado de la aplicación, eventos, selección de canal y conexión entre dominio e interfaz. |
+| `src/data/catalog.js` | Catálogo de canales y programas. |
+| `src/domain/catalog.js` | Validación de canales y elementos del catálogo. |
+| `src/domain/channels.js` | Búsqueda y selección de canales. |
+| `src/domain/directo.js` | Cálculo de la posición de emisión a partir de la hora y la duración de los programas. |
+| `src/domain/parrilla.js` | Guía y horarios derivados de la emisión actual. |
+| `src/domain/playlist.js`, `storage.js` | Favoritos, estado persistido y recuperación ante datos inválidos. |
+| `src/domain/osd.js`, `formatos.js`, `estado.js`, `result.js`, `playback.js` | Presentación de metadatos, estado inicial, resultados y decisiones de reproducción. |
+| `src/ui/` | Componentes de pantalla: tele, reproductor, controles, cabecera, secciones, discoteca, canales y programación. |
+| `tests/` | Pruebas de módulos de dominio, catálogo, almacenamiento y servidor. |
+| `scripts/serve.mjs` | Servidor local estático sin dependencias. |
 
-### Seguridad
-- **Inyección de HTML:** todo texto del catálogo, del buscador y de `localStorage` se escribe con `textContent` o `setAttribute`, nunca con `innerHTML` (riesgo de la spec, sección 6).
-- **Datos externos:** el catálogo y `localStorage` se validan en el punto de entrada (REQ-09, REQ-12); como no hay Zod, la validación es propia y devuelve `Result`.
-- **Secretos:** no hay ninguno; no se usa clave de API.
-- **Origen del servidor:** `serve.mjs` escucha solo en `127.0.0.1` y no permite salir de la carpeta del proyecto (sin `..` en rutas).
+## Datos y servicios externos
 
-### Estilo de Código
-- **Paradigma:** funciones puras en `domain/`; efectos solo en `ui/`.
-- **Un solo `return`** al final de cada función tras las Guard Clauses, y **patrón Result** (`{ ok: true, value } | { ok: false, error }`) en las operaciones que pueden fallar (validación, almacenamiento). Sin `any`: tipos JSDoc (`@typedef`).
-- **Excepciones:** se capturan solo las concretas (`SyntaxError` al leer JSON, `DOMException` al guardar).
-- **Cabecera** de `project.config.md` en todo archivo nuevo y `@spec REQ-NN` en lo que implementa un requisito.
+- El catálogo vive en el repositorio y se valida al iniciar.
+- Los favoritos y preferencias se guardan en `localStorage`; no hay cuentas ni sincronización entre dispositivos.
+- Los videos se reproducen con el reproductor oficial de YouTube. No se descargan ni se copian al proyecto.
+- Las carátulas se cargan desde las fuentes permitidas descritas en `SPECIFICATIONS.md`.
+- La aplicación no tiene backend. Node.js se usa para servirla localmente y ejecutar la suite de pruebas.
 
-### Tele en directo (REQ-14)
-- `posicionEnDirecto(videos, ahoraMs)` es una función pura: suma las duraciones del canal, toma `ahora mod ciclo` y devuelve el índice y el segundo. Sin servidor ni sincronización: el reloj es la única fuente. El reproductor se carga con `loadVideoById({ videoId, startSeconds })`.
-- El reproductor se muestra sin controles (`controls: 0`) y con `pointer-events: none`: en directo no se pausa ni se avanza.
+## Decisiones de diseño
 
-### Gestión de Estado
-- Un único objeto de estado inmutable (`{ canal, indice, encendida, volumen, silencio, favoritos }`) y funciones que devuelven un estado nuevo; `main.js` lo guarda y repinta. Las funciones de `domain/` no tocan el DOM, por eso se prueban con `node:test`.
+- HTML, CSS y módulos JavaScript nativos mantienen pequeño el despliegue en GitHub Pages.
+- Las reglas de programación, canales y persistencia se mantienen separadas de los componentes del navegador para poder probarlas con `node:test`.
+- El reloj local determina el punto de entrada a cada emisión. Los favoritos se reproducen a la carta.
+- Las especificaciones y el sistema visual son la fuente funcional y visual; esta arquitectura describe la implementación actual, no una estructura planeada que ya cambió.
+
+## Límites conocidos
+
+- La emisión depende del reloj del dispositivo y de la disponibilidad de YouTube.
+- El estado local no se comparte entre navegadores.
+- Melany aprobó las 337 entradas actuales del catálogo el 2026-12-03. YouTube todavía puede retirar o restringir videos en el futuro.
+
+## Trazabilidad
+
+El inventario de tareas y sus estados está en [`../task.md`](../task.md). El plan de implementación está en [`../implementation_plan.md`](../implementation_plan.md). Los requisitos vigentes y los cambios de alcance están en [`SPECIFICATIONS.md`](SPECIFICATIONS.md).
