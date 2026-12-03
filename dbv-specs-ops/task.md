@@ -2,9 +2,9 @@
 
 ## Contexto del Proyecto (Context Snapshot)
 * **Objetivo**: Una tele retro interactiva en el navegador donde se hace zapping entre videoclips pre-2010 y canales de fandoms (Marvel, Stranger Things, Los Juegos del Hambre, Invincible, Harry Potter), con buscador y programación propia.
-* **Estado actual**: /plan listo (2026-12-03), pendiente de aprobación de Melany antes de /build.
+* **Estado actual**: /build terminado (T1 a T10). Verificado en Chrome: encendido, zapping, teclado numérico, búsqueda, favoritos y aviso de video no disponible. Pendiente: /test final, /code-simplify, /ship y entrega.
 * **Última decisión técnica**: JavaScript ESM sin dependencias; lógica pura en `src/domain/` probada con node:test; servidor estático local porque YouTube rechaza `file://`.
-* **Próximo paso**: Si Melany aprueba el plan, empezar /build por T1.
+* **Próximo paso**: Melany revisa el catálogo (T9); luego /test, /code-simplify y /ship.
 
 ## Checklist de Tareas
 
@@ -17,10 +17,10 @@
 - [x] **T4** — Canales y zapping (REQ-02, REQ-03, REQ-06)
 - [x] **T5** — Búsqueda (REQ-10)
 - [x] **T6** — Favoritos y Mi parrilla (REQ-11)
-- [ ] **T7** — Tele, OSD, estática y control remoto (REQ-01, REQ-04, REQ-05, REQ-07, RNF-02, RNF-03)
-- [ ] **T8** — Reproductor YouTube y errores (REQ-01, REQ-06, REQ-13)
+- [x] **T7** — Tele, OSD, estática y control remoto (REQ-01, REQ-04, REQ-05, REQ-07, RNF-02, RNF-03)
+- [x] **T8** — Reproductor YouTube y errores (REQ-01, REQ-06, REQ-13)
 - [~] **T9** — Catálogo generado con 28 videos verificados con oEmbed; falta la revisión de Melany (RNF-06)
-- [ ] **T10** — Paneles de buscador, favoritos y parrilla (REQ-10, REQ-11)
+- [x] **T10** — Paneles de buscador, favoritos y parrilla (REQ-10, REQ-11)
 - [ ] **T11** — /test, /code-simplify, /ship, video y entrega en OneDrive
 
 ## Deuda Técnica

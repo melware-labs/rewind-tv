@@ -1,0 +1,91 @@
+// =============================================================================
+// RetroZap — Tele retro interactiva de videoclips y fandoms
+// Copyright (c) 2026 Melany Martínez Pineda
+// Licensed under the MIT License. See LICENSE for details.
+// Built with dbv-specs-ops · https://github.com/davidbuenov/dbv-specs-ops
+// =============================================================================
+
+/**
+ * Pantalla de la tele: OSD, estática entre canales, avisos y estado apagado.
+ * @spec REQ-04, REQ-07, REQ-13
+ * @param {Record<string, HTMLElement>} refs
+ */
+export function crearTele(refs) {
+  const { osd, estatica, apagada, aviso, avisoTexto, avisoEnlace, sinPrograma, luz } = refs;
+  const SEGUNDOS_OSD = 3000;
+  let temporizadorOsd = null;
+
+  const reducirMovimiento = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function mostrarOsd(lineas) {
+    osd.textContent = lineas.join('\n');
+    osd.hidden = false;
+    clearTimeout(temporizadorOsd);
+    temporizadorOsd = setTimeout(() => { osd.hidden = true; }, SEGUNDOS_OSD);
+  }
+
+  function ocultarOsd() {
+    clearTimeout(temporizadorOsd);
+    osd.hidden = true;
+  }
+
+  /** Estática de 0,5 s; con "reducir movimiento" el cambio es inmediato (REQ-07). */
+  function pasarEstatica(ms = 500) {
+    if (reducirMovimiento()) return Promise.resolve();
+    return new Promise((resolver) => {
+      const ancho = 160;
+      const alto = 90;
+      estatica.width = ancho;
+      estatica.height = alto;
+      const ctx = estatica.getContext('2d');
+      const imagen = ctx.createImageData(ancho, alto);
+      const fin = performance.now() + ms;
+      estatica.hidden = false;
+      const cuadro = (ahora) => {
+        if (ahora >= fin) {
+          estatica.hidden = true;
+          resolver();
+        } else {
+          for (let i = 0; i < imagen.data.length; i += 4) {
+            const v = Math.floor(Math.random() * 255);
+            imagen.data[i] = v;
+            imagen.data[i + 1] = v;
+            imagen.data[i + 2] = v;
+            imagen.data[i + 3] = 255;
+          }
+          ctx.putImageData(imagen, 0, 0);
+          requestAnimationFrame(cuadro);
+        }
+      };
+      requestAnimationFrame(cuadro);
+    });
+  }
+
+  function encender(encendida) {
+    apagada.hidden = encendida;
+    luz.classList.toggle('on', encendida);
+    if (!encendida) {
+      ocultarOsd();
+      aviso.hidden = true;
+      sinPrograma.hidden = true;
+    }
+  }
+
+  function mostrarAviso(mensaje, url) {
+    avisoTexto.textContent = mensaje;
+    avisoEnlace.hidden = url === null;
+    if (url !== null) avisoEnlace.setAttribute('href', url);
+    aviso.hidden = false;
+  }
+
+  function ocultarAviso() {
+    aviso.hidden = true;
+  }
+
+  function mostrarSinPrograma(texto) {
+    sinPrograma.textContent = texto ?? '';
+    sinPrograma.hidden = texto === null;
+  }
+
+  return { mostrarOsd, ocultarOsd, pasarEstatica, encender, mostrarAviso, ocultarAviso, mostrarSinPrograma };
+}

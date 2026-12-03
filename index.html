@@ -9,10 +9,84 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Una tele retro: haz zapping entre videoclips de antes de 2010 y tus fandoms favoritos.">
   <title>RetroZap</title>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <p>RetroZap en construcción.</p>
+  <main class="sala">
+    <h1 class="logo">Retro<span>Zap</span></h1>
+
+    <div class="aparato">
+      <section class="tele" aria-label="Televisor">
+        <div class="pantalla" id="pantalla">
+          <div class="reproductor-host"><div id="reproductor"></div></div>
+          <canvas class="estatica" id="estatica" hidden aria-hidden="true"></canvas>
+          <div class="apagada" id="apagada">
+            <p>Pulsa el botón de encendido</p>
+          </div>
+          <div class="sin-programa" id="sin-programa" hidden></div>
+          <div class="aviso" id="aviso" hidden role="alert">
+            <p id="aviso-texto"></p>
+            <a id="aviso-enlace" href="#" target="_blank" rel="noopener noreferrer">Abrir en YouTube</a>
+          </div>
+          <p class="osd" id="osd" hidden role="status" aria-live="polite"></p>
+          <div class="crt" aria-hidden="true"></div>
+        </div>
+        <div class="luz-encendido" id="luz" aria-hidden="true"></div>
+      </section>
+
+      <section class="mando" id="mando" aria-label="Control remoto">
+        <button type="button" class="btn btn-power" data-accion="energia" aria-label="Encender o apagar">&#9211;</button>
+        <div class="grupo">
+          <button type="button" class="btn" data-accion="canal-mas" aria-label="Canal siguiente">CH &#9650;</button>
+          <button type="button" class="btn" data-accion="canal-menos" aria-label="Canal anterior">CH &#9660;</button>
+        </div>
+        <div class="grupo">
+          <button type="button" class="btn" data-accion="vol-mas" aria-label="Subir volumen">VOL +</button>
+          <button type="button" class="btn" data-accion="vol-menos" aria-label="Bajar volumen">VOL &minus;</button>
+          <button type="button" class="btn" data-accion="silencio" aria-label="Silenciar" aria-pressed="false">MUTE</button>
+        </div>
+        <div class="teclado" role="group" aria-label="Teclado numérico">
+          <button type="button" class="btn" data-accion="digito" data-valor="1">1</button>
+          <button type="button" class="btn" data-accion="digito" data-valor="2">2</button>
+          <button type="button" class="btn" data-accion="digito" data-valor="3">3</button>
+          <button type="button" class="btn" data-accion="digito" data-valor="4">4</button>
+          <button type="button" class="btn" data-accion="digito" data-valor="5">5</button>
+          <button type="button" class="btn" data-accion="digito" data-valor="6">6</button>
+          <button type="button" class="btn" data-accion="digito" data-valor="7">7</button>
+          <button type="button" class="btn" data-accion="digito" data-valor="8">8</button>
+          <button type="button" class="btn" data-accion="digito" data-valor="9">9</button>
+          <button type="button" class="btn" data-accion="digito" data-valor="0">0</button>
+        </div>
+        <button type="button" class="btn btn-fav" id="btn-fav" data-accion="favorito" aria-pressed="false" aria-label="Marcar como favorito">&#9733; FAV</button>
+        <p class="ayuda">Teclado: flechas arriba y abajo cambian de canal, izquierda y derecha el volumen, M silencio, F favorito, P encender.</p>
+      </section>
+    </div>
+
+    <div class="paneles">
+      <section class="panel" aria-labelledby="t-buscar">
+        <h2 id="t-buscar">Buscar</h2>
+        <form id="form-busqueda" role="search">
+          <label for="entrada-busqueda">Artista, canción, serie o año</label>
+          <input id="entrada-busqueda" type="search" autocomplete="off" placeholder="Por ejemplo: Linkin Park o 2003">
+        </form>
+        <p class="vacio" id="busqueda-vacia" hidden>No encontré nada con esa búsqueda.</p>
+        <ul class="lista" id="resultados"></ul>
+      </section>
+
+      <section class="panel" aria-labelledby="t-parrilla">
+        <h2 id="t-parrilla">Mi parrilla (canal 8)</h2>
+        <p class="vacio" id="parrilla-vacia">Todavía no tienes favoritos. Marca videos con la estrella y aparecerán aquí.</p>
+        <ol class="lista" id="parrilla"></ol>
+      </section>
+    </div>
+
+    <footer class="pie">
+      <p>Los videos se reproducen desde YouTube; no se copian ni se descargan.</p>
+    </footer>
+  </main>
+
+  <script type="module" src="src/main.js"></script>
 </body>
 </html>
