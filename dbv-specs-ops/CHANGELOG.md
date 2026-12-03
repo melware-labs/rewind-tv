@@ -9,6 +9,11 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
 ## [Sin publicar]
 
+### Cambiado
+- Catálogo solo con contenido completo: se quitaron todas las escenas. 11 canales con nombre propio y 40 videoclips oficiales de la época MTV repartidos por género (REQ-17).
+- El reproductor se recorta para que no se vea el título de YouTube, y la estática tapa el botón de pausa que YouTube muestra al empezar cada video.
+- Canales de dos cifras: un 1 espera un momento por si sigue otro dígito.
+
 ### Agregado
 - Tele en directo según el reloj, con botón EN VIVO (tecla L) y modo a la carta (REQ-14).
 - Rótulo AHORA SUENA / A CONTINUACIÓN de 8 s, tecla I (REQ-15).

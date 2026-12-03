@@ -69,7 +69,7 @@ test('REQ-16: la nota se ve en el rótulo y la búsqueda por la serie encuentra 
 
 test('REQ-14, REQ-15: etiquetas de tipo y de modo', () => {
   assert.equal(etiquetaTipo('videoclip'), 'VIDEOCLIP');
-  assert.equal(etiquetaTipo('clip'), 'ESCENA');
+  assert.equal(etiquetaTipo('pelicula'), 'PELÍCULA');
   assert.equal(etiquetaTipo('raro'), '');
   assert.equal(textoModo(true), 'EN DIRECTO');
   assert.equal(textoModo(false), 'A LA CARTA');

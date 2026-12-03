@@ -7,7 +7,7 @@
 
 import { CATALOGO } from './data/catalog.js';
 import { validarCatalogo } from './domain/catalog.js';
-import { canalAnterior, canalDesdeTexto, canalSiguiente, indiceSiguiente, videosDelCanal } from './domain/channels.js';
+import { canalAnterior, canalDesdeTexto, canalSiguiente, indiceSiguiente, puedeSeguirDigito, videosDelCanal } from './domain/channels.js';
 import { clasificarErrorReproductor, SEGUNDOS_AVISO, urlDeYouTube } from './domain/playback.js';
 import { posicionEnDirecto, siguienteEnDirecto } from './domain/directo.js';
 import { estadoInicial } from './domain/estado.js';
@@ -90,13 +90,14 @@ function iniciar() {
     tele.ocultarAviso();
     const video = lista()[estado.indice];
     const cabecera = cabeceraCanal(estado.canal, nombreCanal(estado.canal));
-    if (conEstatica) tele.pasarEstatica();
     if (video) {
+      tele.velar();
       tele.mostrarSinPrograma(null);
       if (reproductor) reproductor.cargar(video.id, segundos);
       tele.mostrarOsd([cabecera, lineaVideo(video), textoModo(estado.directo)]);
       mostrarRotuloActual();
     } else {
+      tele.revelar();
       tele.mostrarSinPrograma('SIN PROGRAMACIÓN');
       tele.ocultarRotulo();
       if (reproductor) reproductor.detener();
@@ -173,7 +174,7 @@ function iniciar() {
             volumen: estado.volumen,
             onFin: alFinDeVideo,
             onError: alErrorDeVideo,
-            onReproduciendo: () => { fallos = 0; tele.ocultarAviso(); },
+            onReproduciendo: () => { fallos = 0; tele.ocultarAviso(); tele.revelarTras(); },
           });
         } catch (e) {
           if (!(e instanceof Error)) throw e;
@@ -204,17 +205,22 @@ function iniciar() {
     reproducirActual(true);
   }
 
-  /** @spec REQ-03 */
+  /** Con más de 9 canales, un dígito puede ser el inicio de otro (1 y luego 0 es el 10). @spec REQ-03 */
   function teclearDigito(digito) {
     if (!estado.encendida) return;
     clearTimeout(temporizadorDigitos);
-    digitos = (digitos + digito).slice(-2);
+    let intento = (digitos + digito).slice(-2);
+    if (canalDesdeTexto(intento, total) === null) intento = digito;
+    digitos = intento;
     const numero = canalDesdeTexto(digitos, total);
-    if (numero !== null) {
-      irACanal(numero);
+    if (numero === null) {
+      temporizadorDigitos = setTimeout(() => { digitos = ''; }, 1500);
+    } else if (puedeSeguirDigito(digitos, total)) {
+      temporizadorDigitos = setTimeout(() => { digitos = ''; irACanal(numero); }, 900);
+    } else {
       digitos = '';
+      irACanal(numero);
     }
-    temporizadorDigitos = setTimeout(() => { digitos = ''; }, 1500);
   }
 
   /** @spec REQ-05 */

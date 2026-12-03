@@ -77,3 +77,11 @@ test('REQ-13: el enlace a YouTube solo se arma con IDs válidos', () => {
   assert.equal(urlDeYouTube('x"><script>'), null);
   assert.equal(urlDeYouTube(undefined), null);
 });
+
+test('REQ-03: con 11 canales, un 1 puede ser el comienzo del 10 o el 11', async () => {
+  const { puedeSeguirDigito } = await import('../src/domain/channels.js');
+  assert.equal(puedeSeguirDigito('1', 11), true);
+  assert.equal(puedeSeguirDigito('2', 11), false);
+  assert.equal(puedeSeguirDigito('1', 9), false);
+  assert.equal(puedeSeguirDigito('10', 11), false);
+});

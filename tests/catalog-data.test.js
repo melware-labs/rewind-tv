@@ -16,10 +16,10 @@ test('REQ-08, REQ-09: el catálogo real es válido y no descarta ninguna entrada
   assert.deepEqual(r.value.descartados, []);
 });
 
-test('REQ-02: hay 9 canales y el 9 es la parrilla', () => {
+test('REQ-02: hay 11 canales y el 11 es la parrilla', () => {
   const r = validarCatalogo(CATALOGO);
-  assert.equal(r.value.canales.length, 9);
-  assert.equal(r.value.canales[8].tipo, 'parrilla');
+  assert.equal(r.value.canales.length, 11);
+  assert.equal(r.value.canales[10].tipo, 'parrilla');
 });
 
 test('REQ-02: cada canal con programación fija tiene al menos un video', () => {
@@ -32,7 +32,7 @@ test('REQ-02: cada canal con programación fija tiene al menos un video', () => 
 
 test('REQ-08: los videoclips son de antes de 2010', () => {
   const r = validarCatalogo(CATALOGO);
-  for (const v of r.value.videos.filter((x) => x.channel <= 2)) assert.ok(v.year < 2010, v.title);
+  for (const v of r.value.videos.filter((x) => x.channel <= 6)) assert.ok(v.year < 2010, v.title);
 });
 
 test('REQ-14: todos los videos tienen duración, necesaria para la emisión en directo', () => {
@@ -40,30 +40,29 @@ test('REQ-14: todos los videos tienen duración, necesaria para la emisión en d
   for (const v of r.value.videos) assert.ok(Number.isInteger(v.duration) && v.duration >= 10, v.title);
 });
 
-test('REQ-16: los canales de fandom tienen canciones con nota y tráilers como anuncios', () => {
+test('REQ-16: los canales de fandom con canciones llevan nota y tienen tráilers como anuncios', () => {
   const r = validarCatalogo(CATALOGO);
-  for (const n of [4, 5, 7]) {
-    const del = r.value.videos.filter((v) => v.channel === n);
-    assert.ok(del.some((v) => v.kind === 'anuncio'), `canal ${n} sin anuncios`);
-    assert.ok(del.some((v) => v.kind === 'cancion'), `canal ${n} sin canciones`);
-  }
-  for (const v of r.value.videos.filter((x) => x.kind === 'cancion')) assert.ok(v.nota, `falta la nota de ${v.title}`);
+  for (const n of [7, 8]) assert.ok(r.value.videos.some((v) => v.channel === n && v.kind === 'anuncio'), `canal ${n} sin anuncios`);
+  const canciones = r.value.videos.filter((x) => x.kind === 'cancion');
+  assert.ok(canciones.length >= 6);
+  for (const v of canciones) assert.ok(v.nota, `falta la nota de ${v.title}`);
 });
 
-test('REQ-17: el canal 8 de series tiene Daria, Friends, La niñera, Malcolm y Celebrity Deathmatch', () => {
+test('REQ-18: los tráilers solo van como anuncios en los canales 7 y 8', () => {
   const r = validarCatalogo(CATALOGO);
-  const series = new Set(r.value.videos.filter((v) => v.channel === 8).map((v) => v.artist));
-  for (const s of ['Daria', 'Friends', 'La niñera', 'Malcolm el de en medio', 'Celebrity Deathmatch']) assert.ok(series.has(s), s);
+  for (const v of r.value.videos.filter((x) => x.kind === 'anuncio')) assert.ok(v.channel === 7 || v.channel === 8, v.title);
 });
 
-test('REQ-18: ningún tráiler está en el canal de series ni en los canales de música', () => {
+test('REQ-17: solo hay contenido completo, sin escenas ni recortes', () => {
   const r = validarCatalogo(CATALOGO);
-  for (const v of r.value.videos.filter((x) => x.kind === 'anuncio')) assert.ok(v.channel >= 3 && v.channel <= 7, v.title);
+  assert.equal(r.value.videos.filter((v) => v.kind === 'clip').length, 0);
+  for (const v of r.value.videos.filter((x) => x.kind === 'episodio')) assert.ok(v.duration >= 17 * 60, v.title);
+  for (const v of r.value.videos.filter((x) => x.kind === 'pelicula')) assert.ok(v.duration >= 60 * 60, v.title);
 });
 
-test('REQ-17: el canal de series tiene episodios completos de 17 minutos o más', () => {
+test('REQ-02: los canales tienen nombres únicos y los de música solo llevan videoclips', () => {
   const r = validarCatalogo(CATALOGO);
-  const episodios = r.value.videos.filter((v) => v.channel === 8 && v.kind === 'episodio');
-  assert.ok(episodios.length >= 10);
-  for (const v of episodios.filter((x) => !x.title.startsWith('Daria'))) assert.ok(v.duration >= 17 * 60, v.title);
+  const nombres = r.value.canales.map((c) => c.nombre);
+  assert.equal(new Set(nombres).size, nombres.length);
+  for (const v of r.value.videos.filter((x) => x.channel <= 6)) assert.equal(v.kind, 'videoclip', v.title);
 });

@@ -92,6 +92,9 @@ body {
 .reproductor-host, .reproductor-host iframe, .reproductor-host > div { width: 100%; height: 100%; border: 0; }
 /* La tele en directo no se pausa ni se adelanta: el video no recibe clics (REQ-14). */
 .reproductor-host { pointer-events: none; filter: saturate(1.2) contrast(1.06) sepia(0.12); }
+/* El reproductor es 160 px más alto que la pantalla y está subido 80 px: el video (16:9) queda
+   centrado y la franja donde YouTube muestra el título cae fuera del área visible. */
+.pantalla > .reproductor-host { position: absolute; left: 0; right: 0; top: -80px; height: calc(100% + 160px); }
 /* Brillo del cristal y tinte arriba: el título de YouTube queda dentro del look de la emisión. */
 .banda-titulo {
   position: absolute; z-index: 4; inset: 0 0 auto 0; height: 20%; pointer-events: none;

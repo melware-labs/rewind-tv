@@ -45,6 +45,17 @@ export function canalDesdeTexto(texto, total) {
 }
 
 /**
+ * Dice si un solo dígito puede ser el comienzo de un canal de dos cifras (por ejemplo 1 para 10 u 11).
+ * @spec REQ-03
+ * @param {string} texto
+ * @param {number} total
+ * @returns {boolean}
+ */
+export function puedeSeguirDigito(texto, total) {
+  return /^[1-9]$/.test(texto) && Number(texto) * 10 <= total;
+}
+
+/**
  * Índice del siguiente video de un canal; al terminar el último vuelve al primero.
  * @spec REQ-06
  * @param {number} indice
