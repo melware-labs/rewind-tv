@@ -4,9 +4,9 @@
 
 - **Objetivo:** una televisión web retro con canales de música y entretenimiento, reproducción en directo según el reloj, selección a la carta y favoritos locales.
 - **Estado del producto:** implementado y publicado en GitHub Pages.
-- **Estado del ciclo SDD:** Spec, Plan, Build y Test están documentados. Melany aprobó las 337 entradas del catálogo. `/code-simplify` ya ejecutó el linter: 0 errores y avisos de trazabilidad heredada. La documentación de `/ship` está preparada, pero el video de entrega y la decisión de versionado siguen pendientes.
-- **Estado de este checkout:** documentación y aprobación del catálogo registradas en `b36dbdd` y sincronizadas con `origin/main`.
-- **Fecha de revisión:** 2026-12-03.
+- **Estado del ciclo SDD:** Spec, Plan, Build y Test completos: los 27 requisitos vigentes están marcados como cumplidos y cada uno tiene su prueba con etiqueta `@spec` (87 pruebas en verde). `/code-simplify`: `dbv-lint.py` sin errores; el único aviso es REQ-10, retirado. `/ship`: README reescrito y video de demostración grabado (escritorio y teléfono), pendientes de la revisión de Melany antes de subirlos.
+- **Estado de este checkout:** rediseño en pixel art de la sala y las secciones en la rama `rediseno-collage`, sin subir todavía.
+- **Fecha de revisión:** 2026-12-04.
 
 ## Progreso
 
@@ -26,7 +26,7 @@
 - [x] T19 — README con presentación del producto, mapa de funciones, ejecución y enlaces al SDD.
 - [x] T20 — arquitectura, plan y memoria contrastados con el código.
 - [x] T21 — revisión de Bugs, Seguridad y Cumplimiento sin hallazgos críticos reportados; linter ejecutado, con 0 errores y avisos de trazabilidad documentados.
-- [ ] T22 — preparar el video demostrativo y el archivo de texto con nombre, apellidos y enlace a GitHub para la carpeta de la asignatura.
+- [ ] T22 — (video grabado: `video-demo-rewind-tv.mp4`; falta subirlo con el texto tras la revisión de Melany) preparar el video demostrativo y el archivo de texto con nombre, apellidos y enlace a GitHub para la carpeta de la asignatura.
 - [ ] T23 — elegir el tipo de versión antes de crear tag o release.
 
 ## Pendientes para cerrar la entrega

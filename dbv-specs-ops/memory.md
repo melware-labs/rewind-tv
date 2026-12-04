@@ -26,7 +26,9 @@
 ## ⚠️ Lecciones Aprendidas / Errores Evitados
 *Notas sobre bugs específicos, configuraciones que fallaron o refactors intentados para no repetirlos.*
 
-- [Aún no hay lecciones registradas]
+- **2026-12-03 - Tele de los 60:** Melany eligió una tele portátil de los 60 sobre mueble con visor LED, sin control remoto en pantalla y sin números. Todos los mandos de la foto funcionan: CANAL y SINTONÍA (perillas grandes), MUTE, LIVE, INFO, FAV y PLAY (las cinco perillas pequeñas, con su nombre reimpreso), VOLUME y POWER; la guía es el botón rojo del mueble. Los ajustes de imagen (COLOR, TINT...) se descartaron por inútiles.
+- **2026-12-03 - Escritorio en pixel art:** Melany rechazó las tarjetas de la portada y el lema "Revive • Disfruta • Repite". En su lugar va un escritorio de noche en pixel art con movimiento (vapor, polvo en la luz, parpadeo de lámpara, parallax) y pósters oficiales pasados a pixel art en un canvas (src/ui/escritorio.js).
+- **2026-12-03 - Lámpara de lava:** el código fuente del widget importa `twgl.js` por nombre y rompe la página sin build; se usa su versión empaquetada (`dist/lava-lamp-widget.esm.js`).
 
 ## 🚫 Rejection Memory (Caminos Descartados)
 *Enfoques probados o evaluados y descartados (una arquitectura que no superó el Architect Review, un arreglo o un refactor que hubo que revertir). La IA la lee antes de proponer un enfoque en `/plan`, `/test`, `/code-simplify` y `/maintain` para no repetirlos. Es evidencia, no una orden: si el contexto cambia, se reabre explicándolo. El número es el máximo + 1 y nunca se reutiliza; una entrada que deja de aplicar se tacha y se anota por qué. Formato: `- **REJECTED-NN** (AAAA-MM-DD) · Ámbito: <dónde aplica> — Intento: <qué se probó> → Motivo: <evidencia del fallo> → En su lugar: <alternativa>`.*

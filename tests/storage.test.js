@@ -16,11 +16,13 @@ const falso = (contenido = {}) => ({
   setItem: (k, v) => { contenido[k] = v; },
 });
 
+// @spec REQ-12
 test('REQ-12: sin datos guardados se usan los valores por defecto', () => {
   const r = cargarPreferencias(falso());
   assert.deepEqual(r, { ok: true, value: preferenciasPorDefecto() });
 });
 
+// @spec REQ-12
 test('REQ-12: guarda y recupera canal, volumen y favoritos', () => {
   const almacen = falso();
   const prefs = { canal: 4, volumen: 80, favoritos: ['dQw4w9WgXcQ', 'kJQP7kiw5Fk'] };
@@ -28,17 +30,20 @@ test('REQ-12: guarda y recupera canal, volumen y favoritos', () => {
   assert.deepEqual(cargarPreferencias(almacen), { ok: true, value: prefs });
 });
 
+// @spec REQ-12
 test('REQ-12: JSON corrupto devuelve error, no lanza', () => {
   const r = cargarPreferencias(falso({ [CLAVE]: '{no es json' }));
   assert.equal(r.ok, false);
 });
 
+// @spec REQ-12
 test('REQ-12: un valor que no es objeto se rechaza', () => {
   assert.equal(cargarPreferencias(falso({ [CLAVE]: '[1,2]' })).ok, false);
   assert.equal(cargarPreferencias(falso({ [CLAVE]: 'null' })).ok, false);
   assert.equal(sanitizarPreferencias(42).ok, false);
 });
 
+// @spec REQ-12
 test('REQ-12: campos inválidos se sustituyen y se filtran favoritos mal formados', () => {
   const r = sanitizarPreferencias({
     canal: 'x', volumen: 900, favoritos: ['dQw4w9WgXcQ', 'corto', 5, 'dQw4w9WgXcQ', '<script>aaa'],
@@ -47,6 +52,7 @@ test('REQ-12: campos inválidos se sustituyen y se filtran favoritos mal formado
   assert.deepEqual(r.value, { canal: 1, volumen: 100, favoritos: ['dQw4w9WgXcQ'] });
 });
 
+// @spec REQ-12
 test('REQ-12: almacenamiento bloqueado no rompe la lectura ni el guardado', () => {
   const bloqueado = {
     getItem: () => { throw new DOMException('bloqueado', 'SecurityError'); },
@@ -58,6 +64,7 @@ test('REQ-12: almacenamiento bloqueado no rompe la lectura ni el guardado', () =
   assert.equal(guardarPreferencias(undefined, preferenciasPorDefecto()).ok, false);
 });
 
+// @spec REQ-12
 test('REQ-12: un error inesperado no se silencia', () => {
   const roto = { getItem: () => { throw new TypeError('bug'); } };
   assert.throws(() => cargarPreferencias(roto), TypeError);

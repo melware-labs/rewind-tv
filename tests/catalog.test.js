@@ -17,6 +17,7 @@ const canales = [
 ];
 const video = (extra = {}) => ({ id: 'abcdefghijk', title: 'Canción', artist: 'Artista', year: 1999, channel: 1, kind: 'videoclip', duration: 200, ...extra });
 
+// @spec REQ-09
 test('REQ-09: un catálogo válido pasa entero', () => {
   const r = validarCatalogo({ channels: canales, videos: [video(), video({ id: 'bcdefghijkl', year: 2003, channel: 2 })] });
   assert.equal(r.ok, true);
@@ -24,6 +25,7 @@ test('REQ-09: un catálogo válido pasa entero', () => {
   assert.equal(r.value.descartados.length, 0);
 });
 
+// @spec REQ-09
 test('REQ-09: se descartan ID mal formado, canal inexistente y año fuera de rango', () => {
   const r = validarCatalogo({
     channels: canales,
@@ -39,6 +41,7 @@ test('REQ-09: se descartan ID mal formado, canal inexistente y año fuera de ran
   assert.deepEqual(r.value.descartados.map((d) => d.indice), [0, 1, 2]);
 });
 
+// @spec REQ-09
 test('REQ-09: campos vacíos, años absurdos y entradas no objeto se descartan', () => {
   const r = validarCatalogo({
     channels: canales,
@@ -48,17 +51,20 @@ test('REQ-09: campos vacíos, años absurdos y entradas no objeto se descartan',
   assert.equal(r.value.descartados.length, 5);
 });
 
+// @spec REQ-09
 test('REQ-09: no se aceptan IDs repetidos ni videos fijos en el canal de la parrilla', () => {
   const r = validarCatalogo({ channels: canales, videos: [video(), video(), video({ id: 'bcdefghijkl', channel: 8 })] });
   assert.equal(r.value.videos.length, 1);
   assert.equal(r.value.descartados.length, 2);
 });
 
+// @spec REQ-08
 test('REQ-08: los textos se limpian de espacios', () => {
   const r = validarCatalogo({ channels: canales, videos: [video({ title: '  Hola  ' })] });
   assert.equal(r.value.videos[0].title, 'Hola');
 });
 
+// @spec REQ-09
 test('REQ-09: formato roto devuelve error en vez de lanzar', () => {
   assert.equal(validarCatalogo(null).ok, false);
   assert.equal(validarCatalogo({}).ok, false);
@@ -66,6 +72,7 @@ test('REQ-09: formato roto devuelve error en vez de lanzar', () => {
   assert.equal(validarCatalogo({ channels: [{ numero: 1, nombre: '', tipo: 'musica' }], videos: [] }).ok, false);
 });
 
+// @spec REQ-02
 test('REQ-02: números de canal repetidos o con rango invertido se descartan', () => {
   const r = validarCatalogo({
     channels: [canales[0], { numero: 1, nombre: 'Otro', tipo: 'musica' }, { numero: 5, nombre: 'X', tipo: 'musica', desde: 2009, hasta: 2000 }],
@@ -74,6 +81,7 @@ test('REQ-02: números de canal repetidos o con rango invertido se descartan', (
   assert.equal(r.value.canales.length, 1);
 });
 
+// @spec REQ-08, REQ-16
 test('REQ-08, REQ-16: tipo, duración y nota se validan', () => {
   const r = validarCatalogo({
     channels: canales,
@@ -91,6 +99,7 @@ test('REQ-08, REQ-16: tipo, duración y nota se validan', () => {
   assert.equal(r.value.descartados.length, 5);
 });
 
+// @spec REQ-21
 test('REQ-21: el álbum y la portada se conservan y solo se aceptan portadas de Apple Music', async () => {
   const { validarCatalogo } = await import('../src/domain/catalog.js');
   const canales = [{ numero: 1, nombre: 'Uno', tipo: 'musica' }];

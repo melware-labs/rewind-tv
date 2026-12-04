@@ -12,6 +12,7 @@ import {
 } from '../src/domain/channels.js';
 import { clasificarErrorReproductor, urlDeYouTube } from '../src/domain/playback.js';
 
+// @spec REQ-03
 test('REQ-03: del último canal se vuelve al primero y viceversa', () => {
   assert.equal(canalSiguiente(8, 8), 1);
   assert.equal(canalSiguiente(3, 8), 4);
@@ -19,6 +20,7 @@ test('REQ-03: del último canal se vuelve al primero y viceversa', () => {
   assert.equal(canalAnterior(5, 8), 4);
 });
 
+// @spec REQ-03
 test('REQ-03: valores fuera de rango no rompen el zapping', () => {
   assert.equal(canalSiguiente(99, 8), 1);
   assert.equal(canalSiguiente(NaN, 8), 1);
@@ -26,6 +28,7 @@ test('REQ-03: valores fuera de rango no rompen el zapping', () => {
   assert.equal(canalSiguiente(1, 0), 1);
 });
 
+// @spec REQ-03
 test('REQ-03: el número tecleado se acepta solo si el canal existe', () => {
   assert.equal(canalDesdeTexto('3', 8), 3);
   assert.equal(canalDesdeTexto('08', 8), 8);
@@ -37,6 +40,7 @@ test('REQ-03: el número tecleado se acepta solo si el canal existe', () => {
   assert.equal(canalDesdeTexto(undefined, 8), null);
 });
 
+// @spec REQ-06
 test('REQ-06: al terminar el último video se vuelve al primero', () => {
   assert.equal(indiceSiguiente(0, 3), 1);
   assert.equal(indiceSiguiente(2, 3), 0);
@@ -54,17 +58,20 @@ const videos = [
   { id: 'bbbbbbbbbbb', title: 'B', artist: 'Y', year: 1996, channel: 1 },
 ];
 
+// @spec REQ-02
 test('REQ-02: un canal emite sus videos y uno inexistente, ninguno', () => {
   assert.equal(videosDelCanal(canales, videos, 1, []).length, 2);
   assert.deepEqual(videosDelCanal(canales, videos, 5, []), []);
 });
 
+// @spec REQ-11
 test('REQ-11: la parrilla emite los favoritos en su orden e ignora IDs desconocidos', () => {
   const lista = videosDelCanal(canales, videos, 8, ['bbbbbbbbbbb', 'zzzzzzzzzzz', 'aaaaaaaaaaa']);
   assert.deepEqual(lista.map((v) => v.id), ['bbbbbbbbbbb', 'aaaaaaaaaaa']);
   assert.deepEqual(videosDelCanal(canales, videos, 8, []), []);
 });
 
+// @spec REQ-13
 test('REQ-13: los errores de YouTube se traducen a avisos', () => {
   assert.equal(clasificarErrorReproductor(101).tipo, 'no-incrustable');
   assert.equal(clasificarErrorReproductor(150).tipo, 'no-incrustable');
@@ -72,12 +79,14 @@ test('REQ-13: los errores de YouTube se traducen a avisos', () => {
   assert.equal(clasificarErrorReproductor(999).tipo, 'desconocido');
 });
 
+// @spec REQ-13
 test('REQ-13: el enlace a YouTube solo se arma con IDs válidos', () => {
   assert.equal(urlDeYouTube('aaaaaaaaaaa'), 'https://www.youtube.com/watch?v=aaaaaaaaaaa');
   assert.equal(urlDeYouTube('x"><script>'), null);
   assert.equal(urlDeYouTube(undefined), null);
 });
 
+// @spec REQ-03
 test('REQ-03: con 11 canales, un 1 puede ser el comienzo del 10 o el 11', async () => {
   const { puedeSeguirDigito } = await import('../src/domain/channels.js');
   assert.equal(puedeSeguirDigito('1', 11), true);
