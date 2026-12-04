@@ -18,76 +18,96 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-<!-- Identidad: el logotipo es un símbolo SVG que se reutiliza (cabecera, mosca de la pantalla, cortinilla y pie)
-     y cambia de colores con variables CSS sin perder la forma. -->
-<svg class="simbolos" aria-hidden="true" focusable="false">
-  <symbol id="logo-rewind" viewBox="0 0 470 150">
-    <path class="logo-placa" d="M14 34 344 12 336 112 6 126Z"/>
-    <path class="logo-placa-sombra" d="M6 126 336 112 340 120 12 134Z"/>
-    <g class="logo-flechas"><path d="M74 44 40 70 74 96Z"/><path d="M108 44 74 70 108 96Z"/></g>
-    <g transform="skewX(-9)">
-      <text class="logo-sombra" x="138" y="108">REWIND</text>
-      <text class="logo-texto" x="132" y="102">REWIND</text>
-    </g>
-    <g transform="rotate(-7 410 62)">
-      <rect class="logo-tv-fondo" x="362" y="16" width="96" height="92" rx="10"/>
-      <text class="logo-tv" x="410" y="92">TV</text>
-    </g>
-    <path class="logo-trazo" d="M134 128c62-9 132-11 196-7 21 1 39 4 54 8"/>
-    <text class="logo-lema" x="140" y="148">TELE RETRO · 24/7</text>
-  </symbol>
-</svg>
-
-<header class="cabecera" id="cabecera">
-  <div class="cabecera-interior">
-    <h1 class="marca">
-      <a class="logo" href="#inicio">
-        <svg class="logotipo" viewBox="0 0 470 150" aria-hidden="true"><use href="#logo-rewind"/></svg>
-        <span class="solo-lector">Rewind TV, tele retro 24/7</span>
-      </a>
-    </h1>
-
-    <nav class="menu" aria-label="Secciones">
-      <a class="menu-item" href="#inicio" data-seccion="inicio"><span class="menu-num" aria-hidden="true">01</span>Inicio</a>
-      <a class="menu-item" href="#discoteca" data-seccion="discoteca"><span class="menu-num" aria-hidden="true">02</span>Discoteca</a>
-      <a class="menu-item" href="#videoteca" data-seccion="videoteca"><span class="menu-num" aria-hidden="true">03</span>Videoteca</a>
-      <a class="menu-item" href="#programacion" data-seccion="programacion"><span class="menu-num" aria-hidden="true">04</span>Programación</a>
-      <a class="menu-item" href="#canales" data-seccion="canales"><span class="menu-num" aria-hidden="true">05</span>Canales</a>
-    </nav>
-
-    <div class="emision">
-      <p class="on-air" id="on-air" role="status"><span class="on-air-luz" aria-hidden="true"></span><span id="on-air-texto">Off air</span></p>
-      <p class="reloj" aria-label="Hora actual"><span class="reloj-fantasma" aria-hidden="true">88:88:88</span><time id="reloj">--:--:--</time></p>
-    </div>
-  </div>
-</header>
-
 <main class="sala">
   <section class="hero" id="inicio" aria-label="Rewind TV">
-    <div class="escena">
-      <!-- Pared: tono liso con una luz suave detrás de la tele -->
-      <div class="pared" aria-hidden="true"></div>
+    <div class="escena" id="escena">
+      <!-- Fondo: sala de noche en pixel art con un mueble de tele de los 70. En el lienzo sube la cera de la lava, respira la luz de la lámpara y flota el polvo (src/ui/escritorio.js) -->
+      <canvas class="escritorio-fx" id="escritorio-fx" aria-hidden="true"></canvas>
 
-      <!-- Izquierda: el cartel del canal que suena y la torre de cintas -->
-      <aside class="lado lado-izq" aria-label="El canal en antena">
-        <figure class="cartel" id="cartel" role="img" aria-label="Cartel del canal"></figure>
-        <div class="cintas" aria-hidden="true">
-          <span class="cinta cinta-1"><i>Hits 90</i></span>
-          <span class="cinta cinta-2"><i>Pop 2000</i></span>
-          <span class="cinta cinta-3"><i>Fandom</i></span>
-        </div>
-      </aside>
+      <!-- Todo lo de la sala se puede tocar (coordenadas de css/img/sala.webp): los estantes llevan a su sección y los sprites se animan -->
+      <div class="puntos">
+        <!-- Pósters pegados a la pared con cinta: arte oficial pasado a pixel art en el navegador. Son decoración quieta -->
+        <div class="poster" style="--x: 22; --y: 30; --w: 92; --h: 138" role="img" aria-label="Póster"><canvas class="pixel-poster" aria-hidden="true"></canvas></div>
+        <div class="poster" style="--x: 126; --y: 22; --w: 78; --h: 117" role="img" aria-label="Póster"><canvas class="pixel-poster" aria-hidden="true"></canvas></div>
+        <div class="poster" style="--x: 216; --y: 36; --w: 78; --h: 117" role="img" aria-label="Póster"><canvas class="pixel-poster" aria-hidden="true"></canvas></div>
+        <div class="poster" style="--x: 300; --y: 26; --w: 72; --h: 108" role="img" aria-label="Póster"><canvas class="pixel-poster" aria-hidden="true"></canvas></div>
+        <div class="poster" style="--x: 130; --y: 156; --w: 84; --h: 126" role="img" aria-label="Póster"><canvas class="pixel-poster" aria-hidden="true"></canvas></div>
+        <div class="poster" style="--x: 218; --y: 168; --w: 76; --h: 114" role="img" aria-label="Póster"><canvas class="pixel-poster" aria-hidden="true"></canvas></div>
+        <div class="poster" style="--x: 28; --y: 186; --w: 84; --h: 126" role="img" aria-label="Póster"><canvas class="pixel-poster" aria-hidden="true"></canvas></div>
+        <div class="poster" style="--x: 300; --y: 150; --w: 70; --h: 105" role="img" aria-label="Póster"><canvas class="pixel-poster" aria-hidden="true"></canvas></div>
+        <div class="poster" style="--x: 1422; --y: 30; --w: 92; --h: 138" role="img" aria-label="Póster"><canvas class="pixel-poster" aria-hidden="true"></canvas></div>
+        <div class="poster" style="--x: 1332; --y: 22; --w: 78; --h: 117" role="img" aria-label="Póster"><canvas class="pixel-poster" aria-hidden="true"></canvas></div>
+        <div class="poster" style="--x: 1242; --y: 36; --w: 78; --h: 117" role="img" aria-label="Póster"><canvas class="pixel-poster" aria-hidden="true"></canvas></div>
+        <div class="poster" style="--x: 1164; --y: 26; --w: 72; --h: 108" role="img" aria-label="Póster"><canvas class="pixel-poster" aria-hidden="true"></canvas></div>
+        <div class="poster" style="--x: 1322; --y: 156; --w: 84; --h: 108" role="img" aria-label="Póster"><canvas class="pixel-poster" aria-hidden="true"></canvas></div>
+        <div class="poster" style="--x: 1242; --y: 168; --w: 76; --h: 108" role="img" aria-label="Póster"><canvas class="pixel-poster" aria-hidden="true"></canvas></div>
+        <div class="poster" style="--x: 1424; --y: 186; --w: 84; --h: 126" role="img" aria-label="Póster"><canvas class="pixel-poster" aria-hidden="true"></canvas></div>
+        <div class="poster" style="--x: 1166; --y: 150; --w: 70; --h: 105" role="img" aria-label="Póster"><canvas class="pixel-poster" aria-hidden="true"></canvas></div>
+        <!-- Sprites animados en pixel art (css/img/sprite-*.webp, cuatro fotogramas en fila): cada uno vive en bucle y reacciona al tocarlo -->
+        <button type="button" class="punto sprite sprite-planta punto-planta" style="--x: -56; --y: 476; --w: 252; --h: 276" aria-label="Planta: tócala para que se mueva"></button>
+        <button type="button" class="punto sprite sprite-lava punto-lava" style="--x: 172; --y: 320; --w: 72; --h: 186" aria-pressed="true" aria-label="Lámpara de lava: encender o apagar"></button>
+        <button type="button" class="punto sprite sprite-gata punto-gata" style="--x: 248; --y: 409; --w: 126; --h: 96" aria-label="Gata dormida: despiértala"></button>
+        <button type="button" class="punto sprite sprite-tocadiscos punto-tocadiscos" style="--x: 1178; --y: 381; --w: 162; --h: 123" aria-pressed="true" aria-label="Tocadiscos: poner o parar el disco"></button>
+        <button type="button" class="punto sprite sprite-pie punto-pie" style="--x: 1417; --y: 382; --w: 123; --h: 372" aria-pressed="true" aria-label="Lámpara de pie: encender o apagar"></button>
+        <!-- Huecos del mueble: empiezan vacíos y cada favorito ocupa uno (la música en la fila de casetes, los videos en la de VHS). Al pasar el cursor se ve el título; al tocarla, sale del estante y suena en la tele -->
+        <button type="button" class="punto cinta cinta-vhs" style="--x: 184; --y: 533; --w: 20; --h: 86" aria-label="Hueco libre del estante" hidden></button>
+        <button type="button" class="punto cinta cinta-vhs" style="--x: 205; --y: 533; --w: 27; --h: 86" aria-label="Hueco libre del estante" hidden></button>
+        <button type="button" class="punto cinta cinta-vhs" style="--x: 233; --y: 533; --w: 21; --h: 86" aria-label="Hueco libre del estante" hidden></button>
+        <button type="button" class="punto cinta cinta-vhs" style="--x: 255; --y: 533; --w: 20; --h: 86" aria-label="Hueco libre del estante" hidden></button>
+        <button type="button" class="punto cinta cinta-vhs" style="--x: 276; --y: 533; --w: 20; --h: 86" aria-label="Hueco libre del estante" hidden></button>
+        <button type="button" class="punto cinta cinta-vhs" style="--x: 297; --y: 533; --w: 19; --h: 86" aria-label="Hueco libre del estante" hidden></button>
+        <button type="button" class="punto cinta cinta-vhs" style="--x: 317; --y: 533; --w: 21; --h: 86" aria-label="Hueco libre del estante" hidden></button>
+        <button type="button" class="punto cinta cinta-vhs" style="--x: 339; --y: 533; --w: 21; --h: 86" aria-label="Hueco libre del estante" hidden></button>
+        <button type="button" class="punto cinta cinta-vhs" style="--x: 361; --y: 533; --w: 29; --h: 86" aria-label="Hueco libre del estante" hidden></button>
+        <button type="button" class="punto cinta cinta-vhs" style="--x: 391; --y: 533; --w: 22; --h: 86" aria-label="Hueco libre del estante" hidden></button>
+        <button type="button" class="punto cinta cinta-vhs" style="--x: 414; --y: 533; --w: 21; --h: 86" aria-label="Hueco libre del estante" hidden></button>
+        <button type="button" class="punto cinta cinta-vhs" style="--x: 436; --y: 533; --w: 22; --h: 86" aria-label="Hueco libre del estante" hidden></button>
+        <button type="button" class="punto cinta cinta-vhs" style="--x: 459; --y: 533; --w: 21; --h: 86" aria-label="Hueco libre del estante" hidden></button>
+        <button type="button" class="punto cinta cinta-vhs" style="--x: 481; --y: 533; --w: 28; --h: 86" aria-label="Hueco libre del estante" hidden></button>
+        <button type="button" class="punto cinta cinta-vhs" style="--x: 510; --y: 533; --w: 32; --h: 86" aria-label="Hueco libre del estante" hidden></button>
+        <button type="button" class="punto cinta cinta-vhs" style="--x: 543; --y: 533; --w: 23; --h: 86" aria-label="Hueco libre del estante" hidden></button>
+        <button type="button" class="punto cinta cinta-vhs" style="--x: 567; --y: 533; --w: 21; --h: 86" aria-label="Hueco libre del estante" hidden></button>
+        <button type="button" class="punto cinta cinta-vhs" style="--x: 949; --y: 533; --w: 22; --h: 86" aria-label="Hueco libre del estante" hidden></button>
+        <button type="button" class="punto cinta cinta-vhs" style="--x: 972; --y: 533; --w: 22; --h: 86" aria-label="Hueco libre del estante" hidden></button>
+        <button type="button" class="punto cinta cinta-vhs" style="--x: 995; --y: 533; --w: 21; --h: 86" aria-label="Hueco libre del estante" hidden></button>
+        <button type="button" class="punto cinta cinta-vhs" style="--x: 1017; --y: 533; --w: 24; --h: 86" aria-label="Hueco libre del estante" hidden></button>
+        <button type="button" class="punto cinta cinta-vhs" style="--x: 1042; --y: 533; --w: 26; --h: 86" aria-label="Hueco libre del estante" hidden></button>
+        <button type="button" class="punto cinta cinta-vhs" style="--x: 1069; --y: 533; --w: 23; --h: 86" aria-label="Hueco libre del estante" hidden></button>
+        <button type="button" class="punto cinta cinta-vhs" style="--x: 1093; --y: 533; --w: 22; --h: 86" aria-label="Hueco libre del estante" hidden></button>
+        <button type="button" class="punto cinta cinta-vhs" style="--x: 1116; --y: 533; --w: 21; --h: 86" aria-label="Hueco libre del estante" hidden></button>
+        <button type="button" class="punto cinta cinta-vhs" style="--x: 1138; --y: 533; --w: 22; --h: 86" aria-label="Hueco libre del estante" hidden></button>
+        <button type="button" class="punto cinta cinta-vhs" style="--x: 1161; --y: 533; --w: 20; --h: 86" aria-label="Hueco libre del estante" hidden></button>
+        <button type="button" class="punto cinta cinta-vhs" style="--x: 1182; --y: 533; --w: 22; --h: 86" aria-label="Hueco libre del estante" hidden></button>
+        <button type="button" class="punto cinta cinta-vhs" style="--x: 1205; --y: 533; --w: 21; --h: 86" aria-label="Hueco libre del estante" hidden></button>
+        <button type="button" class="punto cinta cinta-vhs" style="--x: 1227; --y: 533; --w: 19; --h: 86" aria-label="Hueco libre del estante" hidden></button>
+        <button type="button" class="punto cinta cinta-vhs" style="--x: 1247; --y: 533; --w: 15; --h: 86" aria-label="Hueco libre del estante" hidden></button>
+        <button type="button" class="punto cinta cinta-vhs" style="--x: 1263; --y: 533; --w: 21; --h: 86" aria-label="Hueco libre del estante" hidden></button>
+        <button type="button" class="punto cinta cinta-vhs" style="--x: 1285; --y: 533; --w: 21; --h: 86" aria-label="Hueco libre del estante" hidden></button>
+        <button type="button" class="punto cinta cinta-vhs" style="--x: 1307; --y: 533; --w: 22; --h: 86" aria-label="Hueco libre del estante" hidden></button>
+        <button type="button" class="punto cinta cinta-vhs" style="--x: 1330; --y: 533; --w: 21; --h: 86" aria-label="Hueco libre del estante" hidden></button>
+        <button type="button" class="punto cinta cinta-casete" style="--x: 190; --y: 637; --w: 62; --h: 44" aria-label="Hueco libre del estante" hidden></button>
+        <button type="button" class="punto cinta cinta-casete" style="--x: 266; --y: 637; --w: 36; --h: 44" aria-label="Hueco libre del estante" hidden></button>
+        <button type="button" class="punto cinta cinta-casete" style="--x: 308; --y: 637; --w: 50; --h: 44" aria-label="Hueco libre del estante" hidden></button>
+        <button type="button" class="punto cinta cinta-casete" style="--x: 370; --y: 637; --w: 50; --h: 44" aria-label="Hueco libre del estante" hidden></button>
+        <button type="button" class="punto cinta cinta-casete" style="--x: 428; --y: 637; --w: 76; --h: 44" aria-label="Hueco libre del estante" hidden></button>
+        <button type="button" class="punto cinta cinta-casete" style="--x: 515; --y: 637; --w: 72; --h: 44" aria-label="Hueco libre del estante" hidden></button>
+        <button type="button" class="punto cinta cinta-casete" style="--x: 957; --y: 637; --w: 64; --h: 44" aria-label="Hueco libre del estante" hidden></button>
+        <button type="button" class="punto cinta cinta-casete" style="--x: 1039; --y: 637; --w: 60; --h: 44" aria-label="Hueco libre del estante" hidden></button>
+        <button type="button" class="punto cinta cinta-casete" style="--x: 1119; --y: 637; --w: 66; --h: 44" aria-label="Hueco libre del estante" hidden></button>
+        <button type="button" class="punto cinta cinta-casete" style="--x: 1202; --y: 637; --w: 64; --h: 44" aria-label="Hueco libre del estante" hidden></button>
+        <button type="button" class="punto cinta cinta-casete" style="--x: 1282; --y: 637; --w: 64; --h: 44" aria-label="Hueco libre del estante" hidden></button>
+      </div>
 
       <div class="mesa">
         <section class="tele" aria-label="Televisor">
           <!-- 1. Tubo: pantalla, reproductor, cristal y efecto CRT (debajo de la carcasa) -->
-          <!-- Tira LED detrás de la tele: cambia de color despacio, más intensa con la tele encendida -->
-          <div class="led-tira" aria-hidden="true"></div>
           <div class="tubo">
             <div class="pantalla" id="pantalla">
               <div class="reproductor-host"><div id="reproductor"></div></div>
               <canvas class="estatica" id="estatica" hidden aria-hidden="true"></canvas>
               <div class="apagada" id="apagada">
+                <span class="logo-marca apagada-logo" aria-hidden="true"><span class="logo-rayo"></span><span class="logo-corona">&#9819;</span><span class="logo-rewind" data-texto="Rewind">Rewind</span><span class="logo-tv" data-texto="TV">TV</span></span>
+                <span class="apagada-lema" aria-hidden="true">Tele retro &bull; 24/7</span>
                 <p>Pulsa POWER para encender</p>
               </div>
               <div class="sin-programa" id="sin-programa" hidden></div>
@@ -96,10 +116,10 @@
                 <a id="aviso-enlace" href="#" target="_blank" rel="noopener noreferrer">Abrir en YouTube</a>
               </div>
               <!-- Mosca del canal y cortinilla de encendido: gráficos de emisión propios -->
-              <div class="mosca" aria-hidden="true"><svg viewBox="0 0 470 150"><use href="#logo-rewind"/></svg></div>
+              <div class="mosca" aria-hidden="true"><span class="logo-marca" aria-hidden="true"><span class="logo-rayo"></span><span class="logo-corona">&#9819;</span><span class="logo-rewind" data-texto="Rewind">Rewind</span><span class="logo-tv" data-texto="TV">TV</span></span></div>
               <div class="cortinilla" aria-hidden="true">
                 <span class="cortinilla-barras"></span>
-                <svg class="cortinilla-logo" viewBox="0 0 470 150"><use href="#logo-rewind"/></svg>
+                <span class="logo-marca cortinilla-logo" aria-hidden="true"><span class="logo-rayo"></span><span class="logo-corona">&#9819;</span><span class="logo-rewind" data-texto="Rewind">Rewind</span><span class="logo-tv" data-texto="TV">TV</span></span>
                 <span class="cortinilla-lema">Sintonizando</span>
                 <span class="cortinilla-rew"><b>&#9664;&#9664; REW</b><span>00:00:07</span></span>
               </div>
@@ -115,156 +135,74 @@
                 <p class="rotulo-sigue" data-campo="continuacion"></p>
               </div>
               <p class="osd" id="osd" hidden role="status" aria-live="polite"></p>
+              <!-- Menú de la tele: se despliega en la pantalla con la tecla MENU de la columna derecha -->
+              <nav class="menu-tele" id="menu-tele" aria-label="Menú de la tele">
+                <p class="menu-titulo" aria-hidden="true"><span>Menu</span><span>Rewind TV</span></p>
+                <a class="menu-item" href="#inicio" data-seccion="inicio"><span class="menu-num" aria-hidden="true">01</span>Inicio</a>
+                <a class="menu-item" href="#discoteca" data-seccion="discoteca"><span class="menu-num" aria-hidden="true">02</span>Discoteca</a>
+                <a class="menu-item" href="#videoteca" data-seccion="videoteca"><span class="menu-num" aria-hidden="true">03</span>Videoteca</a>
+                <a class="menu-item" href="#programacion" data-seccion="programacion"><span class="menu-num" aria-hidden="true">04</span>Programación</a>
+                <a class="menu-item" href="#canales" data-seccion="canales"><span class="menu-num" aria-hidden="true">05</span>Canales</a>
+                <button type="button" class="menu-item" data-accion="menu"><span class="menu-num" aria-hidden="true">06</span>Guía de controles</button>
+                <p class="menu-pie" aria-hidden="true">&#9650;&#9660; Elegir &bull; MENU Salir</p>
+              </nav>
               <div class="crt" aria-hidden="true"></div>
               <div class="cristal" aria-hidden="true"></div>
             </div>
             <div class="bisel" aria-hidden="true"></div>
           </div>
 
-          <!-- 2. Carcasa: foto de producto original de la tele (generada para Rewind TV), recortada y con el cristal abierto -->
-          <div class="carcasa-trama" aria-hidden="true"></div>
+          <!-- 2. Carcasa: foto original de una tele portátil de los 60 sobre su mueble (generada para Rewind TV, sin marcas), con el cristal abierto -->
           <div class="carcasa" aria-hidden="true"></div>
           <div class="resplandor" aria-hidden="true"></div>
+          <!-- Placa de marca en el bisel: la tele es una Rewind TV -->
+          <h1 class="marca-tele"><span class="logo-marca" aria-hidden="true"><span class="logo-rayo"></span><span class="logo-corona">&#9819;</span><span class="logo-rewind" data-texto="Rewind">Rewind</span><span class="logo-tv" data-texto="TV">TV</span></span><span class="solo-lector">Rewind TV, tele retro 24/7</span></h1>
 
-          <!-- 3. Panel de controles: cada pieza es un control real dibujado encima de la carcasa -->
-          <div class="panel-tele" id="panel-tele">
-            <button type="button" class="boton-power" data-accion="energia" aria-label="Encender o apagar" title="Encender o apagar (P)">
-              <span class="luz-encendido" id="luz" aria-hidden="true"></span>
-              <span class="power-placa" aria-hidden="true">Power</span>
-            </button>
-
-            <div class="control control-canal">
-              <span class="serigrafia" aria-hidden="true">Canal</span>
-              <svg class="esfera" viewBox="-80 -80 160 160" aria-hidden="true">
-                <g class="esfera-marcas">
-                  <line x1="0" y1="-48" x2="0" y2="-52" transform="rotate(0)"/><line x1="0" y1="-48" x2="0" y2="-52" transform="rotate(30)"/><line x1="0" y1="-48" x2="0" y2="-52" transform="rotate(60)"/><line x1="0" y1="-48" x2="0" y2="-52" transform="rotate(90)"/><line x1="0" y1="-48" x2="0" y2="-52" transform="rotate(120)"/><line x1="0" y1="-48" x2="0" y2="-52" transform="rotate(150)"/><line x1="0" y1="-48" x2="0" y2="-52" transform="rotate(180)"/><line x1="0" y1="-48" x2="0" y2="-52" transform="rotate(210)"/><line x1="0" y1="-48" x2="0" y2="-52" transform="rotate(240)"/><line x1="0" y1="-48" x2="0" y2="-52" transform="rotate(270)"/><line x1="0" y1="-48" x2="0" y2="-52" transform="rotate(300)"/><line x1="0" y1="-48" x2="0" y2="-52" transform="rotate(330)"/>
-                </g>
-                <g class="esfera-numeros">
-                  <text x="0.0" y="-57.0">1</text><text x="28.5" y="-49.4">2</text><text x="49.4" y="-28.5">3</text><text x="57.0" y="-0.0">4</text><text x="49.4" y="28.5">5</text><text x="28.5" y="49.4">6</text><text x="0.0" y="57.0">7</text><text x="-28.5" y="49.4">8</text><text x="-49.4" y="28.5">9</text><text x="-57.0" y="0.0">10</text><text x="-49.4" y="-28.5">11</text><text x="-28.5" y="-49.4">12</text>
-                </g>
-              </svg>
-              <div class="perilla perilla-canal" id="perilla-canal" role="group" aria-label="Selector de canales: gíralo o pulsa cada lado">
-                <span class="perilla-falda" aria-hidden="true"></span>
-                <span class="perilla-cara" aria-hidden="true"><i class="aleta"></i></span>
-                <span class="perilla-brillo" aria-hidden="true"></span>
-                <button type="button" class="mitad mitad-menos" data-accion="canal-menos" aria-label="Canal anterior"></button>
-                <button type="button" class="mitad mitad-mas" data-accion="canal-mas" aria-label="Canal siguiente"></button>
-              </div>
-            </div>
-
-            <div class="control control-vol">
-              <span class="serigrafia" aria-hidden="true">Volumen</span>
-              <svg class="esfera" viewBox="-80 -80 160 160" aria-hidden="true">
-                <g class="esfera-marcas">
-                  <line x1="0" y1="-48" x2="0" y2="-55" transform="rotate(-135)"/><line x1="0" y1="-48" x2="0" y2="-52" transform="rotate(-108)"/><line x1="0" y1="-48" x2="0" y2="-52" transform="rotate(-81)"/><line x1="0" y1="-48" x2="0" y2="-52" transform="rotate(-54)"/><line x1="0" y1="-48" x2="0" y2="-52" transform="rotate(-27)"/><line x1="0" y1="-48" x2="0" y2="-55" transform="rotate(0)"/><line x1="0" y1="-48" x2="0" y2="-52" transform="rotate(27)"/><line x1="0" y1="-48" x2="0" y2="-52" transform="rotate(54)"/><line x1="0" y1="-48" x2="0" y2="-52" transform="rotate(81)"/><line x1="0" y1="-48" x2="0" y2="-52" transform="rotate(108)"/><line x1="0" y1="-48" x2="0" y2="-55" transform="rotate(135)"/>
-                </g>
-                <g class="esfera-numeros">
-                  <text x="-44" y="47">0</text><text x="44" y="47">10</text>
-                </g>
-              </svg>
-              <div class="perilla perilla-volumen" id="perilla-volumen" role="group" aria-label="Perilla de volumen: gírala o pulsa cada lado">
-                <span class="perilla-falda" aria-hidden="true"></span>
-                <span class="perilla-cara" aria-hidden="true"><i class="aleta"></i></span>
-                <span class="perilla-brillo" aria-hidden="true"></span>
-                <button type="button" class="mitad mitad-menos" data-accion="vol-menos" aria-label="Bajar volumen"></button>
-                <button type="button" class="mitad mitad-mas" data-accion="vol-mas" aria-label="Subir volumen"></button>
-              </div>
-            </div>
-
-            <div class="teclado" role="group" aria-label="Teclas de la tele">
-              <button type="button" class="pulsador" data-accion="silencio" aria-pressed="false" aria-label="Silenciar" title="Silenciar (M)"><span>Mute</span><b></b></button>
-              <button type="button" class="pulsador" data-accion="directo" aria-label="Volver a la emisión en directo" title="Volver al directo (L)"><span>Live</span><b></b></button>
-              <button type="button" class="pulsador" data-accion="rotulo" aria-label="Mostrar el rótulo de este video" title="Ver el rótulo (I)"><span>Info</span><b></b></button>
-              <button type="button" class="pulsador" id="btn-fav" data-accion="favorito" aria-pressed="false" aria-label="Marcar como favorito" title="Guardar en Mi parrilla (F)"><span>Fav</span><b></b></button>
-              <button type="button" class="pulsador" data-accion="menu" aria-label="Abrir la guía de controles" title="Guía de controles (H)"><span>Menu</span><b></b></button>
-            </div>
-
-            <div class="control control-play">
-              <span class="serigrafia" aria-hidden="true">Play</span>
-              <button type="button" class="perilla-chica pulsador-play" id="btn-pausa" data-accion="pausa" aria-pressed="false" aria-label="Pausar o seguir (solo a la carta)" title="Pausar o seguir, solo a la carta (espacio)">
-                <span class="perilla-chica-cara" aria-hidden="true"></span>
-              </button>
-              <span class="serigrafia serigrafia-baja" aria-hidden="true">&#9654;&#xFE0E;&#8201;&#10074;&#10074;</span>
-            </div>
-
-            <div class="control control-sintonia">
-              <span class="serigrafia" aria-hidden="true">Sintonía</span>
-              <div class="perilla-chica ruleta" id="ruleta" tabindex="0" role="slider" aria-label="Ruleta de sintonía: gírala para buscar canales" aria-valuemin="1" aria-valuemax="12" aria-valuenow="1" aria-valuetext="Canal 1">
-                <span class="perilla-chica-cara" aria-hidden="true"></span>
-              </div>
-              <span class="banda" aria-hidden="true"><b id="banda-canal">CH 01</b></span>
-            </div>
+          <!-- 3. Los mandos de la foto son controles reales: cada uno es el recorte de la propia foto, que gira de verdad -->
+          <div class="perilla perilla-canal" id="perilla-canal" tabindex="0" role="slider" aria-label="Perilla de canales: gírala, usa la rueda o las flechas" aria-valuemin="1" aria-valuemax="12" aria-valuenow="1" aria-valuetext="Canal 1" title="Canal: arrastra, usa la rueda o pulsa a cada lado">
+            <span class="perilla-nombre" aria-hidden="true">Ch</span>
+            <span class="perilla-cara" aria-hidden="true"></span>
+            <button type="button" class="mitad mitad-menos" data-accion="canal-menos" tabindex="-1" aria-label="Canal anterior"></button>
+            <button type="button" class="mitad mitad-mas" data-accion="canal-mas" tabindex="-1" aria-label="Canal siguiente"></button>
           </div>
+          <div class="perilla perilla-volumen" id="perilla-volumen" role="group" aria-label="Perilla de volumen: gírala o pulsa cada lado" title="Volumen: arrastra, usa la rueda o pulsa a cada lado">
+            <span class="perilla-nombre" aria-hidden="true">Vol</span>
+            <span class="perilla-cara" aria-hidden="true"></span>
+            <button type="button" class="mitad mitad-menos" data-accion="vol-menos" aria-label="Bajar volumen"></button>
+            <button type="button" class="mitad mitad-mas" data-accion="vol-mas" aria-label="Subir volumen"></button>
+          </div>
+
+          <!-- Teclas de la tele: las seis perillas pequeñas de la columna, con su nombre impreso encima. MENU despliega el menú en la pantalla -->
+          <div class="teclado" id="panel-tele" role="group" aria-label="Teclas de la tele">
+            <button type="button" class="pulsador tecla-mute" aria-pressed="false" data-accion="silencio" aria-label="Silenciar" title="Silenciar (M)"><span class="pulsador-nombre">Mute</span><span class="pulsador-perilla" aria-hidden="true"></span></button>
+            <button type="button" class="pulsador tecla-live" data-accion="directo" aria-label="Volver a la emisión en directo" title="Volver al directo (L)"><span class="pulsador-nombre">Live</span><span class="pulsador-perilla" aria-hidden="true"></span></button>
+            <button type="button" class="pulsador tecla-info" data-accion="rotulo" aria-label="Mostrar el rótulo de este video" title="Ver el rótulo (I)"><span class="pulsador-nombre">Info</span><span class="pulsador-perilla" aria-hidden="true"></span></button>
+            <button type="button" class="pulsador tecla-fav" id="btn-fav" aria-pressed="false" data-accion="favorito" aria-label="Marcar como favorito" title="Guardar en Mi parrilla (F)"><span class="pulsador-nombre">Fav</span><span class="pulsador-perilla" aria-hidden="true"></span></button>
+            <button type="button" class="pulsador tecla-play pulsador-play" id="btn-pausa" aria-pressed="false" data-accion="pausa" aria-label="Pausar o seguir (solo a la carta)" title="Pausar o seguir, solo a la carta (espacio)"><span class="pulsador-nombre">Play</span><span class="pulsador-perilla" aria-hidden="true"></span></button>
+            <button type="button" class="pulsador tecla-menu" data-accion="pantalla" aria-expanded="false" aria-controls="menu-tele" aria-label="Abrir el menú en la pantalla" title="Menú"><span class="pulsador-nombre">Menu</span><span class="pulsador-perilla" aria-hidden="true"></span></button>
+          </div>
+          <button type="button" class="boton-power" data-accion="energia" aria-label="Encender o apagar" title="Encender o apagar (P)">
+            <span class="power-palanca" aria-hidden="true"></span>
+          </button>
+          <span class="luz-encendido" id="luz" aria-hidden="true"></span>
+
+
         </section>
       </div>
-
-      <!-- Derecha: pared de monitores con lo que emiten otros canales; tocar uno lo sintoniza -->
-      <aside class="lado lado-der" aria-labelledby="t-monitores">
-        <p class="monitores-titulo" id="t-monitores">En otros canales</p>
-        <ul class="monitores" id="monitores"></ul>
-        <p class="nota-mano" aria-hidden="true">toca uno y zapea</p>
-      </aside>
-
-      <div class="repisa" aria-hidden="true"></div>
+      <!-- La radio reloj crema, en el hueco del mueble bajo la tele. Su pantalla marca la hora y ON AIR, y es la consola con lo que da cada canal;
+           la perilla de arriba abre la guía de controles y la de abajo pasa al programa siguiente -->
+      <div class="radio-base">
+  <div class="consola" id="consola" aria-label="Información de emisión">
+    <p class="consola-canal"><span>CH</span><b id="consola-canal">--</b></p>
+    <div class="consola-texto">
+      <p class="consola-estado"><span class="consola-onair" id="on-air" role="status"><span class="punto-vivo apagado" id="consola-punto" aria-hidden="true"></span><span id="on-air-texto">Off air</span></span><time class="consola-reloj" id="reloj" aria-label="Hora actual">--:--:--</time><span class="solo-lector" id="consola-estado">En antena</span></p>
+      <p class="consola-ahora"><span class="consola-hora" id="consola-hora">&nbsp;</span> <b id="consola-ahora">Tele apagada</b> <span class="consola-nombre" id="consola-nombre"></span></p>
+      <p class="consola-despues"><span class="consola-etiqueta">Después</span> <span class="consola-hora" id="consola-sigue-hora">&nbsp;</span> <b id="consola-sigue">&nbsp;</b></p>
     </div>
-
-    <!-- Las tres secciones de la cadena, cada una con su propio lenguaje gráfico -->
-    <div class="modulos">
-      <section class="modulo modulo-disco" aria-labelledby="m-discoteca">
-        <header class="modulo-cabecera">
-          <p class="modulo-antetitulo">Archivo de videoclips · Cara A</p>
-          <h2 id="m-discoteca">Discoteca</h2>
-          <p class="modulo-subtitulo">Casetes de los 90 y CDs de los 2000</p>
-          <a class="ver-todo" href="#discoteca">Ver todo <span aria-hidden="true">&#8594;</span></a>
-        </header>
-        <div class="carrusel" id="carrusel-disco">
-          <button type="button" class="flecha flecha-atras" data-paso="-1" aria-label="Discos anteriores"></button>
-          <ul class="carrusel-pista" aria-label="Discos"></ul>
-          <button type="button" class="flecha flecha-adelante" data-paso="1" aria-label="Más discos"></button>
-        </div>
-      </section>
-
-      <section class="modulo modulo-guia" aria-labelledby="m-programacion">
-        <header class="modulo-cabecera">
-          <p class="modulo-antetitulo">Guía de hoy</p>
-          <h2 id="m-programacion">Programación</h2>
-          <a class="ver-todo" href="#programacion">Ver guía <span aria-hidden="true">&#8594;</span></a>
-        </header>
-        <div class="consola" id="consola" aria-label="Información de emisión">
-          <p class="consola-estado"><span class="punto-vivo apagado" id="consola-punto" aria-hidden="true"></span><span id="consola-estado">En antena</span></p>
-          <div class="consola-ahora">
-            <p class="consola-canal"><span>CH</span><b id="consola-canal">--</b></p>
-            <p class="consola-texto"><span class="consola-hora" id="consola-hora">&nbsp;</span><b id="consola-ahora">Tele apagada</b><span class="consola-nombre" id="consola-nombre"></span></p>
-          </div>
-          <div class="consola-despues">
-            <p class="consola-etiqueta">Después</p>
-            <p class="consola-caja"><span class="consola-hora" id="consola-sigue-hora">&nbsp;</span><b id="consola-sigue">&nbsp;</b></p>
-            <button type="button" class="flecha-chica" id="consola-mas" aria-label="Ver el programa siguiente en la guía"></button>
-          </div>
-        </div>
-      </section>
-
-      <section class="modulo modulo-video" aria-labelledby="m-videoteca">
-        <header class="modulo-cabecera">
-          <p class="modulo-antetitulo">Videoclub de la casa</p>
-          <h2 id="m-videoteca">Videoteca</h2>
-          <p class="modulo-subtitulo">Series, películas y dibujos en VHS</p>
-          <a class="ver-todo" href="#videoteca">Ver todo <span aria-hidden="true">&#8594;</span></a>
-        </header>
-        <p class="sello" aria-hidden="true">Rebobinar antes de devolver</p>
-        <div class="carrusel" id="carrusel-video">
-          <button type="button" class="flecha flecha-atras" data-paso="-1" aria-label="Cintas anteriores"></button>
-          <ul class="carrusel-pista" aria-label="Cintas de video"></ul>
-          <button type="button" class="flecha flecha-adelante" data-paso="1" aria-label="Más cintas"></button>
-        </div>
-      </section>
-    </div>
-
-    <!-- Franja de emisión: lo que suena, la hora y el volumen real -->
-    <div class="franja">
-      <span class="vumetro" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-      <p class="franja-texto"><b>Ahora en antena</b> <span id="franja-ahora">Tele apagada</span> <span class="franja-sep" aria-hidden="true">/</span> <span id="franja-hora">--:--</span> <span class="franja-sep" aria-hidden="true">/</span> <span id="franja-canal">CH 01</span></p>
-      <span class="medidor-volumen" id="medidor-volumen" role="img" aria-label="Volumen"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+  </div>
+        <button type="button" class="radio-perilla radio-guia" data-accion="menu" aria-label="Abrir la guía de controles" title="Guía de controles (H)"></button>
+        <button type="button" class="radio-perilla radio-sigue" id="consola-mas" aria-label="Ver el programa siguiente en la consola" title="Programa siguiente"></button>
+      </div>
     </div>
   </section>
 
@@ -275,7 +213,11 @@
         <h2 id="t-discoteca">Discoteca</h2>
         <p class="seccion-intro">Casetes de los 90 y CDs de los 2000. Elige uno y suena en la tele.</p>
       </div>
-      <div class="pestanas" id="pestanas-disco" role="tablist" aria-label="Estantes de música"></div>
+      <!-- Sobre el mueble: cartel de papel pegado con cinta y el aparato de la sección, que se puede tocar -->
+      <div class="sobre-mueble">
+        <div class="pestanas" id="pestanas-disco" role="tablist" aria-label="Estantes de música"></div>
+        <button type="button" class="aparato aparato-radiograbador" id="aparato-disco" aria-label="Radiograbador: pon una canción al azar del estante"></button>
+      </div>
       <ul class="estante" id="estante-disco"></ul>
     </section>
 
@@ -285,7 +227,11 @@
         <h2 id="t-videoteca">Videoteca</h2>
         <p class="seccion-intro">El videoclub de la casa: dibujos, series y películas en VHS.</p>
       </div>
-      <div class="pestanas" id="pestanas-video" role="tablist" aria-label="Estantes del videoclub"></div>
+      <!-- Sobre el mueble: cartel de papel pegado con cinta y el aparato de la sección, que se puede tocar -->
+      <div class="sobre-mueble">
+        <div class="pestanas" id="pestanas-video" role="tablist" aria-label="Estantes del videoclub"></div>
+        <button type="button" class="aparato aparato-video" id="aparato-video" aria-label="Videocasetera: pon una cinta al azar del estante"></button>
+      </div>
       <ul class="estante" id="estante-video"></ul>
     </section>
 
@@ -294,6 +240,11 @@
         <p class="seccion-num" aria-hidden="true">04</p>
         <h2 id="t-programacion">Programación</h2>
         <p class="seccion-intro">La guía de hoy, en directo. Toca una fila para cambiar de canal.</p>
+      </div>
+      <!-- Sobre el mueble: cartel de papel pegado con cinta y el aparato de la sección, que se puede tocar -->
+      <div class="sobre-mueble">
+        <p class="cartel-mueble">Guía de hoy · en directo</p>
+        <button type="button" class="aparato aparato-antena" id="aparato-antena" aria-label="Antena: vuelve a la emisión en directo"></button>
       </div>
       <div class="guia-tv">
         <div class="en-antena" id="en-antena"></div>
@@ -307,11 +258,16 @@
         <h2 id="t-canales">Canales</h2>
         <p class="seccion-intro">Doce canales temáticos. Elige uno y la tele se sintoniza sola.</p>
       </div>
+      <!-- Sobre el mueble: cartel de papel pegado con cinta y el aparato de la sección, que se puede tocar -->
+      <div class="sobre-mueble">
+        <p class="cartel-mueble">12 presintonías</p>
+        <button type="button" class="aparato aparato-remoto" id="aparato-remoto" aria-label="Control remoto: zapping a un canal al azar"></button>
+      </div>
       <ul class="canales-lista" id="canales-lista"></ul>
     </section>
 
     <footer class="pie">
-      <svg class="pie-logo" viewBox="0 0 470 150" aria-hidden="true"><use href="#logo-rewind"/></svg>
+      <span class="logo-marca pie-logo" aria-hidden="true"><span class="logo-rayo"></span><span class="logo-corona">&#9819;</span><span class="logo-rewind" data-texto="Rewind">Rewind</span><span class="logo-tv" data-texto="TV">TV</span></span>
       <p class="ayuda-pie">Pulsa MENU en la tele o la tecla H para ver todos los controles. Con los números del teclado cambias de canal.</p>
       <p>Los videos se reproducen desde YouTube y las portadas vienen de Apple Music y de TMDB (esta página usa la API de TMDB pero no está avalada ni certificada por TMDB); no se copian ni se descargan.</p>
     </footer>
@@ -336,7 +292,6 @@
         <div><dt><kbd>L</kbd></dt><dd>Volver al directo del canal</dd></div>
         <div><dt><kbd>I</kbd></dt><dd>Ver el rótulo del video</dd></div>
         <div><dt><kbd>F</kbd></dt><dd>Guardar el video en Mi parrilla (canal 12)</dd></div>
-        <div><dt>Monitores</dt><dd>Toca uno de los monitores pequeños para ir a ese canal</dd></div>
         <div><dt><kbd>Esc</kbd></dt><dd>Cerrar esta guía</dd></div>
       </dl>
     </div>

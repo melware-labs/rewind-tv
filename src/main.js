@@ -16,9 +16,12 @@ import { horaCorta, programacionDesde } from './domain/parrilla.js';
 import { ajustarVolumen, MS_CENTRO, cabeceraCanal, cabeceraFuente, lineaVideo, nombreFuente, textoModo, textoRotulo, textoVolumen } from './domain/osd.js';
 import { alternarFavorito, esFavorito } from './domain/playlist.js';
 import { cargarPreferencias, guardarPreferencias, preferenciasPorDefecto } from './domain/storage.js';
+import { crearAparato } from './ui/aparatos.js';
 import { crearCabecera } from './ui/cabecera.js';
 import { crearCanales } from './ui/canales.js';
-import { crearCarrusel, crearDiscoteca } from './ui/discoteca.js';
+import { crearDiscoteca } from './ui/discoteca.js';
+import { crearEscritorio } from './ui/escritorio.js';
+import { POSTERS } from './data/posters.js';
 import { crearGuia } from './ui/guia.js';
 import { crearIntro, MS_INTRO } from './ui/intro.js';
 import { hacerGirable } from './ui/perilla.js';
@@ -30,7 +33,7 @@ import { crearTele } from './ui/tv.js';
 const $ = (id) => document.getElementById(id);
 /** Cada cuánto se refrescan la guía y los canales (los programas avanzan con el reloj). */
 const MS_REFRESCO_GUIA = 15000;
-/** Espera tras el último giro de la ruleta antes de fijar el canal: así no se carga un video por cada paso. */
+/** Espera tras el último giro de la perilla de canales antes de fijar el canal: así no se carga un video por cada paso. */
 const MS_FIJAR_SINTONIA = 450;
 
 /** El acceso a localStorage puede lanzar SecurityError (REQ-12). */
@@ -54,7 +57,7 @@ function iniciar() {
     pantalla: $('pantalla'), centro: $('centro'), centroTexto: $('centro-texto'), rotulo: $('rotulo'), osd: $('osd'), estatica: $('estatica'), apagada: $('apagada'), aviso: $('aviso'),
     avisoTexto: $('aviso-texto'), avisoEnlace: $('aviso-enlace'), sinPrograma: $('sin-programa'), luz: $('luz'), pausa: $('pausa'),
   });
-  const cabecera = crearCabecera({ reloj: $('reloj'), onAir: $('on-air'), onAirTexto: $('on-air-texto'), menu: document.querySelectorAll('.menu-item'), cabecera: $('cabecera') });
+  const cabecera = crearCabecera({ reloj: $('reloj'), onAir: $('on-air'), onAirTexto: $('on-air-texto'), menu: $('menu-tele'), boton: document.querySelector('.tecla-menu') });
   const catalogo = validarCatalogo(CATALOGO);
   if (!catalogo.ok) {
     $('apagada').textContent = catalogo.error;
@@ -132,26 +135,15 @@ function iniciar() {
   }
 
   /**
-   * La aguja de la perilla de canales apunta al canal, la de volumen gira con el volumen y la
-   * ruleta de sintonía avanza con el canal. @spec REQ-19, REQ-22
+   * La aguja de la perilla de canales apunta al canal y la de volumen gira con el volumen. @spec REQ-19, REQ-22
    */
   function actualizarPerillas(canal = estado.canal) {
     $('perilla-canal').style.setProperty('--giro', `${(canal - 1) * 30}deg`);
     $('perilla-volumen').style.setProperty('--giro', `${-135 + estado.volumen * 2.7}deg`);
-    $('ruleta').style.setProperty('--sintonia', String(canal));
-    $('ruleta').setAttribute('aria-valuenow', String(canal));
-    $('ruleta').setAttribute('aria-valuetext', `Canal ${canal}, ${nombreCanal(canal)}`);
-    $('banda-canal').textContent = fuente && canal === estado.canal ? 'AV' : `CH ${dosDigitos(canal)}`;
-    pintarVolumen();
+    $('perilla-canal').setAttribute('aria-valuenow', String(canal));
+    $('perilla-canal').setAttribute('aria-valuetext', `Canal ${canal}, ${nombreCanal(canal)}`);
   }
 
-  /** Medidor de volumen de la franja inferior: diez barras que siguen al volumen real. @spec REQ-05 */
-  function pintarVolumen() {
-    const medidor = $('medidor-volumen');
-    medidor.style.setProperty('--nivel', String(estado.silencio ? 0 : estado.volumen / 100));
-    medidor.classList.toggle('mudo', estado.silencio);
-    medidor.setAttribute('aria-label', estado.silencio ? 'Volumen: silencio' : `Volumen: ${estado.volumen}`);
-  }
 
   /**
    * Módulo PROGRAMACIÓN de la portada: lo que hay en la tele ahora (o lo que emite el canal si está
@@ -192,15 +184,16 @@ function iniciar() {
     $('consola-sigue-hora').textContent = sigueHora || ' ';
     $('consola-sigue').textContent = sigue ? `${sigue.title} · ${sigue.artist}` : 'Fin de la lista';
     $('consola').classList.toggle('on', estado.encendida);
-    // Franja inferior, como el rótulo fijo de un canal musical
-    $('franja-ahora').textContent = actual ? `${actual.artist} · ${actual.title}` : 'Sin programación';
-    $('franja-hora').textContent = $('consola-hora').textContent || '--:--';
-    $('franja-canal').textContent = enAv ? `AV · ${origen}` : `CH ${dosDigitos(estado.canal)} · ${origen}`;
     $('pantalla').classList.toggle('en-av', enAv);
     cabecera.alAire(estado.encendida);
     programacion.actualizar(estado.canal, estado.encendida);
     selectorCanales.actualizar(estado.canal, estado.encendida);
     for (const estanteria of estanterias) estanteria.marcar(enTele ? enTele.id : null);
+    // Los aparatos de las secciones se animan con lo que pone la tele
+    const formatoTele = enTele ? formatoDisco(enTele) : null;
+    aparatos.disco.activar(formatoTele === 'casete' || formatoTele === 'cd');
+    aparatos.video.activar(formatoTele === 'vhs');
+    aparatos.antena.activar(enDirecto);
   }
 
   /** El botón PLAY solo pausa a la carta: el directo no se detiene (REQ-14). @spec REQ-22 */
@@ -418,7 +411,6 @@ function iniciar() {
 
   /** @spec REQ-05 */
   function mostrarVolumen() {
-    pintarVolumen();
     tele.mostrarOsd([textoVolumen(estado.volumen, estado.silencio)]);
   }
 
@@ -463,6 +455,7 @@ function iniciar() {
   function actualizarFavoritos(nuevos, idActual) {
     estado.favoritos = nuevos;
     guardar();
+    llenarEstantes();
     if (enParrilla() && estado.encendida) {
       const posicion = lista().findIndex((v) => v.id === idActual);
       estado.indice = posicion === -1 ? Math.min(estado.indice, Math.max(0, lista().length - 1)) : posicion;
@@ -499,10 +492,32 @@ function iniciar() {
   const guia = crearGuia({ guia: $('guia'), cerrar: $('guia-cerrar') });
   const reproducirDesdeLista = (video) => verVideo(video.channel, listaDe(video.channel).findIndex((v) => v.id === video.id), formatoDisco(video));
   const deCanal = (n) => (v) => v.channel === n;
+  // Un aparato en pixel art sobre cada mueble: el radiograbador y la videocasetera ponen algo al azar
+  // de su estante, la antena vuelve al directo y el control remoto hace zapping.
+  const aparatos = {
+    disco: crearAparato($('aparato-disco'), { alTocar: () => estanterias[0].alAzar() }),
+    video: crearAparato($('aparato-video'), { alTocar: () => estanterias[1].alAzar() }),
+    antena: crearAparato($('aparato-antena'), {
+      alTocar: () => {
+        aparatos.antena.pulso();
+        if (!estado.encendida) alternarEnergia(true);
+        else if (enParrilla()) sintonizarCanal(1); // Mi parrilla no tiene directo: la antena busca el primer canal
+        else volverAlDirecto();
+      },
+    }),
+    remoto: crearAparato($('aparato-remoto'), {
+      alTocar: () => {
+        aparatos.remoto.pulso();
+        const n = 1 + Math.floor(Math.random() * (total - 1));
+        sintonizarCanal(n >= estado.canal ? n + 1 : n);
+      },
+    }),
+  };
   const estanterias = [
     crearDiscoteca({ pestanas: $('pestanas-disco'), estante: $('estante-disco') }, {
       videos,
       reproducir: reproducirDesdeLista,
+      meter: (boton, listo) => aparatos.disco.meter(boton, listo),
       estantes: [
         { id: 'casete', nombre: 'Casetes de los 90', incluye: (v) => formatoDisco(v) === 'casete' },
         { id: 'cd', nombre: 'CDs de los 2000', incluye: (v) => formatoDisco(v) === 'cd' },
@@ -511,6 +526,7 @@ function iniciar() {
     crearDiscoteca({ pestanas: $('pestanas-video'), estante: $('estante-video') }, {
       videos: videos.filter((v) => formatoDisco(v) === 'vhs'),
       reproducir: reproducirDesdeLista,
+      meter: (boton, listo) => aparatos.video.meter(boton, listo),
       estantes: canales.filter((c) => videos.some((v) => v.channel === c.numero && formatoDisco(v) === 'vhs'))
         .map((c) => ({ id: `canal-${c.numero}`, nombre: c.nombre, incluye: deCanal(c.numero) })),
     }),
@@ -522,19 +538,29 @@ function iniciar() {
     const vistas = new Set();
     return lista.filter((v) => !vistas.has(v.portada) && vistas.add(v.portada));
   };
-  estanterias.push(
-    crearCarrusel($('carrusel-disco'), { videos: sinRepetir(videos.filter((v) => conPortada(v) && categoriaDe(v.kind) === 'musica')), reproducir: reproducirDesdeLista }),
-    crearCarrusel($('carrusel-video'), { videos: sinRepetir(videos.filter((v) => conPortada(v) && formatoDisco(v) === 'vhs')), reproducir: reproducirDesdeLista }),
-  );
+  // Dieciséis pósters: los de cine y, para completar la pared, portadas de discos del catálogo (una por artista)
+  const porArtista = [...new Map(videos.filter((v) => v.portada).map((v) => [v.artist, { titulo: (v.album || v.title).replace(/\s*[([].*$/, ''), anio: v.year, url: v.portada }])).values()];
+  // ...y sin repetir título: dos bandas sonoras de la misma saga no cuelgan dos veces en la pared
+  const clave = (titulo) => titulo.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '');
+  const colgados = new Set(POSTERS.map((p) => clave(p.titulo)));
+  const portadas = porArtista.filter((p) => !colgados.has(clave(p.titulo)) && colgados.add(clave(p.titulo)));
+  // Los estantes del mueble se llenan con los favoritos; tocar una cinta la pone en la tele
+  const escritorio = crearEscritorio({ escena: $('escena'), lienzo: $('escritorio-fx') }, { posters: [...POSTERS, ...portadas.sort(() => Math.random() - 0.5).slice(0, 8)], alSacar: reproducirDesdeLista });
+  const llenarEstantes = () => escritorio.llenarEstantes(estado.favoritos
+    .map((id) => videos.find((v) => v.id === id))
+    .filter((v) => v && v.kind !== 'anuncio')
+    .map((video) => ({ video, formato: formatoDisco(video) })));
+  llenarEstantes();
   $('consola-mas').addEventListener('click', () => { desfaseSigue = desfaseSigue >= 3 ? 1 : desfaseSigue + 1; refrescarPaneles(); });
-  const programacion = crearProgramacion({ antena: $('en-antena'), lista: $('guia-lista'), cartel: $('cartel') }, { canales, listaDe, sintonizar: sintonizarCanal });
-  const selectorCanales = crearCanales({ lista: $('canales-lista'), monitores: $('monitores') }, { canales, listaDe, sintonizar: sintonizarCanal });
+  const programacion = crearProgramacion({ antena: $('en-antena'), lista: $('guia-lista') }, { canales, listaDe, sintonizar: (n) => { aparatos.antena.pulso(); sintonizarCanal(n); } });
+  const selectorCanales = crearCanales({ lista: $('canales-lista') }, { canales, listaDe, sintonizar: (n) => { aparatos.remoto.pulso(); sintonizarCanal(n); } });
 
-  conectarMando([$('panel-tele')], {
+  conectarMando([document.querySelector('.tele'), document.querySelector('.radio-base')], {
     energia: () => alternarEnergia(false),
     'canal-mas': () => irACanal(canalSiguiente(estado.canal, total)),
     'canal-menos': () => irACanal(canalAnterior(estado.canal, total)),
-    menu: () => guia.alternar(),
+    menu: () => { cabecera.cerrarMenu(); guia.alternar(); },
+    pantalla: () => cabecera.alternarMenu(),
     'vol-mas': () => cambiarVolumen(10),
     'vol-menos': () => cambiarVolumen(-10),
     silencio: alternarSilencio,
@@ -545,8 +571,7 @@ function iniciar() {
     pausa: alternarPausa,
   });
 
-  hacerGirable($('ruleta'), { pxPorPaso: 26, teclado: true, onPaso: girarSintonia, onSoltar: fijarSintonia });
-  hacerGirable($('perilla-canal'), { pxPorPaso: 30, onPaso: girarSintonia, onSoltar: fijarSintonia });
+  hacerGirable($('perilla-canal'), { pxPorPaso: 30, teclado: true, onPaso: girarSintonia, onSoltar: fijarSintonia });
   hacerGirable($('perilla-volumen'), { pxPorPaso: 12, onPaso: (d) => cambiarVolumen(d * 5) });
 
   tele.encender(false);

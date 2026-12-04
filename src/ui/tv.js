@@ -128,11 +128,17 @@ export function crearTele(refs) {
   }
 
   /** Dispara la animación del tubo (línea que se abre al encender y se cierra en un punto al apagar). @spec REQ-01 */
+  /** Lo que dura la animación más larga del encendido (la cortinilla corta, 2,1 s). */
+  const MS_TUBO = 2200;
+  let temporizadorTubo = 0;
   function animarTubo(encendida) {
     if (luz.classList.contains('on') === encendida) return;
     pantalla.classList.remove('encendiendo', 'apagando');
     void pantalla.offsetWidth;
     pantalla.classList.add(encendida ? 'encendiendo' : 'apagando');
+    // La clase se quita al acabar: si se quedara puesta, al terminar la intro volvería a saltar la cortinilla corta
+    clearTimeout(temporizadorTubo);
+    temporizadorTubo = setTimeout(() => pantalla.classList.remove('encendiendo'), MS_TUBO);
   }
 
   function encender(encendida) {

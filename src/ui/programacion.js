@@ -6,8 +6,6 @@
 // =============================================================================
 
 import { horaCorta, programacionDesde, progresoPrograma } from '../domain/parrilla.js';
-import { etiquetaCanal } from './canales.js';
-import { imagen } from './discoteca.js';
 import { el } from './dom.js';
 
 const PROXIMOS = 3;
@@ -21,9 +19,7 @@ const franja = (p) => `${horaCorta(p.inicioMs)} – ${horaCorta(p.finMs)}`;
  * y qué viene después en cada canal en directo. Las filas se crean una vez y luego solo se
  * actualizan sus textos, para no perder el foco del teclado.
  * @spec REQ-22
- * Si se le da un cartel, lo rellena con el canal que está en la tele: nombre, década y las
- * portadas de lo que suena ahora y de lo que viene, como un póster pegado en la pared.
- * @param {{ antena: HTMLElement, lista: HTMLElement, cartel?: HTMLElement }} refs
+ * @param {{ antena: HTMLElement, lista: HTMLElement }} refs
  * @param {{ canales: { numero: number, nombre: string, tipo: string }[], listaDe: (n: number) => any[], sintonizar: (n: number) => void }} opciones
  * @returns {{ actualizar: (canalActual: number, encendida: boolean) => void }}
  */
@@ -72,29 +68,9 @@ export function crearProgramacion(refs, opciones) {
     refs.antena.replaceChildren(cabecera, ...cuerpo);
   }
 
-  let claveCartel = '';
-  function pintarCartel(canalActual, ahora) {
-    const canal = opciones.canales.find((c) => c.numero === canalActual) ?? enDirecto[0];
-    const videos = canal.tipo === 'parrilla'
-      ? opciones.listaDe(canal.numero).slice(0, 3)
-      : programacionDesde(opciones.listaDe(canal.numero), ahora, 3).map((p) => p.video);
-    const clave = `${canal.numero}|${videos.map((v) => v.id).join(',')}`;
-    if (clave === claveCartel) return;
-    claveCartel = clave;
-    const [actual] = videos;
-    refs.cartel.replaceChildren(
-      el('span', { class: 'cartel-numero' }, String(canal.numero).padStart(2, '0')),
-      el('span', { class: 'cartel-fotos' }, ...videos.map((v, i) => el('span', { class: `cartel-foto cartel-foto-${i + 1}` }, imagen(v, 'cartel-imagen')))),
-      el('strong', { class: 'cartel-nombre' }, canal.nombre),
-      el('span', { class: 'cartel-nota' }, etiquetaCanal(canal)),
-      el('span', { class: 'cartel-pie' }, actual ? `Ahora: ${actual.artist}` : 'Sin programación'));
-    refs.cartel.setAttribute('aria-label', `Canal ${canal.numero}, ${canal.nombre}${actual ? `. Ahora suena ${actual.artist}, ${actual.title}` : ''}`);
-  }
-
   function actualizar(canalActual, encendida) {
     const ahora = Date.now();
     pintarAntena(canalActual, encendida, ahora);
-    if (refs.cartel) pintarCartel(canalActual, ahora);
     for (const { canal, boton, nodos } of filas) {
       const [actual, siguiente] = programacionDesde(opciones.listaDe(canal.numero), ahora, 2);
       nodos.hora.textContent = actual ? franja(actual) : '';
