@@ -1,96 +1,153 @@
 <div align="center">
 
-<img src="css/img/tele.webp" alt="Televisor retro de Rewind TV" width="420" />
+<img src="docs/assets/hero.webp" alt="La sala de Rewind TV: una tele de los 60 sobre un mueble, rodeada de pósters, lámpara de lava, planta y tocadiscos" width="100%" />
+
+<br />
 
 # Rewind TV
 
-**Una televisión retro para volver a la música, las series y las películas.**
+**Una tele retro para volver a los videoclips, las series y las películas de antes.**
 
-[![HTML](https://img.shields.io/badge/HTML-5-E34F26?logo=html5&logoColor=white)](https://developer.mozilla.org/docs/Web/HTML)
-[![CSS](https://img.shields.io/badge/CSS-3-1572B6?logo=css3&logoColor=white)](https://developer.mozilla.org/docs/Web/CSS)
-[![JavaScript](https://img.shields.io/badge/JavaScript-ES_modules-F7DF1E?logo=javascript&logoColor=black)](https://developer.mozilla.org/docs/Web/JavaScript)
-[![Licencia MIT](https://img.shields.io/badge/licencia-MIT-7E61A8.svg)](LICENSE)
-
-[**Abrir Rewind TV ↗**](https://melware-labs.github.io/rewind-tv/) · [Catálogo](docs/CATALOGO.md) · [Especificaciones](dbv-specs-ops/docs/SPECIFICATIONS.md) · [SDD](dbv-specs-ops/README.md)
+[**Abrir Rewind TV ↗**](https://melware-labs.github.io/rewind-tv/) · [Catálogo](docs/CATALOGO.md) · [Especificaciones](dbv-specs-ops/docs/SPECIFICATIONS.md) · [Licencia MIT](LICENSE)
 
 </div>
 
----
+<br />
 
-## Una programación que se mueve contigo
+<p align="center">
+  <img src="docs/assets/demo.gif" alt="Se enciende la tele, suena la intro del canal y empieza la emisión" width="720" />
+</p>
 
-Enciende la tele y deja que el canal elija el siguiente programa, o entra a la Discoteca y busca algo concreto. La emisión se calcula con el reloj; tus favoritos quedan guardados en este navegador para volver a ellos después.
+<br />
 
-| Sección | Qué encuentras |
+## Qué es
+
+Una sala de noche en pixel art con una tele de los 60 en el centro. La enciendes con la palanca de POWER, suena la intro del canal y empieza la emisión, que se calcula con el reloj: si entras a las 21:07, ves lo que toca a las 21:07, como en la tele de verdad.
+
+Hay doce canales (videoclips de los 90 y los 2000, fandoms, bandas sonoras, dibujos, series teen y cine) y los videos se reproducen desde YouTube. Debajo de la sala, cada sección es un mueble con su aparato: un radiograbador, una videocasetera, una antena y un control remoto.
+
+Está hecha con HTML, CSS y JavaScript sin dependencias ni paso de compilación.
+
+<br />
+
+## Qué hace
+
+| | Comportamiento |
 |---|---|
-| **Tele** | Emisión de YouTube, controles integrados, rótulos y modos en directo o a la carta. |
-| **Discoteca** | Videoclips y canciones presentados como casetes y CDs. |
-| **Videoteca** | Series y películas organizadas por canal, con carátulas. |
-| **Programación** | Qué está en antena y qué viene después en cada canal. |
-| **Canales** | Acceso directo a las señales y a lo que se está emitiendo. |
-| **Mi parrilla** | Tus favoritos, guardados localmente. |
+| **Emite en directo** | Cada canal tiene su parrilla y la tele entra en el punto que marca la hora. LIVE vuelve al directo. |
+| **Tele con mandos reales** | Las perillas CH y VOL giran (clic, arrastre, rueda o teclado) y las teclas MUTE, LIVE, INFO, FAV, PLAY y MENU funcionan. Al cambiar de canal pasa estática. |
+| **Intro del canal** | El primer encendido de la visita suena con un jingle propio, sintetizado en el navegador. |
+| **Discoteca** | Casetes de los 90 y CDs de los 2000 con su carátula. Al elegir uno, la caja vuela al radiograbador y suena en la tele por AV. |
+| **Videoteca** | Series y películas en VHS, separadas por fandom, con la misma entrada AV. |
+| **Programación** | Qué hay en antena y qué viene después. Tocar una fila cambia de canal; la antena vuelve al directo. |
+| **Canales** | Las doce presintonías en una lista. El control remoto hace zapping a un canal al azar. |
+| **Mi parrilla** | FAV guarda lo que suena. Los favoritos forman el canal 12 y van llenando los estantes del mueble de la sala: al pasar el cursor se ve el título y al tocarlos vuelven a la tele. |
+| **Sala viva** | La lámpara de lava y la de pie se apagan, la planta se agita, el tocadiscos gira y la gata se despierta. Los pósters son arte oficial pasado a pixel art en el navegador. |
+| **En el teléfono** | Las secciones se apilan en una columna y los mandos pequeños crecen a tamaño de dedo. |
+| **Accesible** | Todo se maneja con teclado y respeta `prefers-reduced-motion`. |
 
-```mermaid
-flowchart LR
-    A[Canales] --> T[Tele]
-    D[Discoteca] --> T
-    V[Videoteca] --> T
-    P[Programación] --> T
-    T --> F[Mi parrilla]
-    F --> T
-```
+<br />
 
-Los videos se reproducen desde YouTube. Rewind TV no los descarga ni guarda copias; hace falta conexión a internet para verlos.
+## Cómo se usa
 
-## Cómo probarla
+Abre la [versión publicada](https://melware-labs.github.io/rewind-tv/) y pulsa **POWER**. Desde ahí, los atajos de teclado:
 
-**[Abrir la versión publicada](https://melware-labs.github.io/rewind-tv/).** Desde una pantalla pequeña, la interfaz adapta sus controles al espacio disponible.
+| Tecla | Qué hace |
+|---|---|
+| `P` | Enciende y apaga la tele (POWER) |
+| `↑` `↓` | Cambia de canal |
+| `0`–`9` | Va directo a un canal, del 1 al 12 |
+| `←` `→` `+` `−` | Baja y sube el volumen |
+| `M` | Silencio (MUTE) |
+| `L` | Vuelve al directo (LIVE) |
+| `I` | Muestra el rótulo del video (INFO) |
+| `F` | Guarda el video en Mi parrilla (FAV) |
+| `Espacio` | Pausa o sigue un video a la carta (PLAY); el directo no se pausa |
+| `H` | Abre la guía de controles (MENU) |
+
+La misma guía está dentro de la tele, en la perilla de la radio o con la tecla `H`.
+
+<br />
 
 ## Ejecutarla en tu equipo
 
-Necesitas Node.js 20 o posterior. No hace falta instalar paquetes.
+Necesitas Node.js 20 o posterior. No hay paquetes que instalar.
 
-- En Windows, abre `start.cmd`.
-- En macOS o Linux, ejecuta `./start.sh`.
-- Para detener el servidor, usa `stop.cmd` o `./stop.sh`.
+**1.** Arranca el servidor local:
 
-También puedes iniciar el servidor desde una terminal:
+| Sistema | Iniciar | Detener |
+|---|---|---|
+| Windows | `start.cmd` | `stop.cmd` |
+| macOS o Linux | `./start.sh` | `./stop.sh` |
+
+O desde una terminal:
 
 ```bash
 npm start
 ```
 
-La página debe servirse por HTTP. YouTube no permite incrustar videos desde `file://`.
+**2.** Abre `http://localhost:5173` en el navegador.
+
+La página tiene que servirse por HTTP: YouTube no deja incrustar videos desde `file://`. Para ver los videos hace falta conexión a internet; Rewind TV no descarga ni guarda copias.
+
+<br />
 
 ## Pruebas
 
-El proyecto usa el ejecutor integrado en Node.js:
+Usa el ejecutor de pruebas que trae Node.js:
 
 ```bash
 npm test
 ```
 
-Los casos están en `tests/` y cubren reglas del dominio, el catálogo, el almacenamiento y el servidor. No se ejecutó la suite durante esta actualización documental.
+Son 87 pruebas en [`tests/`](tests/) y cubren los canales, la emisión en directo, la parrilla, el catálogo, los formatos, el almacenamiento, el servidor y los requisitos no funcionales. Cada prueba lleva la etiqueta `@spec` del requisito que comprueba.
 
-## Desarrollo guiado por especificaciones
+<br />
 
-El proyecto se organizó con el ciclo de `dbv-specs-ops`: especificar, planificar, construir, probar, simplificar y entregar. Los documentos del ciclo están disponibles en `dbv-specs-ops/`.
+## Hecha con dbv-specs-ops
 
-| Fase | Estado documentado |
+El proyecto sigue el ciclo de desarrollo guiado por especificaciones de [dbv-specs-ops](https://github.com/davidbuenov/dbv-specs-ops): primero se escribe qué tiene que hacer, después se planifica, se construye y se prueba contra esa especificación.
+
+| Fase | Qué quedó |
 |---|---|
-| Spec | Especificaciones y sistema visual creados. Se necesita conciliar requisitos antiguos con la interfaz y el catálogo actuales. |
-| Plan | Arquitectura y plan de implementación ya describen los módulos actuales. |
-| Build | Aplicación implementada; Melany aprobó las 337 entradas actuales del catálogo. |
-| Test | Hay suite automatizada en `tests/`. La última ejecución registrada no se repitió en esta actualización. |
-| Code simplify | `dbv-lint.py --changed` ejecutado con Python 3.14.10: 0 errores y avisos de IDs repetidos y trazabilidad Spec-to-Test. |
-| Ship | README y resumen de trabajo preparados; el video de entrega sigue pendiente. |
+| `/spec` | [SPECIFICATIONS.md](dbv-specs-ops/docs/SPECIFICATIONS.md) con 28 requisitos (REQ y RNF). Todos cumplidos salvo REQ-10, que se retiró. |
+| `/plan` | [Arquitectura](dbv-specs-ops/docs/ARCHITECTURE.md) y [plan de implementación](dbv-specs-ops/implementation_plan.md): dominio separado de la interfaz. |
+| `/build` | La aplicación y el catálogo de 337 entradas, revisado entrada por entrada. |
+| `/test` | 87 pruebas en verde. 27 de los 28 requisitos tienen prueba (el que falta es el retirado). |
+| `/code-simplify` | `dbv-lint.py` sin errores. |
+| `/ship` | Este README, el [resumen de entrega](dbv-specs-ops/walkthrough.md) y la versión publicada en GitHub Pages. |
 
-Consulta el [backlog](dbv-specs-ops/task.md), la [arquitectura](dbv-specs-ops/docs/ARCHITECTURE.md), el [plan](dbv-specs-ops/implementation_plan.md) y el [resumen de entrega](dbv-specs-ops/walkthrough.md).
+El historial de decisiones está en [memory.md](dbv-specs-ops/memory.md) y el backlog en [task.md](dbv-specs-ops/task.md).
 
-## Tecnologías
+<br />
 
-HTML, CSS y JavaScript con módulos nativos. La lógica del dominio está separada de la interfaz; el servidor local usa `node:http`. No hay dependencias de npm ni backend de producto.
+## Estructura
+
+```
+├── index.html            # La sala, la tele y las secciones
+├── css/
+│   ├── styles.css        # Todo el estilo, del pixel art de la sala al tubo de la tele
+│   ├── img/              # Sala, tele, cintas y sprites de 4 fotogramas (webp)
+│   └── fonts/            # VT323 (licencia OFL)
+├── src/
+│   ├── main.js           # Une el estado, la tele y las secciones
+│   ├── data/             # Catálogo de canales y videos, pósters de la pared
+│   ├── domain/           # Reglas sin DOM: directo, parrilla, canales, favoritos
+│   └── ui/               # Tele, perillas, intro, secciones, aparatos y pixel art
+├── scripts/serve.mjs     # Servidor local con node:http
+├── tests/                # Pruebas con node --test
+├── docs/                 # Catálogo revisado e imágenes de este README
+└── dbv-specs-ops/        # Especificación, plan, memoria y backlog del ciclo SDD
+```
+
+<br />
 
 ## Licencia
 
-MIT. Consulta [LICENSE](LICENSE). Copyright (c) 2026 Melany Martínez Pineda.
+[MIT](LICENSE) © 2026 Melany Martínez Pineda
+
+Los videos son de YouTube y las carátulas y pósters se cargan desde los servidores de Apple Music y TMDB. Rewind TV no usa logotipos de cadenas ni de series.
+
+## Autora
+
+**Melany Martínez** · [@melware-labs](https://github.com/melware-labs)
