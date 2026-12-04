@@ -43,7 +43,7 @@ Está hecha con HTML, CSS y JavaScript sin dependencias ni paso de compilación.
 | **Canales** | Las doce presintonías en una lista. El control remoto hace zapping a un canal al azar. |
 | **Mi parrilla** | FAV guarda lo que suena. Los favoritos forman el canal 12 y van llenando los estantes del mueble de la sala: al pasar el cursor se ve el título y al tocarlos vuelven a la tele. |
 | **Sala viva** | La lámpara de lava y la de pie se apagan, la planta se agita, el tocadiscos gira y la gata se despierta. Los pósters son arte oficial pasado a pixel art en el navegador. |
-| **En el teléfono** | Las secciones se apilan en una columna y los mandos pequeños crecen a tamaño de dedo. |
+| **En el teléfono** | La tele se ve entera y sus mandos pasan a un panel de pixel art con botones grandes (POWER, canal, volumen, MUTE, LIVE, INFO, FAV, PLAY y MENU). Las secciones se apilan en una columna. |
 | **Accesible** | Todo se maneja con teclado y respeta `prefers-reduced-motion`. |
 
 <br />
@@ -100,7 +100,7 @@ Usa el ejecutor de pruebas que trae Node.js:
 npm test
 ```
 
-Son 87 pruebas en [`tests/`](tests/) y cubren los canales, la emisión en directo, la parrilla, el catálogo, los formatos, el almacenamiento, el servidor y los requisitos no funcionales. Cada prueba lleva la etiqueta `@spec` del requisito que comprueba.
+Son 88 pruebas en [`tests/`](tests/) y cubren los canales, la emisión en directo, la parrilla, el catálogo, los formatos, el almacenamiento, el servidor y los requisitos no funcionales. Cada prueba lleva la etiqueta `@spec` del requisito que comprueba.
 
 <br />
 
@@ -113,7 +113,7 @@ El proyecto sigue el ciclo de desarrollo guiado por especificaciones de [dbv-spe
 | `/spec` | [SPECIFICATIONS.md](dbv-specs-ops/docs/SPECIFICATIONS.md) con 28 requisitos (REQ y RNF). Todos cumplidos salvo REQ-10, que se retiró. |
 | `/plan` | [Arquitectura](dbv-specs-ops/docs/ARCHITECTURE.md) y [plan de implementación](dbv-specs-ops/implementation_plan.md): dominio separado de la interfaz. |
 | `/build` | La aplicación y el catálogo de 337 entradas, revisado entrada por entrada. |
-| `/test` | 87 pruebas en verde. 27 de los 28 requisitos tienen prueba (el que falta es el retirado). |
+| `/test` | 88 pruebas en verde. 27 de los 28 requisitos tienen prueba (el que falta es el retirado). |
 | `/code-simplify` | `dbv-lint.py` sin errores. |
 | `/ship` | Este README, el [resumen de entrega](dbv-specs-ops/walkthrough.md) y la versión publicada en GitHub Pages. |
 

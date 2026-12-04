@@ -4,7 +4,7 @@
 
 - **Objetivo:** una televisión web retro con canales de música y entretenimiento, reproducción en directo según el reloj, selección a la carta y favoritos locales.
 - **Estado del producto:** implementado y publicado en GitHub Pages.
-- **Estado del ciclo SDD:** Spec, Plan, Build y Test completos: los 27 requisitos vigentes están marcados como cumplidos y cada uno tiene su prueba con etiqueta `@spec` (87 pruebas en verde). `/code-simplify`: `dbv-lint.py` sin errores; el único aviso es REQ-10, retirado. `/ship`: README reescrito y video de demostración grabado (escritorio y teléfono), pendientes de la revisión de Melany antes de subirlos.
+- **Estado del ciclo SDD:** Spec, Plan, Build y Test completos: los 27 requisitos vigentes están marcados como cumplidos y cada uno tiene su prueba con etiqueta `@spec` (88 pruebas en verde). `/code-simplify`: `dbv-lint.py` sin errores; el único aviso es REQ-10, retirado. `/ship`: README reescrito y video de demostración grabado (escritorio y teléfono), pendientes de la revisión de Melany antes de subirlos.
 - **Estado de este checkout:** rediseño en pixel art de la sala y las secciones en la rama `rediseno-collage`, sin subir todavía.
 - **Fecha de revisión:** 2026-12-04.
 

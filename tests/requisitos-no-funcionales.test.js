@@ -57,6 +57,17 @@ test('RNF-03: viewport móvil, botones de al menos 44 px y diseño que se adapta
   assert.match(css, /@media \(min-width: 900px\)/);
 });
 
+// @spec RNF-03
+test('RNF-03: el panel de mandos del teléfono trae todas las acciones y botones de al menos 44 px', () => {
+  const panel = html.match(/<div class="mandos-movil"[\s\S]*?\n    <\/div>\n  <\/section>/)?.[0] ?? '';
+  const acciones = [...panel.matchAll(/data-accion="([a-z-]+)"/g)].map((m) => m[1]);
+  for (const a of ['energia', 'canal-mas', 'canal-menos', 'vol-mas', 'vol-menos', 'silencio', 'directo', 'rotulo', 'favorito', 'pausa', 'pantalla']) {
+    assert.ok(acciones.includes(a), 'falta la acción ' + a + ' en el panel del teléfono');
+  }
+  assert.match(css, /\.mando\s*\{[^}]*min-height:\s*(4[4-9]|[5-9]\d)px/);
+  assert.match(css, /\.mandos-movil\s*\{\s*display:\s*none/);
+});
+
 // @spec RNF-04
 test('RNF-04: el reproductor usa el dominio sin cookies y no hay analítica', () => {
   assert.match(todoElCodigo, /youtube-nocookie\.com/);

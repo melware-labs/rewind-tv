@@ -204,6 +204,30 @@
         <button type="button" class="radio-perilla radio-sigue" id="consola-mas" aria-label="Ver el programa siguiente en la consola" title="Programa siguiente"></button>
       </div>
     </div>
+    <!-- Panel de mandos del teléfono: en pantallas pequeñas la tele se ve entera y sus mandos pasan aquí, a tamaño de dedo.
+         Usa las mismas acciones (data-accion) que los mandos de la tele y no se ve en pantallas grandes -->
+    <div class="mandos-movil" id="mandos-movil" role="group" aria-label="Mandos de la tele">
+      <p class="mandos-visor" aria-live="off"><span class="mandos-canal" id="mandos-canal">01</span><span class="mandos-nombre" id="mandos-nombre">Hits 90 Replay</span></p>
+      <button type="button" class="mando mando-power" data-accion="energia" aria-label="Encender o apagar"><span class="mando-led" aria-hidden="true"></span><span class="mando-nombre">Power</span></button>
+      <div class="mando-grupo" role="group" aria-label="Canal">
+        <button type="button" class="mando" data-accion="canal-menos" aria-label="Canal anterior"><span aria-hidden="true">&#9664;</span></button>
+        <span class="mando-etiqueta" aria-hidden="true">Canal</span>
+        <button type="button" class="mando" data-accion="canal-mas" aria-label="Canal siguiente"><span aria-hidden="true">&#9654;</span></button>
+      </div>
+      <div class="mando-grupo" role="group" aria-label="Volumen">
+        <button type="button" class="mando" data-accion="vol-menos" aria-label="Bajar volumen"><span aria-hidden="true">&minus;</span></button>
+        <span class="mando-etiqueta" aria-hidden="true">Vol</span>
+        <button type="button" class="mando" data-accion="vol-mas" aria-label="Subir volumen"><span aria-hidden="true">+</span></button>
+      </div>
+      <div class="mando-teclas">
+        <button type="button" class="mando" data-accion="silencio" aria-pressed="false" aria-label="Silenciar"><span class="mando-nombre">Mute</span></button>
+        <button type="button" class="mando" data-accion="directo" aria-label="Volver a la emisión en directo"><span class="mando-nombre">Live</span></button>
+        <button type="button" class="mando" data-accion="rotulo" aria-label="Mostrar el rótulo de este video"><span class="mando-nombre">Info</span></button>
+        <button type="button" class="mando" data-accion="favorito" aria-pressed="false" aria-label="Marcar como favorito"><span class="mando-nombre">Fav</span></button>
+        <button type="button" class="mando" data-accion="pausa" aria-pressed="false" aria-label="Pausar o seguir (solo a la carta)"><span class="mando-nombre">Play</span></button>
+        <button type="button" class="mando" data-accion="pantalla" aria-label="Abrir el menú en la pantalla"><span class="mando-nombre">Menu</span></button>
+      </div>
+    </div>
   </section>
 
   <div class="contenido">

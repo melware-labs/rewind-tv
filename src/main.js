@@ -117,8 +117,11 @@ function iniciar() {
   function actualizarBotonFavorito() {
     const video = lista()[estado.indice];
     const marcado = Boolean(video) && esFavorito(estado.favoritos, video.id);
-    $('btn-fav').setAttribute('aria-pressed', String(marcado));
-    $('btn-fav').setAttribute('aria-label', marcado ? 'Quitar de favoritos' : 'Marcar como favorito');
+    // Los mandos de la tele y los del panel del teléfono comparten acción y estado
+    for (const b of document.querySelectorAll('[data-accion="favorito"]')) {
+      b.setAttribute('aria-pressed', String(marcado));
+      b.setAttribute('aria-label', marcado ? 'Quitar de favoritos' : 'Marcar como favorito');
+    }
   }
 
   /** El video que viene después del actual, o null si no hay (último de la parrilla). */
@@ -140,6 +143,8 @@ function iniciar() {
   function actualizarPerillas(canal = estado.canal) {
     $('perilla-canal').style.setProperty('--giro', `${(canal - 1) * 30}deg`);
     $('perilla-volumen').style.setProperty('--giro', `${-135 + estado.volumen * 2.7}deg`);
+    $('mandos-canal').textContent = dosDigitos(canal);
+    $('mandos-nombre').textContent = nombreCanal(canal);
     $('perilla-canal').setAttribute('aria-valuenow', String(canal));
     $('perilla-canal').setAttribute('aria-valuetext', `Canal ${canal}, ${nombreCanal(canal)}`);
   }
@@ -198,8 +203,10 @@ function iniciar() {
 
   /** El botón PLAY solo pausa a la carta: el directo no se detiene (REQ-14). @spec REQ-22 */
   function actualizarBotonPausa() {
-    $('btn-pausa').setAttribute('aria-pressed', String(pausado));
-    $('btn-pausa').classList.toggle('bloqueado', estado.directo);
+    for (const b of document.querySelectorAll('[data-accion="pausa"]')) {
+      b.setAttribute('aria-pressed', String(pausado));
+      b.classList.toggle('bloqueado', estado.directo);
+    }
     tele.mostrarPausa(pausado);
   }
 
@@ -555,7 +562,7 @@ function iniciar() {
   const programacion = crearProgramacion({ antena: $('en-antena'), lista: $('guia-lista') }, { canales, listaDe, sintonizar: (n) => { aparatos.antena.pulso(); sintonizarCanal(n); } });
   const selectorCanales = crearCanales({ lista: $('canales-lista') }, { canales, listaDe, sintonizar: (n) => { aparatos.remoto.pulso(); sintonizarCanal(n); } });
 
-  conectarMando([document.querySelector('.tele'), document.querySelector('.radio-base')], {
+  conectarMando([document.querySelector('.tele'), document.querySelector('.radio-base'), $('mandos-movil')], {
     energia: () => alternarEnergia(false),
     'canal-mas': () => irACanal(canalSiguiente(estado.canal, total)),
     'canal-menos': () => irACanal(canalAnterior(estado.canal, total)),

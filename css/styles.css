@@ -170,9 +170,13 @@ body {
 .mesa { position: absolute; z-index: 4; --tw: calc(780 * var(--k)); --t: calc(var(--tw) / 1213); left: calc(50% + (378 - 768) * var(--k)); bottom: calc((864 - 505) * var(--k)); }
 .mesa::after { content: ''; position: absolute; z-index: -1; left: 8%; right: 8%; bottom: calc(-4 * var(--t)); height: calc(10 * var(--t)); background: rgba(20, 8, 4, 0.5); }
 
+/* Panel de mandos del teléfono: solo en pantallas pequeñas (más abajo) */
+.mandos-movil { display: none; }
 @media (max-width: 699px) {
-  /* En el teléfono la escena es más alta que ancha: se recortan los lados y la tele ocupa casi todo el ancho */
-  .escena { height: calc(100vw * 1.25); }
+  /* En el teléfono la tele se ve entera (no se recorta por los lados): la escena mide lo justo para que quepa con su mueble */
+  .escena { height: calc(100vw * 1.06); }
+  /* Los mandos fotografiados son demasiado pequeños para el dedo: sus acciones pasan al panel de mandos */
+  .perilla, .teclado, .boton-power { display: none; }
 }
 
 /* ===== Tele =====
@@ -954,6 +958,30 @@ kbd { border-bottom-width: 2px; box-shadow: 2px 2px 0 var(--ciruela); }
   .teclas div { grid-template-columns: 1fr; gap: 2px; }
   .seccion { margin-top: 50px; }
   .contenido { padding: 50px 14px 40px; }
+}
+/* ===== Panel de mandos del teléfono: madera de la sala, papel y pixel art (RNF-03: botones de al menos 44 px) ===== */
+@media (max-width: 699px) {
+  .mandos-movil { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 10px; padding: 16px 14px 18px; position: relative; z-index: 8;
+    --madera: #8d522d; --madera-luz: #bb7a43; --madera-sombra: #5b2f1a; --madera-borde: #26120b; --papel: #e8d6b4;
+    background: linear-gradient(var(--madera-luz) 0 4px, var(--madera) 4px 100%); box-shadow: inset 0 -6px 0 var(--madera-sombra), 0 4px 0 var(--madera-borde); }
+  .mandos-visor { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 12px; margin: 0; padding: 6px 12px 3px; background: #0b0710; color: #66e0d6;
+    font: 400 26px/1.1 var(--f-pixel); letter-spacing: 0.06em; text-transform: uppercase; box-shadow: inset 0 0 0 3px var(--madera-borde), inset 0 0 14px rgba(102, 224, 214, 0.15); }
+  .mandos-canal { color: #ffb21f; font-size: 34px; }
+  .mandos-nombre { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mando { position: relative; min-width: 44px; min-height: 52px; padding: 4px 6px 2px; border: 0; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+    font: 400 24px/1 var(--f-pixel); letter-spacing: 0.06em; text-transform: uppercase; color: #2a1424; background: var(--papel);
+    box-shadow: inset 0 -5px 0 #b99a6a, inset 0 2px 0 #fff3d6, 0 0 0 3px var(--madera-borde), 0 5px 0 3px rgba(0, 0, 0, 0.4); }
+  .mando:active { transform: translateY(3px); box-shadow: inset 0 -2px 0 #b99a6a, inset 0 2px 0 #fff3d6, 0 0 0 3px var(--madera-borde), 0 2px 0 3px rgba(0, 0, 0, 0.4); }
+  .mando:focus-visible { outline: 3px solid #ffb21f; outline-offset: 4px; }
+  .mando[aria-pressed='true'] { background: #f4c26b; box-shadow: inset 0 -5px 0 #c98a1f, inset 0 2px 0 #fff3d6, 0 0 0 3px var(--madera-borde), 0 5px 0 3px rgba(0, 0, 0, 0.4); }
+  .mando.bloqueado { opacity: 0.55; }
+  .mando-power { grid-row: 2; display: grid; place-items: center; gap: 2px; color: #fff; background: #b8372a; box-shadow: inset 0 -5px 0 #7d1f17, inset 0 2px 0 #f28b7d, 0 0 0 3px var(--madera-borde), 0 5px 0 3px rgba(0, 0, 0, 0.4); }
+  .mando-led { width: 12px; height: 12px; background: #3a0d0a; box-shadow: 0 0 0 2px #1b0605; }
+  body.al-aire .mando-led { background: #6dff7a; box-shadow: 0 0 0 2px #1b0605, 0 0 10px #6dff7a; }
+  .mando-grupo { grid-row: 2; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto; gap: 6px 8px; }
+  .mando-grupo .mando-etiqueta { grid-row: 2; grid-column: 1 / -1; text-align: center; font: 400 20px/1 var(--f-pixel); letter-spacing: 0.12em; text-transform: uppercase; color: #f3e4c4; text-shadow: 2px 2px 0 var(--madera-borde); }
+  .mando-grupo .mando { grid-row: 1; font-size: 28px; }
+  .mando-teclas { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 10px; margin-top: 4px; }
 }
 /* En pantallas táctiles la zona de toque de las perillas pequeñas crece (RNF-03) */
 @media (pointer: coarse) {
