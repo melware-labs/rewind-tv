@@ -42,6 +42,21 @@ export async function crearReproductor(idElemento, opciones) {
   return new Promise((resolver) => {
     let listo = false;
     let pendiente = null;
+    // Video que debería estar sonando y segundo de la emisión en el que debía empezar. Los anuncios
+    // de YouTube se cuelan antes (o en medio) y, si no los vigilamos, descolocan la programación.
+    let actual = null;
+    let ajustado = true;
+    const MARGEN_SEGUNDOS = 5;
+
+    /** Es el video del canal (y no un anuncio) el que está sonando. */
+    const esElVideo = () => {
+      try {
+        const datos = jugador.getVideoData?.();
+        return !actual || !datos?.video_id || datos.video_id === actual.videoId;
+      } catch {
+        return true;
+      }
+    };
     const jugador = new YT.Player(idElemento, {
       host: 'https://www.youtube-nocookie.com',
       width: '100%',
@@ -51,24 +66,51 @@ export async function crearReproductor(idElemento, opciones) {
         onReady: () => {
           listo = true;
           jugador.setVolume(opciones.volumen);
-          if (pendiente !== null) jugador.loadVideoById(pendiente);
+          if (pendiente !== null) {
+            actual = pendiente;
+            ajustado = actual.startSeconds === 0;
+            jugador.loadVideoById(pendiente);
+          }
           pendiente = null;
           resolver({
             cargar: (id, segundos = 0) => {
               const datos = { videoId: id, startSeconds: Math.max(0, Math.floor(segundos)) };
-              if (listo) jugador.loadVideoById(datos);
-              else pendiente = datos;
+              if (listo) {
+                actual = datos;
+                ajustado = datos.startSeconds === 0;
+                jugador.loadVideoById(datos);
+              } else pendiente = datos;
             },
             volumen: (n) => jugador.setVolume(n),
             silenciar: (s) => (s ? jugador.mute() : jugador.unMute()),
-            detener: () => jugador.stopVideo(),
+            detener: () => {
+              actual = null;
+              jugador.stopVideo();
+            },
             pausar: () => jugador.pauseVideo(),
             reanudar: () => jugador.playVideo(),
           });
         },
         onStateChange: (e) => {
-          if (e.data === YT.PlayerState.ENDED) opciones.onFin();
-          if (e.data === YT.PlayerState.PLAYING) opciones.onReproduciendo();
+          if (!actual) return;
+          if (e.data === YT.PlayerState.ENDED) {
+            // Al acabar un anuncio YouTube a veces avisa de "fin" aunque el video ni haya empezado:
+            // solo cuenta como fin si el video del canal llegó de verdad a su final.
+            const duracion = jugador.getDuration?.() ?? 0;
+            const llegoAlFinal = esElVideo() && duracion > 0 && jugador.getCurrentTime() >= duracion - MARGEN_SEGUNDOS;
+            if (llegoAlFinal) opciones.onFin();
+            else jugador.loadVideoById(actual);
+          }
+          if (e.data === YT.PlayerState.PLAYING) {
+            // Anuncio en pantalla: no damos el video por empezado ni tocamos su posición
+            if (!esElVideo()) return;
+            // Un anuncio previo se come el "startSeconds": se recoloca el video en su segundo
+            if (!ajustado) {
+              ajustado = true;
+              if (Math.abs(jugador.getCurrentTime() - actual.startSeconds) > MARGEN_SEGUNDOS) jugador.seekTo(actual.startSeconds, true);
+            }
+            opciones.onReproduciendo();
+          }
         },
         onError: (e) => opciones.onError(e.data),
       },
