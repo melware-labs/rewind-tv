@@ -256,6 +256,31 @@ function iniciar() {
     reproducirActual(false);
   }
 
+  /**
+   * Un anuncio de YouTube ocupa la pantalla antes del video. Se avisa con un rótulo de PUBLICIDAD y, al
+   * acabar, la emisión en directo ya ha avanzado: devuelve el segundo en el que debe estar el video
+   * (o null si ahora toca otro video, que se carga aquí).
+   * @returns {number | null | undefined}
+   */
+  function alPublicidad(activa) {
+    if (activa) {
+      clearTimeout(temporizadorRotulo);
+      tele.ocultarRotulo();
+      tele.ocultarCentro();
+      tele.mostrarOsd(['PUBLICIDAD', 'Enseguida sigue tu programa']);
+      return undefined;
+    }
+    tele.ocultarOsd();
+    if (!estado.directo || fuente || enParrilla()) return undefined;
+    const posicion = posicionEnDirecto(lista(), Date.now());
+    if (!posicion) return undefined;
+    segundos = posicion.segundos;
+    if (posicion.indice === estado.indice) return posicion.segundos;
+    estado.indice = posicion.indice;
+    reproducirActual(false);
+    return null;
+  }
+
   /** @spec REQ-06, REQ-14 */
   function alFinDeVideo() {
     if (estado.directo) {
@@ -324,6 +349,7 @@ function iniciar() {
             onFin: alFinDeVideo,
             onError: alErrorDeVideo,
             onReproduciendo: () => { fallos = 0; tele.ocultarAviso(); if (!pausado) tele.mostrarCentro(textoCentro()); },
+            onPublicidad: alPublicidad,
           });
         } catch (e) {
           if (!(e instanceof Error)) throw e;

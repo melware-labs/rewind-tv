@@ -34,7 +34,9 @@ export function cargarApiYouTube() {
  * Envoltorio del reproductor de YouTube (dominio sin cookies, RNF-04).
  * @spec REQ-01, REQ-06, REQ-13, REQ-14, REQ-22
  * @param {string} idElemento
- * @param {{ volumen: number, onFin: () => void, onError: (codigo: number) => void, onReproduciendo: () => void }} opciones
+ * @param {{ volumen: number, onFin: () => void, onError: (codigo: number) => void, onReproduciendo: () => void, onPublicidad?: (activa: boolean) => (number | null | void) }} opciones
+ *   onPublicidad avisa de que empieza (true) o acaba (false) un anuncio de YouTube; al acabar puede
+ *   devolver el segundo en el que debe estar ahora la emisión en directo.
  * @returns {Promise<{ cargar: (id: string, segundos?: number) => void, volumen: (n: number) => void, silenciar: (s: boolean) => void, detener: () => void, pausar: () => void, reanudar: () => void }>}
  */
 export async function crearReproductor(idElemento, opciones) {
@@ -46,7 +48,27 @@ export async function crearReproductor(idElemento, opciones) {
     // de YouTube se cuelan antes (o en medio) y, si no los vigilamos, descolocan la programación.
     let actual = null;
     let ajustado = true;
+    let enAnuncio = false;
+    let tramoVisto = 0; // último segundo visto mientras el video no arranca
     const MARGEN_SEGUNDOS = 5;
+
+    function avisarAnuncio(activo) {
+      if (enAnuncio === activo) return;
+      enAnuncio = activo;
+      return opciones.onPublicidad?.(activo);
+    }
+
+    // Un anuncio previo no emite ningún aviso propio: el estado sigue en "sin empezar" (-1) pero el
+    // reloj avanza. Eso lo distingue de una carga normal, donde el reloj está quieto hasta que arranca.
+    setInterval(() => {
+      if (!listo || !actual || enAnuncio) return;
+      try {
+        const t = jugador.getCurrentTime();
+        const avanza = t > tramoVisto + 0.3;
+        tramoVisto = t;
+        if (jugador.getPlayerState() === YT.PlayerState.UNSTARTED && avanza && t > 0.5 && Math.abs(t - actual.startSeconds) > 1) avisarAnuncio(true);
+      } catch { /* el reproductor aún no está listo */ }
+    }, 500);
 
     /** Es el video del canal (y no un anuncio) el que está sonando. */
     const esElVideo = () => {
@@ -68,6 +90,7 @@ export async function crearReproductor(idElemento, opciones) {
           jugador.setVolume(opciones.volumen);
           if (pendiente !== null) {
             actual = pendiente;
+            tramoVisto = 0;
             ajustado = actual.startSeconds === 0;
             jugador.loadVideoById(pendiente);
           }
@@ -77,6 +100,8 @@ export async function crearReproductor(idElemento, opciones) {
               const datos = { videoId: id, startSeconds: Math.max(0, Math.floor(segundos)) };
               if (listo) {
                 actual = datos;
+                tramoVisto = 0;
+                enAnuncio = false;
                 ajustado = datos.startSeconds === 0;
                 jugador.loadVideoById(datos);
               } else pendiente = datos;
@@ -85,6 +110,7 @@ export async function crearReproductor(idElemento, opciones) {
             silenciar: (s) => (s ? jugador.mute() : jugador.unMute()),
             detener: () => {
               actual = null;
+              enAnuncio = false;
               jugador.stopVideo();
             },
             pausar: () => jugador.pauseVideo(),
@@ -104,12 +130,14 @@ export async function crearReproductor(idElemento, opciones) {
           if (e.data === YT.PlayerState.PLAYING) {
             // Anuncio en pantalla: no damos el video por empezado ni tocamos su posición
             if (!esElVideo()) return;
-            // Un anuncio previo se come el "startSeconds": se recoloca el video en su segundo
-            if (!ajustado) {
+            // Terminó el anuncio: la emisión siguió su curso, así que el video entra "ya empezado"
+            const vivo = enAnuncio ? avisarAnuncio(false) : undefined;
+            const destino = typeof vivo === 'number' ? vivo : actual.startSeconds;
+            if (!ajustado || typeof vivo === 'number') {
               ajustado = true;
-              if (Math.abs(jugador.getCurrentTime() - actual.startSeconds) > MARGEN_SEGUNDOS) jugador.seekTo(actual.startSeconds, true);
+              if (Math.abs(jugador.getCurrentTime() - destino) > MARGEN_SEGUNDOS) jugador.seekTo(destino, true);
             }
-            opciones.onReproduciendo();
+            if (vivo === undefined || typeof vivo === 'number') opciones.onReproduciendo();
           }
         },
         onError: (e) => opciones.onError(e.data),
