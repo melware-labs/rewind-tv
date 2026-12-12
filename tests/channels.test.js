@@ -10,7 +10,7 @@ import assert from 'node:assert/strict';
 import {
   canalAnterior, canalDesdeTexto, canalSiguiente, indiceSiguiente, videosDelCanal,
 } from '../src/domain/channels.js';
-import { clasificarErrorReproductor, urlDeYouTube } from '../src/domain/playback.js';
+import { clasificarErrorReproductor, enlaceDeVideo, urlDeArchivo, urlDeYouTube } from '../src/domain/playback.js';
 
 // @spec REQ-03
 test('REQ-03: del último canal se vuelve al primero y viceversa', () => {
@@ -84,6 +84,21 @@ test('REQ-13: el enlace a YouTube solo se arma con IDs válidos', () => {
   assert.equal(urlDeYouTube('aaaaaaaaaaa'), 'https://www.youtube.com/watch?v=aaaaaaaaaaa');
   assert.equal(urlDeYouTube('x"><script>'), null);
   assert.equal(urlDeYouTube(undefined), null);
+});
+
+// @spec REQ-13
+test('REQ-13: los fallos del video de Internet Archive también se traducen a avisos', () => {
+  assert.equal(clasificarErrorReproductor('ia-no-disponible').tipo, 'no-disponible');
+  assert.equal(clasificarErrorReproductor('ia-red').tipo, 'reproductor');
+  assert.equal(clasificarErrorReproductor('yt-api').tipo, 'reproductor');
+});
+
+// @spec REQ-13
+test('REQ-13: la URL del mp4 de Internet Archive codifica cada tramo y el enlace lleva a la ficha del item', () => {
+  assert.equal(urlDeArchivo('kenan-y-kel/S01/01x07 Roger, El Ladrón.mp4'), 'https://archive.org/download/kenan-y-kel/S01/01x07%20Roger%2C%20El%20Ladr%C3%B3n.mp4');
+  assert.deepEqual(enlaceDeVideo({ id: 'ia-kenan-s1e07', fuente: 'archive', archivo: 'kenan-y-kel/S01/x.mp4' }), { url: 'https://archive.org/details/kenan-y-kel', texto: 'Abrir en Internet Archive' });
+  assert.deepEqual(enlaceDeVideo({ id: 'aaaaaaaaaaa' }), { url: 'https://www.youtube.com/watch?v=aaaaaaaaaaa', texto: 'Abrir en YouTube' });
+  assert.equal(enlaceDeVideo({ id: 'x"><script>' }), null);
 });
 
 // @spec REQ-03

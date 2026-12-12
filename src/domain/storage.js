@@ -9,7 +9,8 @@ import { ok, err } from './result.js';
 
 /** Se conserva la clave del nombre anterior (RetroZap) para no perder los favoritos ya guardados. */
 export const CLAVE = 'retrozap:v1';
-export const ID_VIDEO = /^[A-Za-z0-9_-]{11}$/;
+/** Un ID de YouTube (11 caracteres) o uno propio de Internet Archive ("ia-" y un texto corto). */
+export const ID_VIDEO = /^(?:[A-Za-z0-9_-]{11}|ia-[a-z0-9-]{3,40})$/;
 const MAX_FAVORITOS = 500;
 
 /** @typedef {{ canal: number, volumen: number, favoritos: string[] }} Preferencias */

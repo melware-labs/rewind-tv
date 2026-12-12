@@ -5,8 +5,12 @@
 // Built with dbv-specs-ops · https://github.com/davidbuenov/dbv-specs-ops
 // =============================================================================
 
+import { urlDeArchivo } from '../domain/playback.js';
+
 const URL_API = 'https://www.youtube.com/iframe_api';
 const ESPERA_API_MS = 10000;
+/** Códigos de MediaError del elemento <video> → códigos propios que entiende clasificarErrorReproductor. */
+const ERROR_VIDEO = { 2: 'ia-red', 3: 'ia-formato', 4: 'ia-no-disponible' };
 
 /**
  * Carga la API del reproductor de YouTube (una sola vez).
@@ -39,7 +43,7 @@ export function cargarApiYouTube() {
  *   devolver el segundo en el que debe estar ahora la emisión en directo.
  * @returns {Promise<{ cargar: (id: string, segundos?: number) => void, volumen: (n: number) => void, silenciar: (s: boolean) => void, detener: () => void, pausar: () => void, reanudar: () => void }>}
  */
-export async function crearReproductor(idElemento, opciones) {
+async function crearReproductorYouTube(idElemento, opciones) {
   const YT = await cargarApiYouTube();
   return new Promise((resolver) => {
     let listo = false;
@@ -144,4 +148,104 @@ export async function crearReproductor(idElemento, opciones) {
       },
     });
   });
+}
+
+/**
+ * Reproductor de la tele: un <video> para los archivos de Internet Archive y el de YouTube para el
+ * resto. El de YouTube solo se carga la primera vez que hace falta, así que un canal de series no
+ * depende de YouTube. Solo se ve el que está en uso.
+ * @spec REQ-01, REQ-06, REQ-13, REQ-14, REQ-22
+ * @param {string} idYouTube id del <div> donde YouTube pone su iframe
+ * @param {string} idArchive id del <video> para Internet Archive
+ * @param {{ volumen: number, onFin: () => void, onError: (codigo: number | string) => void, onReproduciendo: () => void }} opciones
+ * @returns {{ cargar: (video: { id: string, fuente?: string, archivo?: string }, segundos?: number) => void, volumen: (n: number) => void, silenciar: (s: boolean) => void, detener: () => void, pausar: () => void, reanudar: () => void }}
+ */
+export function crearReproductor(idYouTube, idArchive, opciones) {
+  const archive = document.getElementById(idArchive);
+  let youtube = null; // Promise del reproductor de YouTube
+  let activo = null; // 'archive' | 'youtube' | null
+  let peticion = 0; // descarta las cargas de YouTube que llegan tarde
+  let volumen = opciones.volumen;
+  let silencio = false;
+
+  archive.addEventListener('ended', () => opciones.onFin());
+  archive.addEventListener('playing', () => opciones.onReproduciendo());
+  archive.addEventListener('error', () => {
+    const codigo = archive.error?.code;
+    if (activo === 'archive' && codigo !== undefined && codigo !== 1) opciones.onError(ERROR_VIDEO[codigo] ?? 'ia-formato');
+  });
+
+  const elementoYouTube = () => document.getElementById(idYouTube);
+
+  function mostrar(cual) {
+    activo = cual;
+    archive.hidden = cual !== 'archive';
+    const yt = elementoYouTube();
+    if (yt) yt.hidden = cual !== 'youtube';
+  }
+
+  function parar() {
+    peticion += 1;
+    archive.pause();
+    archive.removeAttribute('src');
+    archive.load();
+    if (youtube) youtube.then((r) => r.detener());
+  }
+
+  function reproductorYouTube() {
+    if (!youtube) {
+      youtube = crearReproductorYouTube(idYouTube, { ...opciones, volumen }).then((r) => {
+        r.volumen(volumen);
+        r.silenciar(silencio);
+        return r;
+      });
+      youtube.catch(() => { youtube = null; });
+    }
+    return youtube;
+  }
+
+  return {
+    cargar: (video, segundos = 0) => {
+      const inicio = Math.max(0, Math.floor(segundos));
+      parar();
+      const mia = peticion;
+      if (video.fuente === 'archive') {
+        mostrar('archive');
+        archive.volume = volumen / 100;
+        archive.muted = silencio;
+        // "#t=" coloca el video en el segundo de la emisión en directo sin esperar a los metadatos
+        archive.src = `${urlDeArchivo(video.archivo)}${inicio > 0 ? `#t=${inicio}` : ''}`;
+        // Si se corta una carga por otra, el navegador rechaza la promesa: el "error" del <video> ya avisa de lo demás
+        archive.play().catch(() => {});
+      } else {
+        mostrar('youtube');
+        reproductorYouTube().then(
+          (r) => { if (mia === peticion) r.cargar(video.id, inicio); },
+          () => { if (mia === peticion) opciones.onError('yt-api'); },
+        );
+      }
+    },
+    volumen: (n) => {
+      volumen = n;
+      archive.volume = n / 100;
+      if (youtube) youtube.then((r) => r.volumen(n));
+    },
+    silenciar: (s) => {
+      silencio = s;
+      archive.muted = s;
+      if (youtube) youtube.then((r) => r.silenciar(s));
+    },
+    detener: () => {
+      parar();
+      activo = null;
+    },
+    pausar: () => {
+      if (activo === 'archive') archive.pause();
+      else if (youtube) youtube.then((r) => r.pausar());
+    },
+    reanudar: () => {
+      if (activo === 'archive') archive.play().catch(() => {});
+      else if (youtube) youtube.then((r) => r.reanudar());
+    },
+  };
 }

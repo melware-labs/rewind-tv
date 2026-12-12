@@ -103,7 +103,7 @@
           <!-- 1. Tubo: pantalla, reproductor, cristal y efecto CRT (debajo de la carcasa) -->
           <div class="tubo">
             <div class="pantalla" id="pantalla">
-              <div class="reproductor-host"><div id="reproductor"></div></div>
+              <div class="reproductor-host"><div id="reproductor"></div><video id="reproductor-archive" hidden playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true"></video></div>
               <canvas class="estatica" id="estatica" hidden aria-hidden="true"></canvas>
               <div class="apagada" id="apagada">
                 <span class="logo-marca apagada-logo" aria-hidden="true"><span class="logo-rayo"></span><span class="logo-corona">&#9819;</span><span class="logo-rewind" data-texto="Rewind">Rewind</span><span class="logo-tv" data-texto="TV">TV</span></span>
@@ -293,7 +293,7 @@
     <footer class="pie">
       <span class="logo-marca pie-logo" aria-hidden="true"><span class="logo-rayo"></span><span class="logo-corona">&#9819;</span><span class="logo-rewind" data-texto="Rewind">Rewind</span><span class="logo-tv" data-texto="TV">TV</span></span>
       <p class="ayuda-pie">Pulsa MENU en la tele o la tecla H para ver todos los controles. Con los números del teclado cambias de canal.</p>
-      <p>Los videos se reproducen desde YouTube y las portadas vienen de Apple Music y de TMDB (esta página usa la API de TMDB pero no está avalada ni certificada por TMDB); no se copian ni se descargan.</p>
+      <p>Los videoclips que no están en Internet Archive se reproducen desde YouTube, el resto desde Internet Archive, y las portadas vienen de Apple Music y de TMDB (esta página usa la API de TMDB pero no está avalada ni certificada por TMDB); no se copian ni se descargan.</p>
     </footer>
   </div>
 </main>
@@ -312,10 +312,10 @@
         <div><dt>Sintonía</dt><dd>Gira la perilla pequeña (o usa las flechas con ella enfocada) para buscar canales entre la nieve</dd></div>
         <div><dt><kbd>Espacio</kbd></dt><dd>Pausar o seguir un video a la carta con PLAY (el directo no se pausa)</dd></div>
         <div><dt><kbd>M</kbd></dt><dd>Silenciar</dd></div>
-        <div><dt><kbd>0</kbd>&ndash;<kbd>9</kbd></dt><dd>Ir a un canal (de 1 a 12)</dd></div>
+        <div><dt><kbd>0</kbd>&ndash;<kbd>9</kbd></dt><dd>Ir a un canal (de 1 a 11)</dd></div>
         <div><dt><kbd>L</kbd></dt><dd>Volver al directo del canal</dd></div>
         <div><dt><kbd>I</kbd></dt><dd>Ver el rótulo del video</dd></div>
-        <div><dt><kbd>F</kbd></dt><dd>Guardar el video en Mi parrilla (canal 12)</dd></div>
+        <div><dt><kbd>F</kbd></dt><dd>Guardar el video en Mi parrilla (canal 11)</dd></div>
         <div><dt><kbd>Esc</kbd></dt><dd>Cerrar esta guía</dd></div>
       </dl>
     </div>

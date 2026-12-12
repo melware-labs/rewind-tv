@@ -24,7 +24,7 @@
 
 Una sala de noche en pixel art con una tele de los 60 en el centro. La enciendes con la palanca de POWER, suena la intro del canal y empieza la emisión, que se calcula con el reloj: si entras a las 21:07, ves lo que toca a las 21:07, como en la tele de verdad.
 
-Hay doce canales (videoclips de los 90 y los 2000, fandoms, bandas sonoras, dibujos, series teen y cine) y los videos se reproducen desde YouTube. Debajo de la sala, cada sección es un mueble con su aparato: un radiograbador, una videocasetera, una antena y un control remoto.
+Hay once canales (videoclips de los 90 y los 2000, fandoms, bandas sonoras, dibujos, series teen y cine) y los videos se reproducen desde YouTube. Debajo de la sala, cada sección es un mueble con su aparato: un radiograbador, una videocasetera, una antena y un control remoto.
 
 Está hecha con HTML, CSS y JavaScript sin dependencias ni paso de compilación.
 
@@ -40,8 +40,8 @@ Está hecha con HTML, CSS y JavaScript sin dependencias ni paso de compilación.
 | **Discoteca** | Casetes de los 90 y CDs de los 2000 con su carátula. Al elegir uno, la caja vuela al radiograbador y suena en la tele por AV. |
 | **Videoteca** | Series y películas en VHS, separadas por fandom, con la misma entrada AV. |
 | **Programación** | Qué hay en antena y qué viene después. Tocar una fila cambia de canal; la antena vuelve al directo. |
-| **Canales** | Las doce presintonías en una lista. El control remoto hace zapping a un canal al azar. |
-| **Mi parrilla** | FAV guarda lo que suena. Los favoritos forman el canal 12 y van llenando los estantes del mueble de la sala: al pasar el cursor se ve el título y al tocarlos vuelven a la tele. |
+| **Canales** | Las once presintonías en una lista. El control remoto hace zapping a un canal al azar. |
+| **Mi parrilla** | FAV guarda lo que suena. Los favoritos forman el canal 11 y van llenando los estantes del mueble de la sala: al pasar el cursor se ve el título y al tocarlos vuelven a la tele. |
 | **Sala viva** | La lámpara de lava y la de pie se apagan, la planta se agita, el tocadiscos gira y la gata se despierta. Los pósters son arte oficial pasado a pixel art en el navegador. |
 | **En el teléfono** | La tele se ve entera y sus mandos pasan a un panel de pixel art con botones grandes (POWER, canal, volumen, MUTE, LIVE, INFO, FAV, PLAY y MENU). Las secciones se apilan en una columna. |
 | **Accesible** | Todo se maneja con teclado y respeta `prefers-reduced-motion`. |

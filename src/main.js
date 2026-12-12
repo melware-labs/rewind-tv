@@ -8,7 +8,7 @@
 import { CATALOGO } from './data/catalog.js';
 import { validarCatalogo } from './domain/catalog.js';
 import { canalAnterior, canalDesdeTexto, canalSiguiente, indiceSiguiente, puedeSeguirDigito, videosDelCanal } from './domain/channels.js';
-import { clasificarErrorReproductor, SEGUNDOS_AVISO, urlDeYouTube } from './domain/playback.js';
+import { clasificarErrorReproductor, SEGUNDOS_AVISO, enlaceDeVideo } from './domain/playback.js';
 import { posicionEnDirecto, siguienteEnDirecto } from './domain/directo.js';
 import { estadoInicial } from './domain/estado.js';
 import { categoriaDe, formatoDisco } from './domain/formatos.js';
@@ -221,7 +221,7 @@ function iniciar() {
     if (conEstatica) tele.pasarEstatica();
     if (video) {
       tele.mostrarSinPrograma(null);
-      if (reproductor) reproductor.cargar(video.id, segundos);
+      if (reproductor) reproductor.cargar(video, segundos);
       tele.mostrarCentro(textoCentro(), MS_CENTRO + 3000);
       tele.mostrarOsd([cabeceraOsd, lineaVideo(video), fuente ? '▶ PLAY' : textoModo(estado.directo)]);
       // Primero el ident con el número y después el rótulo, como en una cadena: nunca a la vez
@@ -311,7 +311,7 @@ function iniciar() {
     fallos += 1;
     const info = clasificarErrorReproductor(codigo);
     const video = lista()[estado.indice];
-    const enlace = video ? urlDeYouTube(video.id) : null;
+    const enlace = video ? enlaceDeVideo(video) : null;
     clearTimeout(temporizadorAviso);
     if (fallos >= lista().length) {
       tele.mostrarAviso(`${info.mensaje} Ningún video de este canal se puede ver ahora.`, enlace);
@@ -322,10 +322,10 @@ function iniciar() {
   }
 
   /** @param {boolean} conservar Si es true se respeta el video ya elegido (a la carta). */
-  async function alternarEnergia(conservar = false) {
+  function alternarEnergia(conservar = false) {
     estado.encendida = !estado.encendida;
     tele.encender(estado.encendida);
-    cabecera.alAire(estado.encendida); // ON AIR se enciende con el piloto, sin esperar a YouTube
+    cabecera.alAire(estado.encendida); // ON AIR se enciende con el piloto, sin esperar al reproductor
     clearTimeout(temporizadorAviso);
     clearTimeout(temporizadorSintonia);
     canalSintonia = null;
@@ -343,18 +343,13 @@ function iniciar() {
         if (!estado.silencio) intro.reproducir(estado.volumen);
       }
       if (!reproductor) {
-        try {
-          reproductor = await crearReproductor('reproductor', {
-            volumen: estado.volumen,
-            onFin: alFinDeVideo,
-            onError: alErrorDeVideo,
-            onReproduciendo: () => { fallos = 0; tele.ocultarAviso(); if (!pausado) tele.mostrarCentro(textoCentro()); },
-            onPublicidad: alPublicidad,
-          });
-        } catch (e) {
-          if (!(e instanceof Error)) throw e;
-          tele.mostrarAviso('No se pudo cargar el reproductor de YouTube. Revisa tu conexión y abre la página con start.cmd, no con doble clic.', null);
-        }
+        reproductor = crearReproductor('reproductor', 'reproductor-archive', {
+          volumen: estado.volumen,
+          onFin: alFinDeVideo,
+          onError: alErrorDeVideo,
+          onReproduciendo: () => { fallos = 0; tele.ocultarAviso(); if (!pausado) tele.mostrarCentro(textoCentro()); },
+          onPublicidad: alPublicidad,
+        });
       }
       if (estado.encendida) {
         if (!conservar) {

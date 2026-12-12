@@ -115,3 +115,33 @@ test('REQ-21: el álbum y la portada se conservan y solo se aceptan portadas de 
   assert.deepEqual(r.value.videos.map((v) => [v.id, v.album, v.portada]), [['aaaaaaaaaaa', 'Disco', buena]]);
   assert.equal(r.value.descartados.length, 2);
 });
+
+// @spec REQ-09
+test('REQ-09: los videos de Internet Archive llevan ID "ia-" y un archivo mp4 con su item', () => {
+  const ia = (extra = {}) => video({ id: 'ia-kenan-1', fuente: 'archive', archivo: 'kenan-y-kel/S01/01x01.mp4', channel: 3, kind: 'episodio', ...extra });
+  const r = validarCatalogo({
+    channels: canales,
+    videos: [
+      ia(),
+      ia({ id: 'ia-sin-archivo', archivo: undefined }),
+      ia({ id: 'ia-no-es-video', archivo: 'kenan-y-kel/S01/01x01.exe' }),
+      ia({ id: 'ia-sube-carpeta', archivo: 'kenan-y-kel/../x.mp4' }),
+      ia({ id: 'ia-sin-item', archivo: 'solo.mp4' }),
+      ia({ id: 'abcdefghijk' }), // ID de YouTube con fuente archive
+      video({ id: 'bcdefghijkl', archivo: 'kenan-y-kel/a.mp4' }), // YouTube con archivo
+      ia({ id: 'ia-fuente-rara', fuente: 'vimeo' }),
+    ],
+  });
+  assert.equal(r.ok, true);
+  assert.deepEqual(r.value.videos.map((v) => v.id), ['ia-kenan-1']);
+  assert.equal(r.value.videos[0].fuente, 'archive');
+  assert.equal(r.value.videos[0].archivo, 'kenan-y-kel/S01/01x01.mp4');
+  assert.equal(r.value.descartados.length, 7);
+});
+
+// @spec REQ-09
+test('REQ-09: un video de YouTube sale del validador sin los campos de Internet Archive', () => {
+  const r = validarCatalogo({ channels: canales, videos: [video()] });
+  assert.equal('fuente' in r.value.videos[0], false);
+  assert.equal('archivo' in r.value.videos[0], false);
+});

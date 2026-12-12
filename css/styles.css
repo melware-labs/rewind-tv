@@ -213,6 +213,11 @@ body.al-aire .resplandor { opacity: 1; }
 /* El video 16:9 llena el tubo de alto (los lados se recortan) y la franja del título de YouTube queda fuera. */
 .pantalla > .reproductor-host { position: absolute; left: -17%; width: 134%; top: -70px; height: calc(100% + 140px); }
 
+.reproductor-host [hidden] { display: none; }
+/* El <video> de Internet Archive ocupa justo la pantalla (el hueco que deja el recorte de arriba): sin zoom,
+   los dibujos 4:3 se ven enteros y las películas anchas con bandas negras, como en una tele de entonces. */
+.reproductor-host video { position: absolute; left: 12.687%; width: 74.627%; top: 70px; height: calc(100% - 140px); object-fit: contain; background: #000; }
+
 /* Capas del tubo */
 .estatica, .apagada, .sin-programa, .aviso { position: absolute; inset: 0; }
 .estatica { width: 100%; height: 100%; image-rendering: pixelated; z-index: 4; opacity: 0.92; }

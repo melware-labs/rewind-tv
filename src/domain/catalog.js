@@ -17,10 +17,14 @@ const NOTA_MAX = 120;
 /** Las portadas solo pueden venir del servidor de imágenes de Apple Music o del de TMDB (REQ-21, RNF-05). */
 export const PORTADA = /^https:\/\/(?:is[1-5]-ssl\.mzstatic\.com\/image\/thumb\/[A-Za-z0-9/._%-]+\.(?:jpg|png|webp)|image\.tmdb\.org\/t\/p\/w(?:185|342|500)\/[A-Za-z0-9_-]+\.(?:jpg|png))$/;
 
+/** Un video de Internet Archive se identifica por "<item>/<ruta del archivo>"; el item solo lleva letras, números y . _ - */
+export const ARCHIVO = /^[A-Za-z0-9][A-Za-z0-9._-]*\/[^\?#\x00-\x1f]+\.(?:mp4|webm|ogv)$/;
+const FUENTES = ['youtube', 'archive'];
+
 /**
  * @typedef {{ numero: number, nombre: string, tipo: 'musica' | 'fandom' | 'parrilla', desde?: number, hasta?: number }} Canal
  * @typedef {'videoclip' | 'cancion' | 'anuncio' | 'clip' | 'episodio' | 'pelicula'} Kind
- * @typedef {{ id: string, title: string, artist: string, year: number, channel: number, kind: Kind, duration: number, nota?: string, album?: string, portada?: string }} Video
+ * @typedef {{ id: string, fuente?: 'youtube' | 'archive', archivo?: string, title: string, artist: string, year: number, channel: number, kind: Kind, duration: number, nota?: string, album?: string, portada?: string }} Video
  */
 
 function esTextoNoVacio(valor) {
@@ -39,6 +43,13 @@ function motivoDescarte(v, canales, idsVistos) {
   if (v === null || typeof v !== 'object') return 'entrada no válida';
   if (typeof v.id !== 'string' || !ID_VIDEO.test(v.id)) return 'ID de video mal formado';
   if (idsVistos.has(v.id)) return 'ID de video repetido';
+  if (v.fuente !== undefined && !FUENTES.includes(v.fuente)) return 'fuente no válida';
+  if (v.fuente === 'archive') {
+    if (!v.id.startsWith('ia-')) return 'ID de Internet Archive mal formado';
+    if (typeof v.archivo !== 'string' || !ARCHIVO.test(v.archivo) || v.archivo.split('/').includes('..')) return 'archivo de Internet Archive no válido';
+  } else if (!/^[A-Za-z0-9_-]{11}$/.test(v.id) || v.archivo !== undefined) {
+    return 'ID de video mal formado';
+  }
   if (!esTextoNoVacio(v.title) || !esTextoNoVacio(v.artist)) return 'título o artista vacío';
   if (!Number.isInteger(v.year) || v.year < 1900 || v.year > 2100) return 'año no válido';
   if (!KINDS.includes(v.kind)) return 'tipo no válido';
@@ -83,6 +94,7 @@ export function validarCatalogo(bruto) {
       ids.add(v.id);
       const limpio = { id: v.id, title: v.title.trim(), artist: v.artist.trim(), year: v.year, channel: v.channel, kind: v.kind, duration: v.duration };
       const extras = {
+        ...(v.fuente === 'archive' ? { fuente: 'archive', archivo: v.archivo } : {}),
         ...(v.nota === undefined ? {} : { nota: v.nota.trim() }),
         ...(v.album === undefined ? {} : { album: v.album.trim() }),
         ...(v.portada === undefined ? {} : { portada: v.portada }),

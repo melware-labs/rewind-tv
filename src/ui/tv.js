@@ -162,10 +162,14 @@ export function crearTele(refs) {
     pausa.hidden = !pausado;
   }
 
-  function mostrarAviso(mensaje, url) {
+  /** @param {string} mensaje @param {{ url: string, texto: string } | null} enlace */
+  function mostrarAviso(mensaje, enlace) {
     avisoTexto.textContent = mensaje;
-    avisoEnlace.hidden = url === null;
-    if (url !== null) avisoEnlace.setAttribute('href', url);
+    avisoEnlace.hidden = enlace === null;
+    if (enlace !== null) {
+      avisoEnlace.setAttribute('href', enlace.url);
+      avisoEnlace.textContent = enlace.texto;
+    }
     aviso.hidden = false;
   }
 
