@@ -157,7 +157,7 @@ async function crearReproductorYouTube(idElemento, opciones) {
  * @spec REQ-01, REQ-06, REQ-13, REQ-14, REQ-22
  * @param {string} idYouTube id del <div> donde YouTube pone su iframe
  * @param {string} idArchive id del <video> para Internet Archive
- * @param {{ volumen: number, onFin: () => void, onError: (codigo: number | string) => void, onReproduciendo: () => void }} opciones
+ * @param {{ volumen: number, onFin: () => void, onError: (codigo: number | string) => void, onReproduciendo: () => void, onCargando?: (cargando: boolean) => void, onPublicidad?: (activa: boolean) => (number | null | void) }} opciones
  * @returns {{ cargar: (video: { id: string, fuente?: string, archivo?: string }, segundos?: number) => void, volumen: (n: number) => void, silenciar: (s: boolean) => void, detener: () => void, pausar: () => void, reanudar: () => void }}
  */
 export function crearReproductor(idYouTube, idArchive, opciones) {
@@ -169,8 +169,12 @@ export function crearReproductor(idYouTube, idArchive, opciones) {
   let silencio = false;
 
   archive.addEventListener('ended', () => opciones.onFin());
-  archive.addEventListener('playing', () => opciones.onReproduciendo());
+  // Archive tarda en arrancar y se corta si la conexión falla: mientras no hay imagen se ve la estática de la tele
+  const cargando = (si) => opciones.onCargando?.(si);
+  archive.addEventListener('waiting', () => { if (activo === 'archive') cargando(true); });
+  archive.addEventListener('playing', () => { cargando(false); opciones.onReproduciendo(); });
   archive.addEventListener('error', () => {
+    cargando(false);
     const codigo = archive.error?.code;
     if (activo === 'archive' && codigo !== undefined && codigo !== 1) opciones.onError(ERROR_VIDEO[codigo] ?? 'ia-formato');
   });
@@ -186,6 +190,7 @@ export function crearReproductor(idYouTube, idArchive, opciones) {
 
   function parar() {
     peticion += 1;
+    cargando(false);
     archive.pause();
     archive.removeAttribute('src');
     archive.load();
@@ -214,6 +219,7 @@ export function crearReproductor(idYouTube, idArchive, opciones) {
         archive.volume = volumen / 100;
         archive.muted = silencio;
         // "#t=" coloca el video en el segundo de la emisión en directo sin esperar a los metadatos
+        cargando(true);
         archive.src = `${urlDeArchivo(video.archivo)}${inicio > 0 ? `#t=${inicio}` : ''}`;
         // Si se corta una carga por otra, el navegador rechaza la promesa: el "error" del <video> ya avisa de lo demás
         archive.play().catch(() => {});

@@ -59,7 +59,7 @@ test('RNF-03: viewport móvil, botones de al menos 44 px y diseño que se adapta
 
 // @spec RNF-03
 test('RNF-03: el panel de mandos del teléfono trae todas las acciones y botones de al menos 44 px', () => {
-  const panel = html.match(/<div class="mandos-movil"[\s\S]*?\n    <\/div>\n  <\/section>/)?.[0] ?? '';
+  const panel = html.match(/<div class="mandos-movil"[\s\S]*?\r?\n    <\/div>\r?\n  <\/section>/)?.[0] ?? '';
   const acciones = [...panel.matchAll(/data-accion="([a-z-]+)"/g)].map((m) => m[1]);
   for (const a of ['energia', 'canal-mas', 'canal-menos', 'vol-mas', 'vol-menos', 'silencio', 'directo', 'rotulo', 'favorito', 'pausa', 'pantalla']) {
     assert.ok(acciones.includes(a), 'falta la acción ' + a + ' en el panel del teléfono');

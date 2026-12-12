@@ -349,6 +349,7 @@ function iniciar() {
           onError: alErrorDeVideo,
           onReproduciendo: () => { fallos = 0; tele.ocultarAviso(); if (!pausado) tele.mostrarCentro(textoCentro()); },
           onPublicidad: alPublicidad,
+          onCargando: (cargando) => tele.ruido(cargando),
         });
       }
       if (estado.encendida) {
